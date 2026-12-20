@@ -278,7 +278,7 @@ service cloud.firestore {
           && ((request.resource.data.type == 'warning' && staffCan('warnStaff'))
             || (request.resource.data.type == 'promotion' && staffCan('promoteStaff'))
             || (request.resource.data.type == 'demotion' && (staffCan('demoteStaff') || staffCan('warnStaff')))
-            || (request.resource.data.type == 'suspension' && (staffCan('suspendStaff') || staffCan('warnStaff'))
+            || (request.resource.data.type == 'suspension' && (staffCan('suspendStaff') || staffCan('warnStaff')))
             || (request.resource.data.type == 'reinstate' && staffCan('suspendStaff'))));
       allow update, delete: if isFounder();
     }
