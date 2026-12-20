@@ -621,3 +621,9 @@ body{font-family:"DM Sans",system-ui,sans-serif}
 .portal-visual-editor .cms-upload{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .portal-visual-editor .cms-upload small{color:#8a7b68}
 @media(min-width:900px){.portal-visual-staff-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.site-public-profile-card{position:relative;isolation:isolate;overflow:hidden}
+.site-profile-background-image{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.site-public-profile-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,253,248,.72),rgba(255,253,248,.94));pointer-events:none}
+.site-public-avatar img,.site-profile-btn img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.site-public-avatar img{display:block}
