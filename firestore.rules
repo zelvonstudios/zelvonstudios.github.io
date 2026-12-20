@@ -205,14 +205,16 @@ service cloud.firestore {
           && request.resource.data.bio.size() <= 240
           && request.resource.data.photoUrl is string
           && request.resource.data.photoUrl.size() <= 220000
-          && request.resource.data.backgroundUrl is string
-          && request.resource.data.backgroundUrl.size() <= 330000
+          && (!request.resource.data.keys().hasAny(['backgroundUrl']) || (request.resource.data.backgroundUrl is string && request.resource.data.backgroundUrl.size() <= 330000))
           && request.resource.data.instagramUrl is string
           && request.resource.data.instagramUrl.size() <= 300
           && request.resource.data.discordUrl is string
           && request.resource.data.discordUrl.size() <= 300
           && request.resource.data.websiteUrl is string
-          && request.resource.data.websiteUrl.size() <= 300);
+          && request.resource.data.websiteUrl.size() <= 300)
+        || (staffCan('manageStaff')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role','updatedAt'])
+          && (staffCan('promoteStaff') || staffCan('demoteStaff') || staffCan('manageRoles')));
       allow delete: if isFounder();
     }
 
@@ -224,7 +226,7 @@ service cloud.firestore {
       allow update: if isFounder()
         || (staffCan('manageStaff')
           && uid != request.auth.uid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role','active','status','warningCount','permissions','updatedAt'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role','active','status','warningCount','permissions','suspensionUntil','updatedAt'])
           && (request.resource.data.role == resource.data.role
             || (request.resource.data.role != resource.data.role && (staffCan('promoteStaff') || staffCan('demoteStaff') || staffCan('manageRoles'))))
           && (request.resource.data.active == resource.data.active
