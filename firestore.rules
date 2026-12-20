@@ -123,7 +123,13 @@ service cloud.firestore {
 
     match /siteAssets/{assetId} {
       allow read: if true;
-      allow create, update, delete: if isFounder();
+      allow create: if isFounder() || (activeStaff() && request.resource.data.uploadedBy == request.auth.uid);
+      allow update, delete: if isFounder();
+      match /chunks/{chunkId} {
+        allow read: if true;
+        allow create: if isFounder() || (activeStaff() && get(/databases/$(database)/documents/siteAssets/$(assetId)).data.uploadedBy == request.auth.uid);
+        allow update, delete: if isFounder();
+      }
     }
 
     match /publicContent/{document=**} {
