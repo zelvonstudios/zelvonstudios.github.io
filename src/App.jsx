@@ -17,6 +17,8 @@ import {
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
   signOut
 } from "firebase/auth";
 import { auth, db } from "./firebase";
@@ -94,6 +96,8 @@ function Header({ onCustomize }) {
   const [canOpenPortal, setCanOpenPortal] = useState(false);
   const [profileBusy, setProfileBusy] = useState(false);
   const [profileMessage, setProfileMessage] = useState("");
+  const [googleBusy, setGoogleBusy] = useState(false);
+  const [googleMessage, setGoogleMessage] = useState("");
   const location = useLocation();
   const isFounder = accountUser?.uid === FOUNDER_UID;
   const portalPath = isFounder ? "/founder/dashboard" : "/studio/dashboard";
@@ -171,6 +175,24 @@ function Header({ onCustomize }) {
     } catch(e) { setProfileMessage(e.message || "Could not save your profile."); }
     finally { setProfileBusy(false); }
   }
+  async function handleGoogleMemberSignIn() {
+    setGoogleBusy(true); setGoogleMessage("");
+    try {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({prompt:"select_account"});
+      await signInWithPopup(auth, provider);
+      setSection("profile");
+      setSelectedMember(null);
+      setGoogleMessage("Google sign-in successful. Your member profile is ready.");
+    } catch (error) {
+      const code = error?.code || "";
+      setGoogleMessage(code === "auth/popup-closed-by-user" ? "Sign-in was cancelled." :
+        code === "auth/unauthorized-domain" ? "This website domain is not authorised in Firebase Authentication." :
+        code === "auth/operation-not-allowed" ? "Google sign-in is not enabled in Firebase Authentication yet." :
+        error?.message || "Google sign-in could not be completed.");
+    } finally { setGoogleBusy(false); }
+  }
+
   async function handleProfileSignOut() {
     await signOut(auth);
     setAccountUser(null); setAccountProfile(null); setCanOpenPortal(false); setOpen(false);
@@ -240,6 +262,7 @@ function Header({ onCustomize }) {
               {visibleMembers.length===0&&<p className="site-members-empty">No public member profiles found yet.</p>}</div>
             </div> : <div className="site-my-profile">
               <div className="site-public-profile-card compact" style={accountProfile?.backgroundUrl?{backgroundImage:`linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.94)),url(${accountProfile.backgroundUrl})`,backgroundSize:"cover",backgroundPosition:"center"}:{}}><span className="site-public-avatar">{accountProfile?.photoUrl?<img src={accountProfile.photoUrl} alt=""/>:initials}</span><h3>{accountUser?displayName:"Guest visitor"}</h3><span className="site-public-role">{accountUser?displayRole:"Not signed in"}</span><p>{accountProfile?.bio||"Add a short introduction to your public Zelvon profile."}</p><div className="site-public-links">{accountProfile?.instagramUrl&&<a href={accountProfile.instagramUrl} target="_blank" rel="noreferrer"><Instagram size={16}/> Instagram</a>}{accountProfile?.discordUrl&&<a href={accountProfile.discordUrl} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Discord</a>}{accountProfile?.websiteUrl&&<a href={accountProfile.websiteUrl} target="_blank" rel="noreferrer"><Globe size={16}/> Website / Contact</a>}</div></div>
+              {!accountUser&&<div className="site-member-signin"><div><b>Create your Zelvon member profile</b><p>Sign in with Google to add your profile picture, background, bio and contact links, and appear in Members.</p></div><button className="primary-btn" type="button" onClick={handleGoogleMemberSignIn} disabled={googleBusy}><Globe size={16}/>{googleBusy?"Connecting Google...":"Continue with Google"}</button>{googleMessage&&<p className="site-profile-message">{googleMessage}</p>}</div>}
               {accountUser&&<div className="site-profile-editor"><b>Edit your public profile</b><div className="profile-upload-grid"><label className="site-photo-upload"><Camera size={16}/> Profile picture from device<input type="file" accept="image/*" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{const photoUrl=await compressProfileImage(file,160*1024);setProfileDraft(v=>({...v,photoUrl}));setProfileMessage("Profile picture ready. Save to publish.");}catch(err){setProfileMessage(err.message);}e.target.value="";}}/></label><label className="site-photo-upload"><Image size={16}/> Background image from device<input type="file" accept="image/*" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{const backgroundUrl=await compressProfileImage(file,240*1024);setProfileDraft(v=>({...v,backgroundUrl}));setProfileMessage("Background image ready. Save to publish.");}catch(err){setProfileMessage(err.message);}e.target.value="";}}/></label></div><div className="profile-upload-previews">{profileDraft.photoUrl&&<img className="profile-preview-avatar" src={profileDraft.photoUrl} alt="Profile preview"/>}{profileDraft.backgroundUrl&&<div className="profile-preview-background" style={{backgroundImage:`url(${profileDraft.backgroundUrl})`}}>Background preview</div>}</div><div className="profile-upload-actions"><button type="button" onClick={()=>setProfileDraft(v=>({...v,photoUrl:""}))}>Remove photo</button><button type="button" onClick={()=>setProfileDraft(v=>({...v,backgroundUrl:""}))}>Remove background</button></div><label>Display name<input maxLength={60} value={profileDraft.displayName} onChange={e=>setProfileDraft(v=>({...v,displayName:e.target.value}))}/></label><label>Bio<textarea maxLength={240} rows={3} value={profileDraft.bio} onChange={e=>setProfileDraft(v=>({...v,bio:e.target.value}))}/></label><label>Instagram URL<input type="url" value={profileDraft.instagramUrl} onChange={e=>setProfileDraft(v=>({...v,instagramUrl:e.target.value}))} placeholder="https://instagram.com/..."/></label><label>Discord URL<input type="url" value={profileDraft.discordUrl} onChange={e=>setProfileDraft(v=>({...v,discordUrl:e.target.value}))} placeholder="https://discord.gg/..."/></label><label>Website / contact URL<input type="url" value={profileDraft.websiteUrl} onChange={e=>setProfileDraft(v=>({...v,websiteUrl:e.target.value}))} placeholder="https://..."/></label><button className="primary-btn" disabled={profileBusy} onClick={savePublicProfile}><Save size={16}/>{profileBusy?"Saving...":"Save public profile"}</button>{profileMessage&&<p className="site-profile-message">{profileMessage}</p>}</div>}
               <div className="site-profile-facts"><div><small>PUBLIC ROLE</small><b>{accountUser?displayRole:"Guest"}</b></div><div><small>ACCOUNT</small><b>{accountUser?(isFounder?"Founder account":"Studio team account"):"Visitor"}</b></div><div><small>VISIBILITY</small><b>{accountUser?"Visible in Members":"Browse public members"}</b></div></div>
               {canOpenPortal ? <Link className="primary-btn" to={portalPath} onClick={()=>setOpen(false)}>{isFounder?"Open Founder Portal":"Open Studio Portal"} <ArrowUpRight size={16}/></Link> : accountUser ? <p className="site-profile-note">Your account has public profile access. Workspace access is shown only for approved studio staff.</p> : null}
