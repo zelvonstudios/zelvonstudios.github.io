@@ -233,7 +233,7 @@ function Header({ onCustomize }) {
           <div className="nav-actions">
             <button className="customize-btn" onClick={onCustomize}><Palette size={16}/> Customize</button>
             <button className="site-profile-btn" type="button" onClick={() => {setOpen(true);setSection("profile");setSelectedMember(null);}} aria-label="Open Zelvon Profile Centre" title="Profile Centre">
-              {accountProfile?.photoUrl ? <ManagedImage src={accountProfile.photoUrl} alt=""/> : <UserRound size={19}/>
+              {accountProfile?.photoUrl ? <ManagedImage src={accountProfile.photoUrl} alt=""/> : <UserRound size={19}/>} 
               <span>Profile</span>
             </button>
             <Link className="nav-cta" to="/contact">Start a project <ArrowUpRight size={16}/></Link>
