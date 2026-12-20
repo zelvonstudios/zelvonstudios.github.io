@@ -72,6 +72,36 @@ function ManagedProfileBackground({src}) {
   return url?<div className="site-profile-background-image" style={{backgroundImage:"url("+url+")"}} aria-hidden="true"/>:null;
 }
 
+const PAGE_SEO = {
+  "/": { title: "Zelvon Studios | Website Design, Discord & Digital Development", description: "Zelvon Studios creates thoughtful digital experiences through website design and development, Discord community development, social media management and Roblox game development." },
+  "/about": { title: "About Zelvon Studios | Our Studio & Approach", description: "Learn about Zelvon Studios, our creative approach and how we build thoughtful digital experiences." },
+  "/services": { title: "Services | Zelvon Studios", description: "Explore Zelvon Studios services, including website design and development, Discord server development, social media management and Roblox game development." },
+  "/team": { title: "Our Team | Zelvon Studios", description: "Meet the people and roles behind Zelvon Studios and our creative digital projects." },
+  "/news": { title: "News & Updates | Zelvon Studios", description: "Read the latest studio announcements, project updates and news from Zelvon Studios." },
+  "/presentations": { title: "Presentations | Zelvon Studios", description: "Explore presentations and featured work from Zelvon Studios." },
+  "/reviews": { title: "Reviews | Zelvon Studios", description: "Read approved feedback and reviews about working with Zelvon Studios." },
+  "/faq": { title: "FAQ | Zelvon Studios", description: "Find answers to common questions about Zelvon Studios, our services and starting a project." },
+  "/contact": { title: "Contact Zelvon Studios | Start a Project", description: "Contact Zelvon Studios to discuss a website, Discord community, social media or Roblox development project." }
+};
+
+function RouteSeo() {
+  const location = useLocation();
+  useEffect(() => {
+    const page = PAGE_SEO[location.pathname] || { title: "Private Studio Area | Zelvon Studios", description: "Secure private access for authorised Zelvon Studios team members." };
+    document.title = page.title;
+    let description = document.querySelector('meta[name="description"]');
+    if (!description) { description = document.createElement("meta"); description.name = "description"; document.head.appendChild(description); }
+    description.content = page.description;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
+    canonical.href = "https://zelvonstudios.github.io/" + (location.pathname === "/" ? "" : "#" + location.pathname);
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!robots) { robots = document.createElement("meta"); robots.name = "robots"; document.head.appendChild(robots); }
+    robots.content = location.pathname.startsWith("/founder") || location.pathname.startsWith("/studio") ? "noindex, nofollow" : "index, follow, max-image-preview:large";
+  }, [location.pathname]);
+  return null;
+}
+
 function SiteVisitTracker() {
   const location = useLocation();
   useEffect(() => {
