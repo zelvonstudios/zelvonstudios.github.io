@@ -928,13 +928,13 @@ export default function App() {
   const [customizeOpen,setCustomizeOpen] = useState(false);
   const [siteContent,setSiteContent] = useState({});
   useEffect(() => onSnapshot(doc(db,"publicContent","site"),snap => setSiteContent(snap.exists() ? snap.data() : {})),[]);
-  const [accent,setAccent] = useState("#4778ed");
+  const [accent,setAccent] = useState("#b89562");
   const [radius,setRadius] = useState(1);
   const [backgroundColor,setBackgroundColor] = useState(() => {
     try {
       const saved = localStorage.getItem("zelvon-personal-background-color");
-      return saved && /^#[0-9a-fA-F]{6}$/.test(saved) ? saved : "#fbfcff";
-    } catch { return "#fbfcff"; }
+      return saved && saved !== "#fbfcff" && /^#[0-9a-fA-F]{6}$/.test(saved) ? saved : "#faf7f2";
+    } catch { return "#faf7f2"; }
   });
   useEffect(() => {
     const hex = backgroundColor.replace("#", "");
@@ -953,7 +953,8 @@ export default function App() {
   },[backgroundColor]);
   useEffect(() => {
     const savedAccent=siteContent.design?.accent;
-    if(savedAccent && /^#[0-9a-fA-F]{6}$/.test(savedAccent)) setAccent(savedAccent);
+    if(savedAccent && /^#[0-9a-fA-F]{6}$/.test(savedAccent) && savedAccent.toLowerCase() !== "#4778ed") setAccent(savedAccent);
+    else setAccent("#b89562");
     const savedRadius=siteContent.design?.radius;
     if(savedRadius) setRadius(Math.max(0,Math.min(2,parseInt(savedRadius,10)/8-1)));
   },[siteContent.design?.accent,siteContent.design?.radius]);
