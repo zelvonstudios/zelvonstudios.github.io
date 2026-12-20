@@ -32,6 +32,17 @@ const SiteContentContext = createContext({});
 const iconMap = { MessagesSquare, Share2, PanelsTopLeft, Gamepad2, Bot, Sparkles, ShieldCheck, Lightbulb };
 const ease = [0.22, 1, 0.36, 1];
 
+async function compressProfileImage(file, maxBytes=240*1024) {
+  if (!file || !file.type.startsWith("image/")) throw new Error("Choose an image file.");
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas"); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const ctx = canvas.getContext("2d"); ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close();
+  let blob = null; for (const quality of [0.76,0.66,0.56,0.46,0.36]) { blob = await new Promise(resolve => canvas.toBlob(resolve,"image/webp",quality)); if (blob && blob.size <= maxBytes) break; }
+  if (!blob || blob.size > maxBytes) throw new Error("Image is too large after compression. Try a smaller image.");
+  return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Could not read this image."));reader.readAsDataURL(blob);});
+}
+
 function ManagedImage({src,...props}) {
   const [resolved,setResolved]=useState(src||"");
   useEffect(()=>{
@@ -79,7 +90,8 @@ function Header({ onCustomize }) {
   const [presenceTick, setPresenceTick] = useState(Date.now());
   const [search, setSearch] = useState("");
   const [selectedMember, setSelectedMember] = useState(null);
-  const [profileDraft, setProfileDraft] = useState({displayName:"",bio:"",instagramUrl:"",discordUrl:"",websiteUrl:""});
+  const [profileDraft, setProfileDraft] = useState({displayName:"",bio:"",instagramUrl:"",discordUrl:"",websiteUrl:"",photoUrl:"",backgroundUrl:""});
+  const [canOpenPortal, setCanOpenPortal] = useState(false);
   const [profileBusy, setProfileBusy] = useState(false);
   const [profileMessage, setProfileMessage] = useState("");
   const location = useLocation();
@@ -92,23 +104,27 @@ function Header({ onCustomize }) {
   useEffect(() => setOpen(false), [location.pathname]);
   useEffect(() => onAuthStateChanged(auth, async currentUser => {
     setAccountUser(currentUser || null);
-    if (!currentUser) { setAccountProfile(null); return; }
+    if (!currentUser) { setAccountProfile(null); setCanOpenPortal(false); return; }
+    setCanOpenPortal(currentUser.uid === FOUNDER_UID);
     try {
       const profileSnap = await getDoc(doc(db, "publicProfiles", currentUser.uid));
       let safeProfile = profileSnap.exists() ? profileSnap.data() : null;
+      let staffRecord = null;
+      if (currentUser.uid !== FOUNDER_UID) { const staffSnap = await getDoc(doc(db,"staffProfiles",currentUser.uid)); staffRecord = staffSnap.exists() ? staffSnap.data() : null; }
+      const approvedStaff = !!staffRecord && staffRecord.active === true && staffRecord.status !== "Suspended";
+      setCanOpenPortal(currentUser.uid === FOUNDER_UID || approvedStaff);
       if (!safeProfile && currentUser.uid === FOUNDER_UID) {
         safeProfile = {uid:currentUser.uid,displayName:currentUser.displayName||"Tanish",username:"",role:"Founder",bio:"",photoUrl:"",instagramUrl:"",discordUrl:"",websiteUrl:"",status:"active"};
         await setDoc(doc(db,"publicProfiles",currentUser.uid),safeProfile);
+      } else if (!safeProfile && approvedStaff) {
+        safeProfile = {uid:currentUser.uid,displayName:staffRecord.name||staffRecord.username||currentUser.displayName||"Zelvon member",username:staffRecord.username||"",role:staffRecord.role||"Member",bio:"",photoUrl:"",backgroundUrl:"",instagramUrl:"",discordUrl:"",websiteUrl:"",status:"active"};
+        await setDoc(doc(db,"publicProfiles",currentUser.uid),safeProfile);
       } else if (!safeProfile) {
-        const staffSnap = await getDoc(doc(db,"staffProfiles",currentUser.uid));
-        if (staffSnap.exists() && staffSnap.data().active === true) {
-          const staff = staffSnap.data();
-          safeProfile = {uid:currentUser.uid,displayName:staff.name||staff.username||currentUser.displayName||"Zelvon member",username:staff.username||"",role:staff.role||"Member",bio:"",photoUrl:"",instagramUrl:"",discordUrl:"",websiteUrl:"",status:"active"};
-          await setDoc(doc(db,"publicProfiles",currentUser.uid),safeProfile);
-        }
+        safeProfile = {uid:currentUser.uid,displayName:currentUser.displayName||"Zelvon member",username:"",role:"Member",bio:"",photoUrl:"",backgroundUrl:"",instagramUrl:"",discordUrl:"",websiteUrl:"",status:"active"};
+        await setDoc(doc(db,"publicProfiles",currentUser.uid),safeProfile);
       }
       setAccountProfile(safeProfile);
-      setProfileDraft({displayName:safeProfile?.displayName||currentUser.displayName||"",bio:safeProfile?.bio||"",instagramUrl:safeProfile?.instagramUrl||"",discordUrl:safeProfile?.discordUrl||"",websiteUrl:safeProfile?.websiteUrl||""});
+      setProfileDraft({displayName:safeProfile?.displayName||currentUser.displayName||"",bio:safeProfile?.bio||"",instagramUrl:safeProfile?.instagramUrl||"",discordUrl:safeProfile?.discordUrl||"",websiteUrl:safeProfile?.websiteUrl||"",photoUrl:safeProfile?.photoUrl||"",backgroundUrl:safeProfile?.backgroundUrl||""});
     } catch { setAccountProfile(null); }
   }), []);
   useEffect(() => {
@@ -143,6 +159,8 @@ function Header({ onCustomize }) {
         instagramUrl:profileDraft.instagramUrl.trim().slice(0,300),
         discordUrl:profileDraft.discordUrl.trim().slice(0,300),
         websiteUrl:profileDraft.websiteUrl.trim().slice(0,300),
+        photoUrl:profileDraft.photoUrl||"",
+        backgroundUrl:profileDraft.backgroundUrl||"",
         updatedAt:serverTimestamp()
       };
       if (!clean.displayName) throw new Error("Please enter your display name.");
@@ -165,9 +183,9 @@ function Header({ onCustomize }) {
     <>
       <header className="site-header">
         <div className="container nav-wrap">
-          <Link to="/" className="brand">
-            <span className="brand-mark">Z</span>
-            <span>ZELVON<span className="brand-light"> STUDIOS</span><small>Digital experiences, thoughtfully built.</small></span>
+          <Link to="/" className="brand" aria-label="Zelvon Studios home">
+            <span className="brand-monogram" aria-hidden="true"><i>Z</i><i>S</i></span>
+            <span className="brand-wordmark">ZELVON STUDIOS<small>Digital experiences, thoughtfully built.</small></span>
           </Link>
           <nav className={open ? "main-nav open" : "main-nav"}>
             {navItems.map(([label, path]) => <NavLink key={path} to={path} end={path === "/"}>{label}</NavLink>)}
@@ -193,7 +211,7 @@ function Header({ onCustomize }) {
             </div>
             <button className={section==="profile"?"active":""} onClick={()=>{setSection("profile");setSelectedMember(null);}}><UserRound size={17}/> My Profile</button>
             <button className={section==="members"?"active":""} onClick={()=>{setSection("members");setSelectedMember(null);}}><Users size={17}/> Members</button>
-            {accountUser && <Link className="site-profile-portal-link" to={portalPath} onClick={()=>setOpen(false)}><Crown size={17}/>{isFounder?"Open Founder Portal":"Open Studio Portal"}<ArrowUpRight size={15}/></Link>}
+            {canOpenPortal && <Link className="site-profile-portal-link" to={portalPath} onClick={()=>setOpen(false)}><Crown size={17}/>{isFounder?"Open Founder Portal":"Open Studio Portal"}<ArrowUpRight size={15}/></Link>}
             <div className="site-profile-sidebar-foot"><span>Public profiles show roles and approved profile details only.</span><button onClick={()=>setOpen(false)}><X size={16}/> Close</button></div>
           </aside>
           <div className="site-profile-main">
@@ -214,10 +232,10 @@ function Header({ onCustomize }) {
               </button>)}
               {visibleMembers.length===0&&<p className="site-members-empty">No public member profiles found yet.</p>}</div>
             </div> : <div className="site-my-profile">
-              <div className="site-public-profile-card compact"><span className="site-public-avatar">{accountProfile?.photoUrl?<img src={accountProfile.photoUrl} alt=""/>:initials}</span><h3>{accountUser?displayName:"Guest visitor"}</h3><span className="site-public-role">{accountUser?displayRole:"Not signed in"}</span><p>{accountProfile?.bio||"Add a short introduction to your public Zelvon profile."}</p><div className="site-public-links">{accountProfile?.instagramUrl&&<a href={accountProfile.instagramUrl} target="_blank" rel="noreferrer"><Instagram size={16}/> Instagram</a>}{accountProfile?.discordUrl&&<a href={accountProfile.discordUrl} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Discord</a>}{accountProfile?.websiteUrl&&<a href={accountProfile.websiteUrl} target="_blank" rel="noreferrer"><Globe size={16}/> Website / Contact</a>}</div></div>
-              {accountUser&&<div className="site-profile-editor"><b>Edit your public profile</b><label>Display name<input maxLength={60} value={profileDraft.displayName} onChange={e=>setProfileDraft(v=>({...v,displayName:e.target.value}))}/></label><label>Bio<textarea maxLength={240} rows={3} value={profileDraft.bio} onChange={e=>setProfileDraft(v=>({...v,bio:e.target.value}))}/></label><label>Instagram URL<input type="url" value={profileDraft.instagramUrl} onChange={e=>setProfileDraft(v=>({...v,instagramUrl:e.target.value}))} placeholder="https://instagram.com/..."/></label><label>Discord URL<input type="url" value={profileDraft.discordUrl} onChange={e=>setProfileDraft(v=>({...v,discordUrl:e.target.value}))} placeholder="https://discord.gg/..."/></label><label>Website / contact URL<input type="url" value={profileDraft.websiteUrl} onChange={e=>setProfileDraft(v=>({...v,websiteUrl:e.target.value}))} placeholder="https://..."/></label><button className="primary-btn" disabled={profileBusy} onClick={savePublicProfile}><Save size={16}/>{profileBusy?"Saving...":"Save public profile"}</button>{profileMessage&&<p className="site-profile-message">{profileMessage}</p>}</div>}
+              <div className="site-public-profile-card compact" style={accountProfile?.backgroundUrl?{backgroundImage:`linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.94)),url(${accountProfile.backgroundUrl})`,backgroundSize:"cover",backgroundPosition:"center"}:{}}><span className="site-public-avatar">{accountProfile?.photoUrl?<img src={accountProfile.photoUrl} alt=""/>:initials}</span><h3>{accountUser?displayName:"Guest visitor"}</h3><span className="site-public-role">{accountUser?displayRole:"Not signed in"}</span><p>{accountProfile?.bio||"Add a short introduction to your public Zelvon profile."}</p><div className="site-public-links">{accountProfile?.instagramUrl&&<a href={accountProfile.instagramUrl} target="_blank" rel="noreferrer"><Instagram size={16}/> Instagram</a>}{accountProfile?.discordUrl&&<a href={accountProfile.discordUrl} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Discord</a>}{accountProfile?.websiteUrl&&<a href={accountProfile.websiteUrl} target="_blank" rel="noreferrer"><Globe size={16}/> Website / Contact</a>}</div></div>
+              {accountUser&&<div className="site-profile-editor"><b>Edit your public profile</b><div className="profile-upload-grid"><label className="site-photo-upload"><Camera size={16}/> Profile picture from device<input type="file" accept="image/*" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{const photoUrl=await compressProfileImage(file,160*1024);setProfileDraft(v=>({...v,photoUrl}));setProfileMessage("Profile picture ready. Save to publish.");}catch(err){setProfileMessage(err.message);}e.target.value="";}}/></label><label className="site-photo-upload"><Image size={16}/> Background image from device<input type="file" accept="image/*" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{const backgroundUrl=await compressProfileImage(file,240*1024);setProfileDraft(v=>({...v,backgroundUrl}));setProfileMessage("Background image ready. Save to publish.");}catch(err){setProfileMessage(err.message);}e.target.value="";}}/></label></div><div className="profile-upload-previews">{profileDraft.photoUrl&&<img className="profile-preview-avatar" src={profileDraft.photoUrl} alt="Profile preview"/>}{profileDraft.backgroundUrl&&<div className="profile-preview-background" style={{backgroundImage:`url(${profileDraft.backgroundUrl})`}}>Background preview</div>}</div><div className="profile-upload-actions"><button type="button" onClick={()=>setProfileDraft(v=>({...v,photoUrl:""}))}>Remove photo</button><button type="button" onClick={()=>setProfileDraft(v=>({...v,backgroundUrl:""}))}>Remove background</button></div><label>Display name<input maxLength={60} value={profileDraft.displayName} onChange={e=>setProfileDraft(v=>({...v,displayName:e.target.value}))}/></label><label>Bio<textarea maxLength={240} rows={3} value={profileDraft.bio} onChange={e=>setProfileDraft(v=>({...v,bio:e.target.value}))}/></label><label>Instagram URL<input type="url" value={profileDraft.instagramUrl} onChange={e=>setProfileDraft(v=>({...v,instagramUrl:e.target.value}))} placeholder="https://instagram.com/..."/></label><label>Discord URL<input type="url" value={profileDraft.discordUrl} onChange={e=>setProfileDraft(v=>({...v,discordUrl:e.target.value}))} placeholder="https://discord.gg/..."/></label><label>Website / contact URL<input type="url" value={profileDraft.websiteUrl} onChange={e=>setProfileDraft(v=>({...v,websiteUrl:e.target.value}))} placeholder="https://..."/></label><button className="primary-btn" disabled={profileBusy} onClick={savePublicProfile}><Save size={16}/>{profileBusy?"Saving...":"Save public profile"}</button>{profileMessage&&<p className="site-profile-message">{profileMessage}</p>}</div>}
               <div className="site-profile-facts"><div><small>PUBLIC ROLE</small><b>{accountUser?displayRole:"Guest"}</b></div><div><small>ACCOUNT</small><b>{accountUser?(isFounder?"Founder account":"Studio team account"):"Visitor"}</b></div><div><small>VISIBILITY</small><b>{accountUser?"Visible in Members":"Browse public members"}</b></div></div>
-              {accountUser ? <Link className="primary-btn" to={portalPath} onClick={()=>setOpen(false)}>{isFounder?"Open Founder Portal":"Open Studio Portal"} <ArrowUpRight size={16}/></Link> : <Link className="primary-btn" to="/studio" onClick={()=>setOpen(false)}>Sign in to your account <ArrowUpRight size={16}/></Link>}
+              {canOpenPortal ? <Link className="primary-btn" to={portalPath} onClick={()=>setOpen(false)}>{isFounder?"Open Founder Portal":"Open Studio Portal"} <ArrowUpRight size={16}/></Link> : !accountUser ? <Link className="primary-btn" to="/studio" onClick={()=>setOpen(false)}>Sign in to your account <ArrowUpRight size={16}/></Link> : <p className="site-profile-note">Your account has public profile access. Studio Portal access is reserved for approved staff.</p>}
             </div>}
           </div>
         </section>
