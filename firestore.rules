@@ -228,7 +228,7 @@ service cloud.firestore {
           && uid != request.auth.uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role','active','status','warningCount','permissions','suspensionUntil','updatedAt'])
           && (request.resource.data.role == resource.data.role
-            || (request.resource.data.role != resource.data.role && (staffCan('promoteStaff') || staffCan('demoteStaff') || staffCan('manageRoles'))))
+            || (request.resource.data.role != resource.data.role && (staffCan('promoteStaff') || staffCan('demoteStaff') || staffCan('manageRoles') || (staffCan('warnStaff') && request.resource.data.warningCount > resource.data.warningCount && request.resource.data.role == 'Member'))))
           && (request.resource.data.active == resource.data.active
             || staffCan('suspendStaff')
             || (staffCan('warnStaff') && request.resource.data.status == 'Suspended' && request.resource.data.warningCount > resource.data.warningCount))
@@ -277,8 +277,8 @@ service cloud.firestore {
           && request.resource.data.reason.size() <= 1000
           && ((request.resource.data.type == 'warning' && staffCan('warnStaff'))
             || (request.resource.data.type == 'promotion' && staffCan('promoteStaff'))
-            || (request.resource.data.type == 'demotion' && staffCan('demoteStaff'))
-            || (request.resource.data.type == 'suspension' && staffCan('suspendStaff'))
+            || (request.resource.data.type == 'demotion' && (staffCan('demoteStaff') || staffCan('warnStaff')))
+            || (request.resource.data.type == 'suspension' && (staffCan('suspendStaff') || staffCan('warnStaff'))
             || (request.resource.data.type == 'reinstate' && staffCan('suspendStaff'))));
       allow update, delete: if isFounder();
     }
