@@ -230,7 +230,8 @@ service cloud.firestore {
           && (request.resource.data.role == resource.data.role
             || (request.resource.data.role != resource.data.role && (staffCan('promoteStaff') || staffCan('demoteStaff') || staffCan('manageRoles'))))
           && (request.resource.data.active == resource.data.active
-            || staffCan('suspendStaff'))
+            || staffCan('suspendStaff')
+            || (staffCan('warnStaff') && request.resource.data.status == 'Suspended' && request.resource.data.warningCount > resource.data.warningCount))
           && (request.resource.data.warningCount == resource.data.warningCount
             || staffCan('warnStaff'))
           && (request.resource.data.permissions == resource.data.permissions
