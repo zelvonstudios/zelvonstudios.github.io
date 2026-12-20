@@ -111,7 +111,8 @@ function Header({ onCustomize }) {
       let safeProfile = profileSnap.exists() ? profileSnap.data() : null;
       let staffRecord = null;
       if (currentUser.uid !== FOUNDER_UID) { const staffSnap = await getDoc(doc(db,"staffProfiles",currentUser.uid)); staffRecord = staffSnap.exists() ? staffSnap.data() : null; }
-      const approvedStaff = !!staffRecord && staffRecord.active === true && staffRecord.status !== "Suspended";
+      const suspensionEnd = staffRecord?.suspensionUntil?.toMillis?.() || staffRecord?.suspensionUntil?.toDate?.()?.getTime?.() || 0;
+      const approvedStaff = !!staffRecord && (staffRecord.active === true || (staffRecord.status === "Suspended" && suspensionEnd > 0 && suspensionEnd <= Date.now()));
       setCanOpenPortal(currentUser.uid === FOUNDER_UID || approvedStaff);
       if (!safeProfile && currentUser.uid === FOUNDER_UID) {
         safeProfile = {uid:currentUser.uid,displayName:currentUser.displayName||"Tanish",username:"",role:"Founder",bio:"",photoUrl:"",instagramUrl:"",discordUrl:"",websiteUrl:"",status:"active"};
