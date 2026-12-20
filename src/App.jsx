@@ -171,6 +171,11 @@ function Header({ onCustomize }) {
     } catch(e) { setProfileMessage(e.message || "Could not save your profile."); }
     finally { setProfileBusy(false); }
   }
+  async function handleProfileSignOut() {
+    await signOut(auth);
+    setAccountUser(null); setAccountProfile(null); setCanOpenPortal(false); setOpen(false);
+  }
+
   const visibleMembers = members.filter(member => {
     const haystack = [member.displayName, member.username, member.role, member.bio].join(" ").toLowerCase();
     return haystack.includes(search.toLowerCase());
@@ -213,6 +218,7 @@ function Header({ onCustomize }) {
             <button className={section==="profile"?"active":""} onClick={()=>{setSection("profile");setSelectedMember(null);}}><UserRound size={17}/> My Profile</button>
             <button className={section==="members"?"active":""} onClick={()=>{setSection("members");setSelectedMember(null);}}><Users size={17}/> Members</button>
             {canOpenPortal && <Link className="site-profile-portal-link" to={portalPath} onClick={()=>setOpen(false)}><Crown size={17}/>{isFounder?"Open Founder Portal":"Open Studio Portal"}<ArrowUpRight size={15}/></Link>}
+            {accountUser && <button className="site-profile-signout" onClick={handleProfileSignOut}><LogOut size={16}/> Sign out of this account</button>}
             <div className="site-profile-sidebar-foot"><span>Public profiles show roles and approved profile details only.</span><button onClick={()=>setOpen(false)}><X size={16}/> Close</button></div>
           </aside>
           <div className="site-profile-main">
