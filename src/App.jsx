@@ -864,9 +864,19 @@ function PortalDashboard({ isFounder }) {
           setAuthorised(true);
         } else if (!isFounder && currentUser.uid !== FOUNDER_UID) {
           const staffSnap = await getDoc(doc(db,"staffProfiles",currentUser.uid));
-          if (staffSnap.exists() && staffSnap.data().active === true) {
-            setUser(currentUser);
-            setAuthorised(true);
+          if (staffSnap.exists()) {
+            const staff = staffSnap.data();
+            const suspensionEnd = staff.suspensionUntil?.toMillis?.() || staff.suspensionUntil?.toDate?.()?.getTime?.() || 0;
+            const suspensionExpired = staff.status === "Suspended" && suspensionEnd > 0 && suspensionEnd <= Date.now();
+            if (staff.active === true || suspensionExpired) {
+              if (suspensionExpired) await updateDoc(doc(db,"staffProfiles",currentUser.uid),{active:true,status:"Active",suspensionUntil:null,updatedAt:serverTimestamp()});
+              setUser(currentUser);
+              setAuthorised(true);
+            } else {
+              await signOut(auth);
+              setAuthorised(false);
+              navigate("/studio");
+            }
           } else {
             await signOut(auth);
             setAuthorised(false);
