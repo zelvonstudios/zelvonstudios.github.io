@@ -18,7 +18,9 @@ service cloud.firestore {
     function activeStaff() {
       return signedIn()
         && exists(/databases/$(database)/documents/staffProfiles/$(request.auth.uid))
-        && staffProfile().active == true;
+        && (staffProfile().active == true
+          || (staffProfile().status == 'Suspended'
+            && staffProfile().suspensionUntil <= request.time));
     }
 
     function staffCan(permission) {
@@ -231,6 +233,12 @@ service cloud.firestore {
             || staffCan('warnStaff'))
           && (request.resource.data.permissions == resource.data.permissions
             || (staffCan('editStaffPermissions') && permissionsWithinCaller())));
+      allow update: if signedIn() && request.auth.uid == uid
+        && resource.data.status == 'Suspended'
+        && resource.data.suspensionUntil <= request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active','status','suspensionUntil','updatedAt'])
+        && request.resource.data.active == true
+        && request.resource.data.status == 'Active';
     }
 
     match /staffRoles/{roleId} {
@@ -240,6 +248,20 @@ service cloud.firestore {
           && request.resource.data.keys().hasAll(['name','permissions'])
           && permissionsWithinCaller());
       allow delete: if isFounder() || staffCan('manageRoles');
+    }
+
+    match /staffNotifications/{notificationId} {
+      allow read: if isFounder() || (signedIn() && resource.data.staffUid == request.auth.uid);
+      allow create: if isFounder()
+        || (signedIn() && request.resource.data.staffUid != request.auth.uid
+          && ((request.resource.data.type == 'warning' && staffCan('warnStaff'))
+            || (request.resource.data.type == 'suspension' && staffCan('suspendStaff'))
+            || (request.resource.data.type == 'promotion' && staffCan('promoteStaff'))
+            || (request.resource.data.type == 'demotion' && staffCan('demoteStaff'))));
+      allow update: if signedIn() && resource.data.staffUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read','readAt'])
+        && request.resource.data.read == true;
+      allow delete: if isFounder();
     }
 
     match /staffDiscipline/{recordId} {
