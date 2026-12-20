@@ -943,17 +943,17 @@ export default function App() {
     const dark = luminance < 0.48;
     document.documentElement.dataset.palette = dark ? "dark" : "light";
     document.documentElement.style.setProperty("--page-bg", backgroundColor);
-    document.documentElement.style.setProperty("--ink", dark ? "#f4f7ff" : "#202b43");
-    document.documentElement.style.setProperty("--muted", dark ? "#c0c9da" : "#74809a");
-    document.documentElement.style.setProperty("--line", dark ? "#43516a" : "#e7ebf5");
-    document.documentElement.style.setProperty("--surface", dark ? "#202b3d" : "#ffffff");
-    document.documentElement.style.setProperty("--soft", dark ? "#2a3850" : "#f0f4ff");
+    document.documentElement.style.setProperty("--ink", dark ? "#f4f0e8" : "#2d2924");
+    document.documentElement.style.setProperty("--muted", dark ? "#c9bdab" : "#82786b");
+    document.documentElement.style.setProperty("--line", dark ? "#514638" : "#e8dfd2");
+    document.documentElement.style.setProperty("--surface", dark ? "#2b261f" : "#fffdf9");
+    document.documentElement.style.setProperty("--soft", dark ? "#393126" : "#f4eee5");
     document.body.style.background = backgroundColor;
     try { localStorage.setItem("zelvon-personal-background-color",backgroundColor); } catch {}
   },[backgroundColor]);
   useEffect(() => {
     const savedAccent=siteContent.design?.accent;
-    if(savedAccent && /^#[0-9a-fA-F]{6}$/.test(savedAccent) && savedAccent.toLowerCase() !== "#4778ed") setAccent(savedAccent);
+    if(savedAccent && ["#b89562","#a77d43","#d0ad73","#806342"].includes(savedAccent.toLowerCase())) setAccent(savedAccent);
     else setAccent("#b89562");
     const savedRadius=siteContent.design?.radius;
     if(savedRadius) setRadius(Math.max(0,Math.min(2,parseInt(savedRadius,10)/8-1)));
