@@ -217,7 +217,7 @@ function Header({ onCustomize }) {
           </aside>
           <div className="site-profile-main">
             <div className="site-profile-main-head"><div><span className="eyebrow">ZELVON STUDIOS</span><h2>{selectedMember ? "Member profile" : section==="members" ? "Our members" : "My profile"}</h2><p>{selectedMember ? "Public team profile" : section==="members" ? "Discover the people behind the studio." : "Your public identity and studio access."}</p></div><button className="icon-btn" onClick={()=>setOpen(false)} aria-label="Close profile centre"><X size={19}/></button></div>
-            {selectedMember ? <div className="site-public-profile-card">
+            {selectedMember ? <div className="site-public-profile-card" style={selectedMember.backgroundUrl?{backgroundImage:`linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.93)),url(${selectedMember.backgroundUrl})`,backgroundSize:"cover",backgroundPosition:"center"}:{}}>
               <span className="site-public-avatar">{selectedMember.photoUrl?<img src={selectedMember.photoUrl} alt=""/>:(selectedMember.displayName||"Z").split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()}</span>
               <h3>{selectedMember.displayName||"Zelvon member"}</h3><span className="site-public-role">{selectedMember.id===FOUNDER_UID?"Founder":selectedMember.role||"Member"}</span>
               <p>{selectedMember.bio||"A member of the Zelvon Studios team."}</p>
