@@ -279,20 +279,20 @@ function CustomizePanel({ open, onClose, accent, setAccent, radius, setRadius, b
           <h4>Personal background colour</h4>
           <p className="muted">Only you see this colour on this device. It does not change the website for other visitors.</p>
           <div className="swatches">
-            {["#fbfcff","#eef3ff","#eaf8f4","#fff4e8","#f7efff","#202938"].map(c => (
+            {["#faf7f2","#f2eadf","#fffdf9","#eee3d2","#f4eee5","#e8dccb"].map(c => (
               <button key={c} type="button" aria-label={"Set background colour " + c} className={"swatch " + (backgroundColor === c ? "active" : "")} style={{ background: c }} onClick={() => setBackgroundColor(c)} />
             ))}
             <label className="swatch custom-color-swatch" title="Choose a custom background colour">
               <input aria-label="Choose custom background colour" type="color" value={backgroundColor} onChange={e => setBackgroundColor(e.target.value)}/>
             </label>
           </div>
-          <button type="button" className="background-reset" onClick={() => setBackgroundColor("#fbfcff")}>Reset background colour</button>
+          <button type="button" className="background-reset" onClick={() => setBackgroundColor("#faf7f2")}>Reset background colour</button>
         </div>
 
         <div className="panel-section">
           <h4>Accent color</h4>
           <div className="swatches">
-            {["#4778ed","#8064e8","#22a88a","#df7196"].map(c => (
+            {["#b89562","#a77d43","#d0ad73","#806342"].map(c => (
               <button
                 key={c}
                 className={`swatch ${accent === c ? "active" : ""}`}
