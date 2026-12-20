@@ -257,7 +257,8 @@ service cloud.firestore {
           && ((request.resource.data.type == 'warning' && staffCan('warnStaff'))
             || (request.resource.data.type == 'suspension' && staffCan('suspendStaff'))
             || (request.resource.data.type == 'promotion' && staffCan('promoteStaff'))
-            || (request.resource.data.type == 'demotion' && staffCan('demoteStaff'))));
+            || (request.resource.data.type == 'demotion' && staffCan('demoteStaff'))
+            || (request.resource.data.type == 'reinstate' && staffCan('suspendStaff'))));
       allow update: if signedIn() && resource.data.staffUid == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read','readAt'])
         && request.resource.data.read == true;
@@ -265,7 +266,7 @@ service cloud.firestore {
     }
 
     match /staffDiscipline/{recordId} {
-      allow read: if isFounder() || staffCan('viewDiscipline') || staffCan('viewAuditLog');
+      allow read: if isFounder() || staffCan('viewDiscipline') || staffCan('viewAuditLog') || staffCan('warnStaff');
       allow create: if isFounder()
         || (request.resource.data.staffUid != request.auth.uid
           && request.resource.data.reason is string
