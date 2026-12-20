@@ -511,3 +511,76 @@ picture img{display:block;width:100%;height:100%;object-fit:cover}
 .site-public-links a{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #e4eaf5;border-radius:10px;background:#fff;color:#4d6eae;text-decoration:none;font-size:11px;font-weight:750}
 .site-public-links a:hover{border-color:#9bb7ef;background:#f5f8ff}
 @media(max-width:700px){.site-profile-editor{padding:13px}.site-public-links a{font-size:10px;padding:7px 9px}}
+
+
+/* ZELVON STUDIOS V2 — ivory, champagne and connected ZS identity */
+:root{--accent:#b89562;--ink:#2d2924;--muted:#82786b;--line:#e8dfd2;--surface:#fffdf9;--soft:#f4eee5;--page-bg:#faf7f2}
+html,body{background:#faf7f2;color:#2d2924}
+body{font-family:"DM Sans",system-ui,sans-serif}
+.app-shell{background:#faf7f2;color:#2d2924}
+.site-header{background:rgba(250,247,242,.94);border-bottom:1px solid #e9e0d5;backdrop-filter:blur(18px)}
+.nav-wrap{height:94px;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;position:relative}
+.brand{grid-column:2;grid-row:1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:0;color:#a78352;text-decoration:none;position:relative;z-index:2}
+.brand-monogram{height:54px;width:74px;position:relative;display:block;color:#b18a52;font-family:"Cormorant Garamond",Georgia,serif;font-size:52px;font-weight:500;line-height:1}
+.brand-monogram i{position:absolute;font-style:italic;background:linear-gradient(135deg,#8b6535 0%,#d8b77e 34%,#a77d43 65%,#ecd7a7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.brand-monogram i:first-child{left:4px;top:-3px;z-index:1}
+.brand-monogram i:last-child{left:29px;top:3px;z-index:2}
+.brand-wordmark{font:500 11px "Cormorant Garamond",Georgia,serif;letter-spacing:.28em;color:#987447;white-space:nowrap}
+.brand-wordmark small{display:block;text-align:center;font:500 7px "DM Sans",sans-serif;letter-spacing:.14em;color:#a99880;margin-top:4px}
+.main-nav{display:none;position:absolute;z-index:40;top:calc(100% - 1px);left:0;right:auto;min-width:230px;padding:13px;background:#fffdf9;border:1px solid #e8dfd2;border-radius:0 0 17px 17px;box-shadow:0 18px 45px #4c382016;align-items:stretch;gap:3px}
+.main-nav.open{display:grid}
+.main-nav a{padding:11px 13px;border-radius:9px;color:#675d51;font-size:12px}
+.main-nav a:hover,.main-nav a.active{background:#f4eee5;color:#967044}
+.nav-actions{grid-column:3;grid-row:1;justify-self:end;gap:8px}
+.menu-btn{display:grid;position:absolute;left:0;top:50%;transform:translateY(-50%);background:#f3ede4;color:#6f5b3e;border:1px solid #e7dccb}
+.customize-btn{background:#f2eadf;color:#80643e;border:1px solid #e8dccb}
+.nav-cta,.primary-btn{background:linear-gradient(110deg,#a77d43,#d0ad73 52%,#a77b43);color:#fffdf8;box-shadow:0 9px 24px #a47b4326;border:1px solid #b18a54}
+.secondary-btn{border-color:#dfd2bf;color:#79613f;background:#fffdf9}
+.site-profile-btn{background:#fffdf9;border-color:#e5d9c8;color:#826744}
+.icon-btn{background:#f1ebe2;color:#786448}
+.eyebrow{color:#a17d4c}
+.gradient-text{background:linear-gradient(100deg,#a77d43,#d2b27d 55%,#9c7443);-webkit-background-clip:text;background-clip:text}
+.hero h1,.page-intro h1,.portal-header h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.035em;color:#29251f}
+.hero h1{font-size:clamp(48px,5.8vw,76px);line-height:1.02}
+.hero p,.page-intro p{color:#746b60}
+.hero-image,.hero-visual,.service-card,.feature-card,.project-card,.review-card{border-color:#e8dfd2}
+.card,.panel,.portal-panel{border-color:#e8dfd2}
+.section-title h2,.page-intro h1,.founder-workspace-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:#2c2822}
+.section-title h2{font-size:clamp(34px,4vw,48px)}
+.founder-admin{gap:18px}
+.founder-sidebar{background:#fffdf9;border-color:#e8dfd2;box-shadow:0 12px 35px #5c47200b}
+.founder-sidebar-title,.portal-nav-label{color:#a18b6c}
+.founder-sidebar button{color:#746858}
+.founder-sidebar button.active{background:#f3ebdf;color:#967044}
+.founder-workspace-head{border-bottom-color:#e8dfd2}
+.founder-workspace-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px}
+.portal-header{border-bottom-color:#e8dfd2}
+.portal-page,.portal-loading{color:#2d2924}
+.portal-header p,.founder-workspace-head p{color:#84796b}
+.cms-metric,.portal-project-card,.portal-staff-card,.cms-record,.cms-editor,.portal-panel{background:#fffdf9;border-color:#e8dfd2}
+.portal-staff-card,.cms-editor{box-shadow:0 8px 25px #6b51200a}
+.portal-task-row,.portal-task-list article{border-color:#eee6dc}
+.portal-status{color:#8c6c3e}
+.site-profile-backdrop{background:rgba(45,37,27,.48)}
+.site-profile-centre{background:#fffdf9;border-color:#e6dac9;color:#332b22}
+.site-profile-sidebar{background:#f5f0e8;border-color:#e6dac9}
+.site-profile-symbol,.site-profile-sidebar>button.active{background:#eee3d2;color:#927044;border-color:#d8c4a5}
+.site-profile-brand b,.site-profile-user b,.site-profile-main-head h2,.site-public-profile-card h3{color:#342b21}
+.site-profile-brand small,.site-profile-user small,.site-profile-main-head p{color:#8a7c69}
+.site-profile-user,.site-profile-portal-link,.site-profile-editor,.site-public-profile-card{background:#fffdf9;border-color:#e8dfd2}
+.site-profile-portal-link,.site-public-role{color:#927044}
+.site-public-role{background:#f2eadf}
+.site-profile-facts>div{background:#f7f2eb;border-color:#e8dfd2}
+.site-profile-facts b{color:#514537}
+.site-profile-editor input,.site-profile-editor textarea{background:#fffdf9;border-color:#e5d9c8;color:#342b21}
+.site-photo-upload{background:#f8f3eb;border-color:#d8c4a5;color:#8d6a3e!important}
+.site-profile-note{font-size:12px;line-height:1.7;color:#817565;background:#f7f2eb;border:1px solid #e8dfd2;padding:13px;border-radius:12px}
+.profile-upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.profile-upload-previews{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.profile-preview-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #d5b783}
+.profile-preview-background{min-height:75px;flex:1;min-width:150px;border-radius:12px;background-size:cover;background-position:center;display:grid;place-items:center;color:#473a2b;font-size:11px;font-weight:800;text-shadow:0 1px 5px white;padding:10px}
+.profile-upload-actions{display:flex;gap:8px;flex-wrap:wrap}
+.profile-upload-actions button{border:1px solid #e5d9c8;border-radius:9px;background:#faf7f2;color:#80643e;padding:8px 10px;font:700 10px "DM Sans",sans-serif}
+@media(max-width:980px){.nav-wrap{height:82px}.nav-cta{display:none}.customize-btn{padding:10px 11px}.brand-monogram{font-size:46px;height:48px}.brand-wordmark{font-size:10px}}
+@media(max-width:700px){.nav-wrap{height:78px;grid-template-columns:1fr auto 1fr}.brand{grid-column:2}.brand-monogram{height:45px;font-size:44px;width:64px}.brand-monogram i:last-child{left:25px}.brand-wordmark{font-size:9px;letter-spacing:.23em}.brand-wordmark small{font-size:6px}.nav-actions{gap:5px}.customize-btn{display:none}.main-nav{left:0;right:0;width:100%;border-radius:0 0 15px 15px}.profile-upload-grid{grid-template-columns:1fr}.site-profile-centre{background:#fffdf9}}
+@media(max-width:380px){.brand-wordmark{letter-spacing:.16em}.brand-monogram{transform:scale(.92)}}
