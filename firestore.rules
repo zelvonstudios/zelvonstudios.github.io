@@ -203,24 +203,22 @@ service cloud.firestore {
           && request.resource.data.discordUrl is string && request.resource.data.discordUrl.size() <= 300
           && request.resource.data.websiteUrl is string && request.resource.data.websiteUrl.size() <= 300);
       allow update: if isFounder()
-        || (signedIn() && request.auth.uid == uid
+        || (activeStaff() && request.auth.uid == uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','bio','photoUrl','backgroundUrl','instagramUrl','discordUrl','websiteUrl','status','lastSeen','updatedAt'])
-          && request.resource.data.displayName is string
-          && request.resource.data.displayName.size() <= 60
-          && request.resource.data.bio is string
-          && request.resource.data.bio.size() <= 240
-          && request.resource.data.photoUrl is string
-          && request.resource.data.photoUrl.size() <= 220000
+          && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 60
+          && request.resource.data.bio is string && request.resource.data.bio.size() <= 240
+          && request.resource.data.photoUrl is string && request.resource.data.photoUrl.size() <= 220000
           && (!request.resource.data.keys().hasAny(['backgroundUrl']) || (request.resource.data.backgroundUrl is string && request.resource.data.backgroundUrl.size() <= 330000))
-          && request.resource.data.instagramUrl is string
-          && request.resource.data.instagramUrl.size() <= 300
-          && request.resource.data.discordUrl is string
-          && request.resource.data.discordUrl.size() <= 300
-          && request.resource.data.websiteUrl is string
-          && request.resource.data.websiteUrl.size() <= 300)
-        || (staffCan('manageStaff')
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role','updatedAt'])
-          && (staffCan('promoteStaff') || staffCan('demoteStaff') || staffCan('manageRoles')));
+          && request.resource.data.instagramUrl is string && request.resource.data.instagramUrl.size() <= 300
+          && request.resource.data.discordUrl is string && request.resource.data.discordUrl.size() <= 300
+          && request.resource.data.websiteUrl is string && request.resource.data.websiteUrl.size() <= 300)
+        || (signedIn() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','bio','instagramUrl','discordUrl','websiteUrl','status','lastSeen','updatedAt'])
+          && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 60
+          && request.resource.data.bio is string && request.resource.data.bio.size() <= 240
+          && request.resource.data.instagramUrl is string && request.resource.data.instagramUrl.size() <= 300
+          && request.resource.data.discordUrl is string && request.resource.data.discordUrl.size() <= 300
+          && request.resource.data.websiteUrl is string && request.resource.data.websiteUrl.size() <= 300);
       allow delete: if isFounder();
     }
 
