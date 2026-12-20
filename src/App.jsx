@@ -58,6 +58,18 @@ function ManagedImage({src,...props}) {
   return <img src={resolved||undefined} {...props}/>;
 }
 
+function ManagedProfileBackground({src}) {
+  const [url,setUrl]=useState("");
+  useEffect(()=>{
+    let live=true;
+    if(!src){setUrl("");return()=>{live=false};}
+    if(!src.startsWith("firestore://")){setUrl(src);return()=>{live=false};}
+    getDoc(doc(db,"siteAssets",src.slice(11))).then(snap=>{if(live)setUrl(snap.exists()?snap.data().dataUrl||"": "");}).catch(()=>{if(live)setUrl("");});
+    return()=>{live=false};
+  },[src]);
+  return url?<div className="site-profile-background-image" style={{backgroundImage:"url("+url+")"}} aria-hidden="true"/>:null;
+}
+
 function SiteVisitTracker() {
   const location = useLocation();
   useEffect(() => {
@@ -221,7 +233,7 @@ function Header({ onCustomize }) {
           <div className="nav-actions">
             <button className="customize-btn" onClick={onCustomize}><Palette size={16}/> Customize</button>
             <button className="site-profile-btn" type="button" onClick={() => {setOpen(true);setSection("profile");setSelectedMember(null);}} aria-label="Open Zelvon Profile Centre" title="Profile Centre">
-              {accountProfile?.photoUrl ? <img src={accountProfile.photoUrl} alt=""/> : <UserRound size={19}/>}
+              {accountProfile?.photoUrl ? <ManagedImage src={accountProfile.photoUrl} alt=""/> : <UserRound size={19}/>
               <span>Profile</span>
             </button>
             <Link className="nav-cta" to="/contact">Start a project <ArrowUpRight size={16}/></Link>
@@ -234,7 +246,7 @@ function Header({ onCustomize }) {
           <aside className="site-profile-sidebar">
             <div className="site-profile-brand"><span className="site-profile-symbol"><Users size={18}/></span><div><b>Zelvon Profile Centre</b><small>People, identity & access</small></div></div>
             <div className="site-profile-user">
-              <span className="site-profile-avatar">{accountProfile?.photoUrl?<img src={accountProfile.photoUrl} alt=""/>:initials}</span>
+              <span className="site-profile-avatar">{accountProfile?.photoUrl?<ManagedImage src={accountProfile.photoUrl} alt=""/>:initials}</span>
               <div><b>{accountUser ? displayName : "Guest visitor"}</b><small>{accountUser ? displayRole : "Public access"}</small></div>
             </div>
             <button className={section==="profile"?"active":""} onClick={()=>{setSection("profile");setSelectedMember(null);}}><UserRound size={17}/> My Profile</button>
@@ -245,8 +257,9 @@ function Header({ onCustomize }) {
           </aside>
           <div className="site-profile-main">
             <div className="site-profile-main-head"><div><span className="eyebrow">ZELVON STUDIOS</span><h2>{selectedMember ? "Member profile" : section==="members" ? "Our members" : "My profile"}</h2><p>{selectedMember ? "Public team profile" : section==="members" ? "Discover the people behind the studio." : "Your public identity and studio access."}</p></div><button className="icon-btn" onClick={()=>setOpen(false)} aria-label="Close profile centre"><X size={19}/></button></div>
-            {selectedMember ? <div className="site-public-profile-card" style={selectedMember.backgroundUrl?{backgroundImage:`linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.93)),url(${selectedMember.backgroundUrl})`,backgroundSize:"cover",backgroundPosition:"center"}:{}}>
-              <span className="site-public-avatar">{selectedMember.photoUrl?<img src={selectedMember.photoUrl} alt=""/>:(selectedMember.displayName||"Z").split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()}</span>
+            {selectedMember ? <div className="site-public-profile-card">
+              <ManagedProfileBackground src={selectedMember.backgroundUrl}/>
+              <span className="site-public-avatar">{selectedMember.photoUrl?<ManagedImage src={selectedMember.photoUrl} alt=""/>:(selectedMember.displayName||"Z").split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()}</span>
               <h3>{selectedMember.displayName||"Zelvon member"}</h3><span className="site-public-role">{selectedMember.id===FOUNDER_UID?"Founder":selectedMember.role||"Member"}</span>
               <p>{selectedMember.bio||"A member of the Zelvon Studios team."}</p>
               <div className="site-public-links">{selectedMember.instagramUrl&&<a href={selectedMember.instagramUrl} target="_blank" rel="noreferrer"><Instagram size={16}/> Instagram</a>}{selectedMember.discordUrl&&<a href={selectedMember.discordUrl} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Discord</a>}{selectedMember.websiteUrl&&<a href={selectedMember.websiteUrl} target="_blank" rel="noreferrer"><Globe size={16}/> Website / Contact</a>}</div>
@@ -254,14 +267,14 @@ function Header({ onCustomize }) {
             </div> : section==="members" ? <div className="site-members-content">
               <label className="site-members-search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search members by name or role..."/></label>
               <div className="site-members-grid">{visibleMembers.map(member=><button className="site-member-card" key={member.id} onClick={()=>setSelectedMember(member)}>
-                <span className="site-public-avatar small">{member.photoUrl?<img src={member.photoUrl} alt=""/>:(member.displayName||"Z").split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()}</span>
+                <span className="site-public-avatar small">{member.photoUrl?<ManagedImage src={member.photoUrl} alt=""/>:(member.displayName||"Z").split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()}</span>
                 <span className="site-member-copy"><b>{member.displayName||"Zelvon member"}</b><small>{member.id===FOUNDER_UID?"Founder":member.role||"Member"}</small></span>
                 <span className={memberIsOnline(member)?"site-member-presence online":"site-member-presence"}><i/>{memberIsOnline(member)?"Online":"Offline"}</span>
                 <ArrowUpRight size={16}/>
               </button>)}
               {visibleMembers.length===0&&<p className="site-members-empty">No public member profiles found yet.</p>}</div>
             </div> : <div className="site-my-profile">
-              <div className="site-public-profile-card compact" style={accountProfile?.backgroundUrl?{backgroundImage:`linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.94)),url(${accountProfile.backgroundUrl})`,backgroundSize:"cover",backgroundPosition:"center"}:{}}><span className="site-public-avatar">{accountProfile?.photoUrl?<img src={accountProfile.photoUrl} alt=""/>:initials}</span><h3>{accountUser?displayName:"Guest visitor"}</h3><span className="site-public-role">{accountUser?displayRole:"Not signed in"}</span><p>{accountProfile?.bio||"Add a short introduction to your public Zelvon profile."}</p><div className="site-public-links">{accountProfile?.instagramUrl&&<a href={accountProfile.instagramUrl} target="_blank" rel="noreferrer"><Instagram size={16}/> Instagram</a>}{accountProfile?.discordUrl&&<a href={accountProfile.discordUrl} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Discord</a>}{accountProfile?.websiteUrl&&<a href={accountProfile.websiteUrl} target="_blank" rel="noreferrer"><Globe size={16}/> Website / Contact</a>}</div></div>
+              <div className="site-public-profile-card compact"><ManagedProfileBackground src={accountProfile?.backgroundUrl}/><span className="site-public-avatar">{accountProfile?.photoUrl?<ManagedImage src={accountProfile.photoUrl} alt=""/>:initials}</span><h3>{accountUser?displayName:"Guest visitor"}</h3><span className="site-public-role">{accountUser?displayRole:"Not signed in"}</span><p>{accountProfile?.bio||"Add a short introduction to your public Zelvon profile."}</p><div className="site-public-links">{accountProfile?.instagramUrl&&<a href={accountProfile.instagramUrl} target="_blank" rel="noreferrer"><Instagram size={16}/> Instagram</a>}{accountProfile?.discordUrl&&<a href={accountProfile.discordUrl} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Discord</a>}{accountProfile?.websiteUrl&&<a href={accountProfile.websiteUrl} target="_blank" rel="noreferrer"><Globe size={16}/> Website / Contact</a>}</div></div>
               {!accountUser&&<div className="site-member-signin"><div><b>Create your Zelvon member profile</b><p>Sign in with Google to add your profile picture, background, bio and contact links, and appear in Members.</p></div><button className="primary-btn" type="button" onClick={handleGoogleMemberSignIn} disabled={googleBusy}><Globe size={16}/>{googleBusy?"Connecting Google...":"Continue with Google"}</button>{googleMessage&&<p className="site-profile-message">{googleMessage}</p>}</div>}
               {accountUser&&<div className="site-profile-editor"><b>Edit your public profile</b><div className="profile-upload-grid"><label className="site-photo-upload"><Camera size={16}/> Profile picture from device<input type="file" accept="image/*" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{const photoUrl=await compressProfileImage(file,160*1024);setProfileDraft(v=>({...v,photoUrl}));setProfileMessage("Profile picture ready. Save to publish.");}catch(err){setProfileMessage(err.message);}e.target.value="";}}/></label><label className="site-photo-upload"><Image size={16}/> Background image from device<input type="file" accept="image/*" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{const backgroundUrl=await compressProfileImage(file,240*1024);setProfileDraft(v=>({...v,backgroundUrl}));setProfileMessage("Background image ready. Save to publish.");}catch(err){setProfileMessage(err.message);}e.target.value="";}}/></label></div><div className="profile-upload-previews">{profileDraft.photoUrl&&<img className="profile-preview-avatar" src={profileDraft.photoUrl} alt="Profile preview"/>}{profileDraft.backgroundUrl&&<div className="profile-preview-background" style={{backgroundImage:`url(${profileDraft.backgroundUrl})`}}>Background preview</div>}</div><div className="profile-upload-actions"><button type="button" onClick={()=>setProfileDraft(v=>({...v,photoUrl:""}))}>Remove photo</button><button type="button" onClick={()=>setProfileDraft(v=>({...v,backgroundUrl:""}))}>Remove background</button></div><label>Display name<input maxLength={60} value={profileDraft.displayName} onChange={e=>setProfileDraft(v=>({...v,displayName:e.target.value}))}/></label><label>Bio<textarea maxLength={240} rows={3} value={profileDraft.bio} onChange={e=>setProfileDraft(v=>({...v,bio:e.target.value}))}/></label><label>Instagram URL<input type="url" value={profileDraft.instagramUrl} onChange={e=>setProfileDraft(v=>({...v,instagramUrl:e.target.value}))} placeholder="https://instagram.com/..."/></label><label>Discord URL<input type="url" value={profileDraft.discordUrl} onChange={e=>setProfileDraft(v=>({...v,discordUrl:e.target.value}))} placeholder="https://discord.gg/..."/></label><label>Website / contact URL<input type="url" value={profileDraft.websiteUrl} onChange={e=>setProfileDraft(v=>({...v,websiteUrl:e.target.value}))} placeholder="https://..."/></label><button className="primary-btn" disabled={profileBusy} onClick={savePublicProfile}><Save size={16}/>{profileBusy?"Saving...":"Save public profile"}</button>{profileMessage&&<p className="site-profile-message">{profileMessage}</p>}</div>}
               <div className="site-profile-facts"><div><small>PUBLIC ROLE</small><b>{accountUser?displayRole:"Guest"}</b></div><div><small>ACCOUNT</small><b>{accountUser?(isFounder?"Founder account":"Studio team account"):"Visitor"}</b></div><div><small>VISIBILITY</small><b>{accountUser?"Visible in Members":"Browse public members"}</b></div></div>
