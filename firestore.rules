@@ -235,7 +235,8 @@ service cloud.firestore {
           && (request.resource.data.warningCount == resource.data.warningCount
             || staffCan('warnStaff'))
           && (request.resource.data.permissions == resource.data.permissions
-            || (staffCan('editStaffPermissions') && permissionsWithinCaller())));
+            || (staffCan('editStaffPermissions') && permissionsWithinCaller())
+            || (staffCan('warnStaff') && request.resource.data.warningCount > resource.data.warningCount && request.resource.data.role == 'Member')));
       allow update: if signedIn() && request.auth.uid == uid
         && resource.data.status == 'Suspended'
         && resource.data.suspensionUntil <= request.time
