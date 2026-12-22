@@ -46,7 +46,7 @@ function TicketConversation({ticket,user,staffName,isFounder=false,canChat=false
   {error&&<p className="form-error">{error}</p>}
  </section>;
 }
-\nfunction Panel({title,description,children}){return <section className="portal-panel"><div className="portal-panel-heading"><div><h2>{title}</h2><p>{description}</p></div></div>{children}</section>}
+function Panel({title,description,children}){return <section className="portal-panel"><div className="portal-panel-heading"><div><h2>{title}</h2><p>{description}</p></div></div>{children}</section>}
 function PortalIdentity({user,profile,isFounder=false}) {
  const [open,setOpen]=useState(false);
  const name=isFounder?(user?.displayName||"Studio Founder"):(profile?.name||profile?.username||user?.displayName||"Team member");
