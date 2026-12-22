@@ -729,3 +729,164 @@ body{background:#f5f9ff;color:#172b4d}
 .hero-proof p{color:#6481a3}
 .founder-sidebar,.founder-workspace,.portal-panel,.portal-project-card{box-shadow:0 12px 32px rgba(48,104,163,.055)}
 .portal-project-card{border:1px solid #dce9f8;background:linear-gradient(145deg,#fff,#f8fbff)}
+
+
+/* Final winter-reference redesign across the whole Zelvon website */
+:root{--accent:#0874f5;--page-bg:#f3f8ff;--ink:#122e55;--muted:#627b9d;--line:#d8e8fa;--surface:#fff;--soft:#edf5ff}
+html,body{background:#f3f8ff!important;color:#122e55}body{font-family:Inter,Manrope,"DM Sans",system-ui,sans-serif}
+.app-shell{background:linear-gradient(180deg,#eaf4ff 0%,#f9fcff 49%,#eaf3ff 100%);color:#122e55}
+.container{width:min(1400px,calc(100% - 64px))}
+.site-header{position:sticky;top:0;z-index:80;background:rgba(231,244,255,.9);border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 8px 28px rgba(42,103,174,.11);backdrop-filter:blur(18px)}
+.nav-wrap{height:76px;gap:24px}.brand{gap:11px;color:#0a2c5d;letter-spacing:.04em}
+.brand-snowflake{display:grid;place-items:center;width:54px;height:54px;color:#086ef0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.brand-snowflake svg{filter:drop-shadow(0 3px 5px rgba(6,111,240,.15))}
+.brand-wordmark{font:900 15px/1.12 Inter,system-ui,sans-serif;letter-spacing:.04em;color:#0d2f60}
+.brand-wordmark small{font:500 8px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;color:#6483a9;margin-top:4px}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.1vw,17px);min-width:0;flex:1}
+.main-nav a{display:inline-flex;align-items:center;gap:5px;padding:11px 4px;color:#17365f;font-size:12px;font-weight:800;white-space:nowrap}
+.main-nav a:hover,.main-nav a.active{color:#086df0}.nav-actions{display:flex;align-items:center;gap:10px;flex:none}
+.customize-btn{border:1px solid rgba(255,255,255,.95);background:linear-gradient(145deg,#fff,#eaf4ff);color:#12345f;border-radius:30px;padding:11px 18px;box-shadow:0 5px 16px rgba(25,94,173,.10);font-size:12px}
+.site-profile-btn{position:relative;display:flex;align-items:center;gap:5px;width:70px;height:48px;padding:5px 9px;border:1px solid rgba(255,255,255,.7);border-radius:30px;background:linear-gradient(145deg,#0b3c89,#075cce);color:#fff;box-shadow:0 7px 20px rgba(9,76,162,.22)}
+.site-profile-trigger-avatar{width:34px;height:34px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:rgba(255,255,255,.16);color:#fff}
+.site-profile-trigger-avatar img{width:100%;height:100%;object-fit:cover}
+.site-profile-online-dot{position:absolute;right:11px;bottom:8px;width:9px;height:9px;border:2px solid #084d9f;border-radius:50%;background:#2bd39a}
+.site-profile-btn>svg{flex:none}.menu-btn{display:none;border:1px solid #cfe3fa;background:#f4f9ff;color:#125caf}
+.nav-cta,.primary-btn{background:linear-gradient(110deg,#0874f5,#2498ff 55%,#1268e8);color:#fff;border:1px solid #1681f8;box-shadow:0 9px 24px rgba(20,120,245,.20)}
+.eyebrow{color:#0874e9;font-size:10px;letter-spacing:.14em;font-weight:850}
+.gradient-text{background:linear-gradient(100deg,#0969df,#45a9ff 55%,#1759c5);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Snowy mountain hero */
+.winter-hero{position:relative;isolation:isolate;min-height:480px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(120deg,#dceeff,#8fc4f6 48%,#dceeff)}
+.winter-hero-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 56%}
+.winter-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(235,247,255,.96) 0%,rgba(225,241,255,.88) 38%,rgba(220,239,255,.42) 65%,rgba(6,53,111,.08) 100%),linear-gradient(0deg,rgba(215,235,255,.12),rgba(255,255,255,.14))}
+.winter-hero:before,.winter-hero:after{content:"❄";position:absolute;color:rgba(255,255,255,.78);text-shadow:0 2px 8px rgba(73,145,215,.18);pointer-events:none}
+.winter-hero:before{font-size:70px;top:38px;left:47%;transform:rotate(12deg)}.winter-hero:after{font-size:48px;bottom:35px;left:3%}
+.winter-hero-inner{position:relative;display:flex;align-items:center;min-height:480px;padding-top:35px;padding-bottom:40px}
+.winter-hero-copy{max-width:670px;padding:12px 0 35px}
+.winter-holiday-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(17,117,222,.4);border-radius:30px;background:rgba(247,252,255,.72);box-shadow:0 5px 15px rgba(23,97,165,.08);color:#12529a;font-size:12px;font-weight:800}
+.winter-holiday-pill svg{color:#0874ed}
+.winter-hero h1{margin:18px 0 0;color:#071f4c;font-size:clamp(56px,7.4vw,96px);font-weight:950;line-height:.98;letter-spacing:-.065em}
+.winter-hero h1 span{color:#086cf0}
+.winter-hero h2{margin:10px 0 12px;color:#0c2854;font-size:clamp(22px,2.6vw,36px);font-weight:900;letter-spacing:-.045em}
+.winter-hero h2 span{color:#086cf0}
+.winter-hero-copy>p{max-width:560px;margin:0;color:#173d70;font-size:clamp(14px,1.35vw,18px);font-weight:550;line-height:1.55}
+.winter-hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+.winter-primary-btn,.winter-secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:40px;font-size:14px;font-weight:850;text-decoration:none}
+.winter-primary-btn{color:#fff;background:linear-gradient(110deg,#076af0,#168cff);box-shadow:0 10px 25px rgba(0,100,231,.28);border:1px solid rgba(255,255,255,.6)}
+.winter-secondary-btn{color:#12335f;background:rgba(255,255,255,.79);border:1px solid rgba(255,255,255,.96);box-shadow:0 7px 20px rgba(43,93,149,.12)}
+.winter-snowman{position:absolute;right:3%;bottom:14px;font-size:clamp(72px,10vw,145px);line-height:1;filter:drop-shadow(0 10px 10px rgba(21,62,101,.22));opacity:.95}
+
+/* Five honest impact indicators */
+.winter-impact{position:relative;z-index:3;margin-top:-1px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(246,251,255,.93);border:1px solid #fff;border-radius:18px;box-shadow:0 9px 28px rgba(38,94,155,.13);backdrop-filter:blur(10px);overflow:hidden}
+.winter-impact-item{display:flex;align-items:center;gap:12px;min-width:0;padding:17px 18px;border-right:1px solid #b8d2ef}
+.winter-impact-item:last-child{border-right:0}.winter-impact-item>svg{flex:none;color:#0873ed;stroke-width:2.7}
+.winter-impact-item>div{display:grid;gap:3px;min-width:0}.winter-impact-item b{color:#102f5d;font-size:12px;line-height:1.3}
+.winter-impact-item strong{color:#0b2e60;font-size:20px;line-height:1.15}.winter-impact-item small{color:#55749b;font-size:10px;line-height:1.25}
+
+/* Service panel and blue project-ticket block */
+.winter-services-section{padding:26px 0 34px;background:linear-gradient(180deg,rgba(228,241,255,.78),rgba(244,249,255,.92) 75%,rgba(231,241,255,.82));border-bottom:1px solid #fff}
+.winter-services{display:grid;grid-template-columns:minmax(220px,.95fr) minmax(390px,1.55fr) minmax(280px,1fr);gap:22px;align-items:center}
+.winter-services-intro h2{margin:8px 0;color:#102e5c;font-size:clamp(26px,3vw,38px);font-weight:950;line-height:1.06;letter-spacing:-.05em}
+.winter-services-intro h2 span{color:#0b76ed}.winter-services-intro p{max-width:340px;margin:0;color:#5e7a9f;font-size:13px;line-height:1.6}
+.winter-service-link{display:inline-flex;align-items:center;gap:9px;margin-top:17px;padding:9px 14px;border:1px solid #d4e5f8;border-radius:30px;background:#fff;color:#174c8c;font-size:12px;font-weight:850;box-shadow:0 5px 14px rgba(35,88,146,.08)}
+.winter-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.winter-service-tile{min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid rgba(255,255,255,.98);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(235,244,255,.91));box-shadow:0 8px 22px rgba(36,92,158,.09);color:#0b2f64;text-align:center;transition:transform .2s,box-shadow .2s}
+.winter-service-tile:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(24,99,181,.16)}
+.winter-service-tile svg{color:#076ff0;stroke-width:2.6}.winter-service-tile b{font-size:12px;line-height:1.22;font-weight:850}
+.winter-ticket-card{position:relative;isolation:isolate;overflow:hidden;min-height:185px;display:flex;align-items:center;gap:14px;padding:21px;border:1px solid rgba(255,255,255,.5);border-radius:21px;background:radial-gradient(circle at 95% 10%,rgba(108,178,255,.44),transparent 35%),linear-gradient(140deg,#073a89,#086ee8 58%,#0c4aa9);box-shadow:0 15px 30px rgba(14,76,163,.24);color:#fff}
+.winter-ticket-card:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.26;background:radial-gradient(circle at 75% 100%,#9bcfff 0 2px,transparent 3px),radial-gradient(circle at 90% 35%,#fff 0 2px,transparent 3px);background-size:28px 28px}
+.winter-ticket-decoration{position:absolute;top:10px;right:12px;color:rgba(255,255,255,.8);font-size:42px}
+.winter-gift{flex:none;font-size:47px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.2))}
+.winter-ticket-card h3{margin:0 0 5px;color:#fff;font-size:21px;font-weight:900;letter-spacing:-.03em}
+.winter-ticket-card p{max-width:270px;margin:0;color:#e2f0ff;font-size:12px;line-height:1.45}
+.winter-ticket-card a{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 15px;border:1px solid rgba(255,255,255,.36);border-radius:30px;background:linear-gradient(100deg,#0878fb,#1999ff);color:#fff;font-size:12px;font-weight:850;box-shadow:0 7px 17px rgba(1,30,83,.2)}
+
+/* Footer */
+.winter-footer{background:linear-gradient(100deg,#eaf5ff,#f9fcff 48%,#e7f2ff);border-top:1px solid #fff;color:#133a6e}
+.winter-footer-inner{min-height:72px;display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:20px}
+.winter-footer-social,.winter-footer-holiday{display:flex;align-items:center;gap:12px}
+.winter-footer-social b,.winter-footer-holiday b{font-size:12px;color:#12345f}
+.winter-footer-social a{width:34px;height:34px;display:grid;place-items:center;border:1px solid #fff;border-radius:50%;background:rgba(255,255,255,.82);color:#0b70e8;box-shadow:0 4px 12px rgba(28,81,136,.08)}
+.winter-footer-mantra{display:flex;align-items:center;justify-content:center;gap:9px;color:#173d70;font-size:12px;font-weight:850;white-space:nowrap}
+.winter-footer-mantra span{height:1px;flex:1;background:#9dbce1}.winter-footer-mantra i{color:#6c96c7;font-style:normal}
+.winter-footer-holiday{justify-content:flex-end}.winter-footer-holiday svg{color:#0875ed}
+.winter-footer-links{display:flex;justify-content:space-between;padding:8px 0 12px;border-top:1px solid rgba(139,177,219,.25);color:#7793b5;font-size:10px}
+.winter-footer-links a{color:#2965a5}
+
+/* Consistent icy blue for all other pages, Profile Centre and portals */
+.page-intro{padding-top:62px;padding-bottom:35px}
+.page-intro h1,.section-heading h2,.section-title h2,.founder-workspace-head h2{color:#102e59}
+.founder-sidebar{background:linear-gradient(180deg,#fafdff,#edf6ff)!important;border-color:#d7e7f8!important;box-shadow:0 12px 32px rgba(35,93,155,.08)!important}
+.founder-sidebar-title,.portal-nav-label{color:#7394b8!important}
+.founder-sidebar button{color:#4d6b8e}.founder-sidebar button.active{background:#e1efff!important;color:#096feb!important}
+.founder-workspace-head{border-bottom-color:#d7e8f8!important}
+.cms-metric,.portal-project-card,.portal-staff-card,.cms-record,.cms-editor,.portal-panel{background:#fff!important;border-color:#d9e8f8!important}
+.portal-ticket-notice{border-color:#b6d6fa!important;background:#eef7ff!important;color:#1a5799!important}
+.site-profile-backdrop{background:rgba(9,39,81,.52)}
+.site-profile-centre{background:#fff!important;border-color:#d8e8f8!important;color:#15365e!important}
+.site-profile-sidebar{background:#eef6ff!important;border-color:#d8e8f8!important}
+.site-profile-symbol,.site-profile-sidebar>button.active{background:#e0efff!important;color:#0a6fe9!important;border-color:#c1dcfa!important}
+.site-profile-brand b,.site-profile-user b,.site-profile-main-head h2,.site-public-profile-card h3{color:#15365e!important}
+.site-profile-brand small,.site-profile-user small,.site-profile-main-head p{color:#718baa!important}
+.site-profile-user,.site-profile-portal-link,.site-profile-editor,.site-public-profile-card{background:#fff!important;border-color:#d9e8f8!important}
+.site-profile-portal-link,.site-public-role{color:#086fe9!important}.site-public-role{background:#eaf4ff!important}
+.site-profile-facts>div{background:#f3f8ff!important;border-color:#dceafa!important}
+.site-profile-facts b{color:#315477!important}
+.site-profile-editor input,.site-profile-editor textarea{background:#fbfdff!important;border-color:#d5e5f7!important;color:#173052!important}
+.site-photo-upload{background:#f1f7ff!important;border-color:#c7e0fb!important;color:#176fc9!important}
+.site-profile-signout{border-color:#dce9f8!important;background:#f5f9ff!important;color:#176fc9!important}
+.site-member-signin{border-color:#dce9f8!important;background:linear-gradient(145deg,#fff,#f1f7ff)!important}
+.portal-identity-trigger{border-color:#d7e8f8!important;background:#fff!important;color:#24476f!important}
+.portal-identity-menu{border-color:#d7e8f8!important}.portal-avatar{background:linear-gradient(135deg,#dceeff,#e8f4ff)!important;color:#126fe8!important}
+.team-directory-card,.portal-staff-card{background:linear-gradient(145deg,#fff,#f4f9ff)!important;border-color:#dce9f8!important}
+.team-role-pill{background:#eaf4ff!important;color:#286ab4!important}
+.primary-btn{background:linear-gradient(110deg,#0874f5,#2498ff 55%,#1268e8)!important;color:#fff!important}
+.secondary-btn{background:#fafdff!important;border-color:#c9def6!important;color:#155cae!important}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(12,115,239,.35);outline-offset:3px}
+
+/* Tablet and phone layout */
+@media(max-width:1150px){
+ .container{width:min(100% - 42px,1100px)}.main-nav{gap:7px}.main-nav a{font-size:10px;padding-inline:2px}
+ .winter-services{grid-template-columns:minmax(190px,.8fr) minmax(350px,1.4fr)}
+ .winter-ticket-card{grid-column:1/-1;min-height:130px}
+}
+@media(max-width:850px){
+ .nav-wrap{height:72px;display:flex}.brand{margin-left:48px}
+ .menu-btn{display:grid;position:absolute;left:18px;top:50%;transform:translateY(-50%)}
+ .main-nav{display:none;position:absolute;top:100%;left:12px;right:12px;width:auto;min-width:0;padding:12px;background:rgba(248,252,255,.98);border:1px solid #d7e8f8;border-radius:0 0 18px 18px;box-shadow:0 16px 35px rgba(16,63,117,.17);align-items:stretch;gap:4px}
+ .main-nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main-nav a{padding:12px 13px;border-radius:10px;font-size:12px}.nav-actions{margin-left:auto}
+ .customize-btn{display:inline-flex;padding:10px 12px;font-size:11px}
+ .winter-hero,.winter-hero-inner{min-height:440px}
+ .winter-footer-inner{grid-template-columns:1fr;justify-items:center;padding:15px 0;gap:13px}
+ .winter-footer-holiday{justify-content:center}
+}
+@media(max-width:620px){
+ .container{width:calc(100% - 30px)}.nav-wrap{height:66px}
+ .brand{margin-left:40px;gap:7px}.brand-snowflake{width:39px;height:42px}
+ .brand-snowflake svg{width:29px;height:29px}.brand-wordmark{font-size:11px}.brand-wordmark small{font-size:6.5px}
+ .nav-actions{gap:6px}.customize-btn{display:none}
+ .site-profile-btn{width:48px;height:42px;padding:4px 6px;justify-content:center;gap:2px}
+ .site-profile-trigger-avatar{width:31px;height:31px}.site-profile-btn>svg{width:12px}
+ .winter-hero,.winter-hero-inner{min-height:470px}.winter-hero-photo{object-position:61% center}
+ .winter-hero-shade{background:linear-gradient(90deg,rgba(232,245,255,.96),rgba(229,242,255,.82) 65%,rgba(224,240,255,.55)),linear-gradient(0deg,rgba(9,63,128,.08),transparent)}
+ .winter-hero-inner{align-items:flex-start;padding-top:45px;padding-bottom:34px}.winter-hero-copy{max-width:100%;padding:0}
+ .winter-holiday-pill{font-size:10px;padding:7px 10px}.winter-hero h1{font-size:clamp(49px,13vw,67px);margin-top:20px}
+ .winter-hero h2{font-size:21px;line-height:1.12;max-width:340px}.winter-hero-copy>p{font-size:13px;max-width:340px}
+ .winter-hero-actions{gap:9px;margin-top:20px}.winter-primary-btn,.winter-secondary-btn{padding:12px 13px;font-size:11px;gap:6px}
+ .winter-snowman{right:8px;bottom:6px;font-size:64px;opacity:.8}
+ .winter-impact{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;border-radius:0;width:100%;border-left:0;border-right:0}
+ .winter-impact-item{padding:12px 14px;border-right:1px solid #c7dcf2;border-bottom:1px solid #c7dcf2}
+ .winter-impact-item:nth-child(2n){border-right:0}.winter-impact-item:last-child{grid-column:1/-1;border-bottom:0}
+ .winter-impact-item>svg{width:22px;height:22px}.winter-impact-item b{font-size:10px}.winter-impact-item strong{font-size:17px}.winter-impact-item small{font-size:9px}
+ .winter-services-section{padding:34px 0}.winter-services{grid-template-columns:1fr;gap:18px}
+ .winter-services-intro h2{font-size:29px;max-width:330px}.winter-services-intro p{font-size:12px}
+ .winter-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .winter-service-tile{min-height:104px}.winter-service-tile b{font-size:12px}
+ .winter-ticket-card{grid-column:auto;min-height:148px;padding:17px}.winter-gift{font-size:42px}
+ .winter-ticket-card h3{font-size:19px}.winter-ticket-card p{font-size:11px}
+ .winter-footer-inner{gap:11px}.winter-footer-mantra{gap:6px;font-size:10px}
+ .winter-footer-mantra span{min-width:18px}.winter-footer-social{gap:9px}
+ .winter-footer-holiday{font-size:10px;gap:6px;text-align:center}.winter-footer-holiday b{font-size:10px}
+ .winter-footer-links{font-size:9px}.page-intro{padding-top:43px;padding-bottom:26px}
+}
