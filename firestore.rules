@@ -78,7 +78,7 @@ service cloud.firestore {
         && request.resource.data.claimedByUid == null
         && request.resource.data.claimedByName == ''
         && request.resource.data.source == 'website';
-      allow read: if isFounder() || staffCan('manageEnquiries');
+      allow read: if isFounder() || staffCan('viewProjectTickets') || staffCan('manageEnquiries');
       allow update: if isFounder() || (staffCan('manageEnquiries')
         && (
           (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
