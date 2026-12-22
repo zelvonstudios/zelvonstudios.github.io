@@ -6,7 +6,7 @@ import {
 } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight, ArrowUpRight, Menu, X, Sparkles, UserRound, Crown, Camera, Save, Globe,
+  ArrowRight, ArrowUpRight, Menu, X, Sparkles, UserRound, Crown, Camera, Save, Globe, ChevronDown, Snowflake,
   ShieldCheck, Users, Heart, FolderKanban, TrendingUp,
   MessageCircle, Instagram, Mail, Palette, Bot,
   LayoutDashboard, LogOut, LockKeyhole, CheckCircle2,
@@ -129,6 +129,7 @@ function PageMotion({ children }) {
 
 function Header({ onCustomize }) {
   const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [section, setSection] = useState("profile");
   const [accountUser, setAccountUser] = useState(null);
   const [accountProfile, setAccountProfile] = useState(null);
@@ -149,7 +150,7 @@ function Header({ onCustomize }) {
   const displayRole = isFounder ? "Founder" : (accountProfile?.role || "Member");
   const initials = displayName.split(/[\\s._-]+/).filter(Boolean).slice(0,2).map(x=>x[0]?.toUpperCase()).join("") || "Z";
 
-  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => { setOpen(false); setMenuOpen(false); }, [location.pathname]);
   useEffect(() => onAuthStateChanged(auth, async currentUser => {
     setAccountUser(currentUser || null);
     if (!currentUser) { setAccountProfile(null); setCanOpenPortal(false); return; }
@@ -256,20 +257,19 @@ function Header({ onCustomize }) {
       <header className="site-header">
         <div className="container nav-wrap">
           <Link to="/" className="brand" aria-label="Zelvon Studios home">
-            <span className="brand-monogram" aria-hidden="true"><i>Z</i><i>S</i></span>
+            <span className="brand-monogram brand-snowflake" aria-hidden="true"><Snowflake size={36} strokeWidth={2.8}/></span>
             <span className="brand-wordmark">ZELVON STUDIOS<small>Digital experiences, thoughtfully built.</small></span>
           </Link>
-          <nav className={open ? "main-nav open" : "main-nav"}>
-            {navItems.map(([label, path]) => <NavLink key={path} to={path} end={path === "/"}>{label}</NavLink>)}
+          <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Main navigation">
+            {navItems.map(([label, path]) => <NavLink key={path} to={path} end={path === "/"} onClick={() => setMenuOpen(false)}>{label}{label === "Services" && <ChevronDown size={13}/>}</NavLink>)}
           </nav>
           <div className="nav-actions">
             <button className="customize-btn" onClick={onCustomize}><Palette size={16}/> Customize</button>
-            <button className="site-profile-btn" type="button" onClick={() => {setOpen(true);setSection("profile");setSelectedMember(null);}} aria-label="Open Zelvon Profile Centre" title="Profile Centre">
-              {accountProfile?.photoUrl ? <ManagedImage src={accountProfile.photoUrl} alt=""/> : <UserRound size={19}/>} 
-              <span>Profile</span>
+            <button className="site-profile-btn" type="button" onClick={() => {setOpen(true);setMenuOpen(false);setSection("profile");setSelectedMember(null);}} aria-label="Open Zelvon Profile Centre" title="Profile Centre">
+              <span className="site-profile-trigger-avatar">{accountProfile?.photoUrl ? <ManagedImage src={accountProfile.photoUrl} alt=""/> : <UserRound size={21}/>}</span>
+              <ChevronDown size={14}/>{accountUser && <i className="site-profile-online-dot" aria-label="Signed in"/>}
             </button>
-            <Link className="nav-cta" to="/contact">Start a project <ArrowUpRight size={16}/></Link>
-            <button className="icon-btn menu-btn" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
+            <button className="icon-btn menu-btn" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen(value => !value)}>{menuOpen ? <X/> : <Menu/>}</button>
           </div>
         </div>
       </header>
@@ -403,49 +403,20 @@ function CustomizePanel({ open, onClose, accent, setAccent, radius, setRadius, b
 
 function Footer() {
   return (
-    <footer className="footer">
-      <div className="container footer-grid">
-        <div>
-          <Link to="/" className="brand footer-brand">
-            <span className="brand-mark">Z</span>
-            <span>
-              ZELVON<span className="brand-light"> STUDIOS</span>
-              <small>Build what moves people.</small>
-            </span>
-          </Link>
-          <p className="muted footer-copy">
-            Creative technology, thoughtful design and digital communities.
-          </p>
+    <footer className="winter-footer">
+      <div className="container winter-footer-inner">
+        <div className="winter-footer-social">
+          <b>Follow Us:</b>
+          <a href="https://discord.gg/3qVKq8HyRN" target="_blank" rel="noreferrer" aria-label="Discord"><MessageCircle size={18}/></a>
+          <a href="https://www.instagram.com/zelvonstudios?evlk=MTFrMGM2OG45MXE1YQ==" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18}/></a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube"><Globe size={18}/></a>
         </div>
-
-        <div>
-          <h4>Explore</h4>
-          {navItems.slice(1,6).map(([n,p]) => (
-            <Link key={p} to={p}>{n}</Link>
-          ))}
-        </div>
-
-        <div>
-          <h4>Connect</h4>
-          <a href="https://www.instagram.com/zelvonstudios?evlk=MTFrMGM2OG45MXE1YQ==" target="_blank" rel="noreferrer">
-            <Instagram size={15}/> Instagram
-          </a>
-          <a href="https://discord.gg/3qVKq8HyRN" target="_blank" rel="noreferrer">
-            <MessageCircle size={15}/> Discord
-          </a>
-          <Link to="/contact"><Mail size={15}/> Contact studio</Link>
-        </div>
-
-        <div className="footer-portals">
-          <h4>Workspace</h4>
-          <Link to="/founder"><LockKeyhole size={15}/> Founder Portal</Link>
-          <Link to="/studio"><LayoutDashboard size={15}/> Studio Portal</Link>
-        </div>
+        <div className="winter-footer-mantra"><span/> Zelvon Studios <i>•</i> Build <i>•</i> Create <i>•</i> Grow <span/></div>
+        <div className="winter-footer-holiday">🎄 <b>Happy Holidays from Zelvon Studios!</b> <Heart size={18} fill="currentColor"/></div>
       </div>
-
-      <div className="container footer-bottom">
+      <div className="winter-footer-links container">
         <span>© {new Date().getFullYear()} Zelvon Studios</span>
-        <span>Designed with clarity and creativity.</span>
+        <span><Link to="/founder">Founder Portal</Link> · <Link to="/studio">Studio Portal</Link></span>
       </div>
     </footer>
   );
@@ -455,200 +426,85 @@ function Hero() {
   const siteContent = useContext(SiteContentContext);
   const home = siteContent.home || {};
   return (
-    <section className="hero container">
-      <div className="hero-copy">
-        <div className="eyebrow-pill">
-          <span className="live-dot"/> CREATIVE TECHNOLOGY STUDIO
+    <section className="winter-hero">
+      <ManagedImage className="winter-hero-photo" src={home.heroImage || "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=2200&q=90"} alt="Snow-covered winter mountain landscape"/>
+      <div className="winter-hero-shade"/>
+      <div className="winter-hero-inner container">
+        <div className="winter-hero-copy">
+          <span className="winter-holiday-pill"><Snowflake size={16}/> Merry Christmas from Zelvon Studios! <span aria-hidden="true">🎄</span></span>
+          <h1>Zelvon <span>Studios</span></h1>
+          <h2>Digital experiences, <span>thoughtfully built.</span></h2>
+          <p>{home.description || "We design, develop and grow — from Discord communities to stunning websites, immersive games and more."}</p>
+          <div className="winter-hero-actions">
+            <Link className="winter-primary-btn" to="/contact"><Rocket size={17}/> Start a Project <ArrowRight size={18}/></Link>
+            <Link className="winter-secondary-btn" to="/services"><PanelsTopLeft size={17}/> Explore Services</Link>
+          </div>
         </div>
-        <motion.h1 initial={{ opacity:0,y:24 }} animate={{ opacity:1,y:0 }}>
-          {home.title || "Ideas deserve a bigger digital life."}
-        </motion.h1>
-        <p className="hero-lede">
-          {home.description || "We design digital experiences, build online communities and create technology that helps ideas move forward."}
-        </p>
-        <div className="hero-actions">
-          <Link className="primary-btn" to="/contact">
-            Tell us your idea <ArrowRight size={17}/>
-          </Link>
-          <Link className="text-btn" to="/services">
-            Explore what we build <ArrowUpRight size={16}/>
-          </Link>
-        </div>
-        <div className="hero-reassurance"><ShieldCheck size={15}/><span>No-pressure first conversation · Clear next steps · Built around your goals</span></div>
-        <div className="hero-proof">
-          <div className="avatar-stack"><span>T</span><span>✦</span></div>
-          <p>Built around ideas, people<br/>and meaningful experiences.</p>
-        </div>
-      </div>
-
-      <div className="hero-visual">
-        <div className="hero-image-wrap">
-          <ManagedImage src={home.heroImage || "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=90"} alt="Creative team collaborating"/>
-        </div>
-        <motion.div className="float-card float-card-top" animate={{ y:[0,-9,0] }} transition={{ duration:5,repeat:Infinity }}>
-          <Sparkles size={18}/>
-          <span><b>Ideas into impact</b><small>Design · Build · Grow</small></span>
-        </motion.div>
-        <motion.div className="float-card float-card-bottom" animate={{ y:[0,8,0] }} transition={{ duration:6,repeat:Infinity }}>
-          <TrendingUp size={18}/>
-          <span><b>Made to move forward</b><small>Digital, with purpose</small></span>
-        </motion.div>
-        <div className="hero-orb orb-one"/>
-        <div className="hero-orb orb-two"/>
+        <div className="winter-snowman" aria-hidden="true">☃️</div>
       </div>
     </section>
   );
 }
-
 function Impact() {
   const [metrics,setMetrics] = useState([]);
   useEffect(() => onSnapshot(collection(db,"publicMetrics"), snap =>
     setMetrics(snap.docs.map(d => ({id:d.id,...d.data()})).filter(m => m.verified === true))
   ),[]);
-  const chartData = metrics.filter(m => Number.isFinite(Number(m.value))).map(m => ({
-    name:m.label || m.id, value:Number(m.value)
-  }));
-  return (
-    <section className="section container impact-section">
-      <div className="section-heading">
-        <div>
-          <span className="eyebrow">THE STUDIO AT A GLANCE</span>
-          <h2>Our impact, <span className="gradient-text">measured honestly.</span></h2>
-          <p>Only metrics verified and published by the studio are shown.</p>
-        </div>
-        <span className="data-tag">VERIFIED DATA ONLY</span>
-      </div>
-      <div className="impact-grid">
-        {metrics.length ? metrics.slice(0,4).map((item,i) => (
-          <motion.div className={`impact-card ${["blue","violet","mint","amber"][i%4]}`} key={item.id}>            <div className="impact-top"><span>{item.label || item.id}</span><BarChart3/></div>
-            <strong>{item.value ?? "—"}{item.suffix || ""}</strong>
-            <small>{item.note || "Verified studio metric"}</small>
-          </motion.div>
-        )) : <div className="impact-empty">Verified studio metrics will appear here when published.</div>}
-      </div>
-      <div className="chart-card">
-        <div className="chart-copy">
-          <span className="eyebrow">VERIFIED METRICS</span>
-          <h3>Progress worth sharing.</h3>
-          <p>Figures appear only after the Founder Portal marks them as verified.</p>
-        </div>
-        <div className="live-chart">
-          {chartData.length ? <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={chartData} margin={{top:12,right:10,left:0,bottom:8}}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false}/>
-              <XAxis dataKey="name" tick={{fontSize:10}}/>
-              <YAxis tick={{fontSize:10}}/>
-              <Tooltip/>
-              <Bar dataKey="value" fill="#6688ed" radius={[7,7,0,0]}/>
-            </BarChart>
-          </ResponsiveContainer> : <div className="empty-chart"><TrendingUp size={28}/><b>Analytics are getting ready</b><small>No verified numeric metrics published yet.</small></div>}
-        </div>
-      </div>
-    </section>
-  );
-}
-function ServicesPreview() {
-  const siteContent = useContext(SiteContentContext);
-  const visibleServices = (siteContent.services?.length ? siteContent.services : services).filter(s => s.published !== false);
-  return (
-    <section className="section container">
-      <div className="section-heading">
-        <div>
-          <span className="eyebrow">WHAT WE DO</span>
-          <h2>Digital services, <span className="gradient-text">built around you.</span></h2>
-          <p>From community foundations to complete digital experiences.</p>
-        </div>
-        <Link className="text-btn" to="/services">All services <ArrowRight size={16}/></Link>
-      </div>
-
-      <div className="service-grid">
-        {visibleServices.slice(0,3).map(s => {
-          const Icon = iconMap[s.icon] || Sparkles;
-          return (
-            <motion.article className="service-card" key={s.title} whileHover={{ y:-7 }}>
-              <div className="service-image">
-                <ManagedImage src={s.image} alt="" loading="lazy"/>
-                <span className="service-icon"><Icon size={19}/></span>
-              </div>
-              <div className="service-body">
-                <span className="eyebrow">{s.tag}</span>
-                <h3>{s.title}</h3>
-                <p>{s.description}</p>
-                <Link to="/services" className="card-link">
-                  Explore service <ArrowUpRight size={15}/>
-                </Link>
-              </div>
-            </motion.article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-function ImageBand() {
-  return (
-    <section className="container image-band">
-      <div className="image-band-copy">
-        <span className="eyebrow">GOOD WORK IS A TEAM SPORT</span>
-        <h2>Better ideas happen<br/>when we <span className="gradient-text">build together.</span></h2>
-        <Link to="/team" className="primary-btn">Meet the team <ArrowRight size={16}/></Link>
-      </div>
-      <div className="image-band-photos">
-        {galleryImages.map((src,i) => (
-          <img key={src} src={src} alt="Creative team at work" className={`band-img band-${i}`} loading="lazy"/>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function StudioCapabilities() {
-  const items = [
-    {icon:PanelsTopLeft,number:"01",title:"Digital experiences",copy:"Responsive websites with clear structure, polished interfaces and thoughtful interactions.",tag:"DESIGN + DEVELOPMENT"},
-    {icon:MessagesSquare,number:"02",title:"Online communities",copy:"Discord spaces with purposeful channels, roles, onboarding and moderation systems.",tag:"COMMUNITY BUILDING"},
-    {icon:Gamepad2,number:"03",title:"Interactive worlds",copy:"Roblox game concepts and engaging experiences built around a strong idea.",tag:"GAME DEVELOPMENT"},
-    {icon:Bot,number:"04",title:"Smart solutions",copy:"Practical AI ideas, automation and quality checks that make digital work smoother.",tag:"INNOVATION"}
+  const labels = [
+    ["Community Reach", Users, "Growing together"],
+    ["Client Satisfaction", Heart, "Building trust"],
+    ["Projects Completed", CheckCircle2, "Delivering excellence"],
+    ["Communities Built", Users, "Creating spaces"],
+    ["Engagement", BarChart3, "Growing stronger"]
   ];
-  return <section className="capabilities-section"><div className="container"><div className="capabilities-heading"><div><span className="eyebrow">ONE STUDIO. MANY POSSIBILITIES.</span><h2>From first sketch <span className="gradient-text">to launch day.</span></h2><p>Bring the idea. We help shape the digital experience around it.</p></div><Link className="text-btn" to="/services">Explore all services <ArrowRight size={16}/></Link></div><div className="capability-grid">{items.map((item,i)=>{const Icon=item.icon;return <motion.article className="capability-card" key={item.number} whileHover={{y:-7}} transition={{duration:.2}}><div className="capability-card-top"><span>{item.number} / 04</span><span className="capability-icon"><Icon size={21}/></span></div><span className="capability-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.copy}</p><Link to="/contact" aria-label={"Discuss "+item.title}>Discuss a project <ArrowUpRight size={15}/></Link><span className="capability-glow"/></motion.article>})}</div></div></section>;
-}
-
-function WorkProcess() {
- const steps=[["01","Discover","We listen to the idea, goals and people it's for."],["02","Shape","We map the experience and agree on a clear direction."],["03","Build","We create, test and refine the work with care."],["04","Launch","We help bring it into the world and improve from feedback."]];
- return <section className="container process-section"><div className="process-intro"><span className="eyebrow">A CLEAR WAY FORWARD</span><h2>Good work, <span className="gradient-text">without the guesswork.</span></h2><p>A simple process keeps every project focused, collaborative and moving.</p></div><div className="process-steps">{steps.map(([n,t,d])=><div className="process-step" key={n}><span>{n}</span><div><b>{t}</b><p>{d}</p></div></div>)}</div></section>;
-}
-
-function ProjectConfidence() {
- const points=[
-  ["A real conversation","Tell us what you want to achieve. You don't need a perfect brief."],
-  ["A clear direction","We'll discuss scope, priorities and a sensible next step before work begins."],
-  ["A thoughtful build","The focus stays on useful, polished work—not unnecessary complexity."]
- ];
- const audiences=[
-  ["Starting something new","Turn a rough idea into a clear digital starting point."],
-  ["Growing a community","Create a space people understand, enjoy and want to return to."],
-  ["Improving what exists","Refresh a website or digital experience that no longer fits."]
- ];
- return <section className="confidence-section"><div className="container"><div className="confidence-head"><span className="eyebrow">YOUR IDEA HAS A PLACE HERE</span><h2>Not sure where to start? <span className="gradient-text">That's what we're here for.</span></h2><p>You bring the goal. We'll help work out the right digital solution—one practical step at a time.</p></div><div className="confidence-grid">{audiences.map(([title,copy],i)=><article className="confidence-card" key={title}><span>0{i+1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div><div className="confidence-bottom"><div><span className="eyebrow">A SIMPLE, TRANSPARENT APPROACH</span><div className="confidence-points">{points.map(([title,copy])=><div key={title}><CheckCircle2 size={17}/><p><b>{title}</b><small>{copy}</small></p></div>)}</div></div><aside className="confidence-cta"><Sparkles size={22}/><h3>Let's make your next move a good one.</h3><p>Share a little about your idea. We'll take it from there.</p><Link className="primary-btn" to="/contact">Start your project <ArrowUpRight size={17}/></Link><small>Friendly first step. No commitment required.</small></aside></div></div></section>;
-}
-
-function Home() {
   return (
-    <PageMotion>
-      <Hero/><StudioCapabilities/><ProjectConfidence/><ServicesPreview/><WorkProcess/><Impact/><ImageBand/>
-      <section className="container closing-cta">
-        <div>
-          <span className="eyebrow">HAVE AN IDEA?</span>
-          <h2>Let's make something <span className="gradient-text">meaningful.</span></h2>
-          <p>Tell us what you're imagining. We'll take it from there.</p>
-        </div>
-        <Link className="primary-btn" to="/contact">
-          Start a conversation <ArrowUpRight size={17}/>
-        </Link>
-      </section>
-    </PageMotion>
+    <section className="winter-impact container" aria-label="Zelvon Studios impact">
+      {labels.map(([label,Icon,note]) => {
+        const metric = metrics.find(item => (item.label || "").toLowerCase() === label.toLowerCase());
+        return <article className="winter-impact-item" key={label}>
+          <Icon size={27}/>
+          <div><b>{label}</b><strong>{metric ? String(metric.value ?? "—")+(metric.suffix || "") : "—"}</strong><small>{metric?.note || note}</small></div>
+        </article>;
+      })}
+    </section>
   );
 }
+function WinterServices() {
+  const items = [
+    [MessagesSquare, "Discord Server", "Development"],
+    [Globe, "Website Designing", "& Development"],
+    [Gamepad2, "Roblox Game", "Development"],
+    [Share2, "Social Media", "Management"],
+    [ShieldCheck, "Bug Testing", ""],
+    [Sparkles, "Much More...", ""]
+  ];
+  return (
+    <section className="winter-services-section">
+      <div className="winter-services container">
+        <div className="winter-services-intro">
+          <span className="eyebrow">OUR SERVICES</span>
+          <h2>Bringing Your Ideas <span>to Life</span></h2>
+          <p>From development to design, we offer a wide range of services to help you achieve more.</p>
+          <Link className="winter-service-link" to="/services">View All Services <ArrowRight size={17}/></Link>
+        </div>
+        <div className="winter-service-grid">
+          {items.map(([Icon,title,line]) => <Link to="/services" className="winter-service-tile" key={title}>
+            <Icon size={27}/><b>{title}{line && <><br/>{line}</>}</b>
+          </Link>)}
+        </div>
+        <aside className="winter-ticket-card">
+          <div className="winter-ticket-decoration" aria-hidden="true">❄</div>
+          <span className="winter-gift" aria-hidden="true">🎁</span>
+          <div><h3>Start a Project</h3><p>Submit a project ticket and our team will get back to you quickly!</p><Link to="/contact">Open a Ticket <ArrowRight size={17}/></Link></div>
+        </aside>
+      </div>
+    </section>
+  );
+}
+function Home() {
+  return <PageMotion><Hero/><Impact/><WinterServices/></PageMotion>;
+}
+
 function PageIntro({ eyebrow, title, description }) {
   return (
     <div className="page-intro container">
