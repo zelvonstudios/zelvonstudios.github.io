@@ -29,6 +29,7 @@ import { BarChart, Bar, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { FounderTools, StudioTools } from "./Portal";
 import { services, navItems, impactItems, galleryImages } from "./data";
 import Contact from "./Contact";
+import Tickets from "./Tickets";
 
 const FOUNDER_UID = "Ud7nDLSttxScaejS4bNeLB1v1ea2";
 const SiteContentContext = createContext({});
@@ -926,6 +927,8 @@ export default function App() {
               <Route path="/reviews" element={<Reviews/>}/>
               <Route path="/faq" element={<FAQ/>}/>
               <Route path="/contact" element={<Contact/>}/>
+              <Route path="/my-tickets" element={<Tickets/>}/>
+              <Route path="/my-tickets/:ticketId" element={<Tickets/>}/>
               <Route path="/founder" element={<Login isFounder={true}/>}/>
               <Route path="/studio" element={<Login isFounder={false}/>}/>
               <Route path="/founder/dashboard" element={<PortalDashboard isFounder={true}/>}/>
