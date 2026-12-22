@@ -54,8 +54,8 @@ service cloud.firestore {
     }
 
     match /projectSubmissions/{submissionId} {
-      allow create: if request.resource.data.keys().hasAll(['name','email','subject','message','status','source','createdAt'])
-        && request.resource.data.keys().hasOnly(['name','email','subject','message','status','source','createdAt'])
+      allow create: if request.resource.data.keys().hasAll(['name','email','subject','message','budgetCurrency','budgetMode','budgetChoice','budgetLabel','customBudget','status','claimedByUid','claimedByName','source','createdAt'])
+        && request.resource.data.keys().hasOnly(['name','email','subject','message','budgetCurrency','budgetMode','budgetChoice','budgetLabel','customBudget','status','claimedByUid','claimedByName','source','createdAt'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 100
@@ -67,12 +67,29 @@ service cloud.firestore {
         && request.resource.data.message is string
         && request.resource.data.message.size() > 0
         && request.resource.data.message.size() <= 5000
-        && request.resource.data.status == 'New'
+        && request.resource.data.budgetCurrency in ['INR','USD']
+        && request.resource.data.budgetMode in ['preset','custom']
+        && request.resource.data.budgetChoice is string
+        && request.resource.data.budgetLabel is string
+        && request.resource.data.budgetLabel.size() <= 80
+        && request.resource.data.customBudget is string
+        && request.resource.data.customBudget.size() <= 80
+        && request.resource.data.status == 'Open'
+        && request.resource.data.claimedByUid == null
+        && request.resource.data.claimedByName == ''
         && request.resource.data.source == 'website';
       allow read: if isFounder() || staffCan('manageEnquiries');
       allow update: if isFounder() || (staffCan('manageEnquiries')
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
-        && request.resource.data.status in ['New','Reviewing','Contacted','In progress','Completed','Declined']);
+        && (
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+            && request.resource.data.status in ['Open','Claimed','Reviewing','In progress','Waiting for client','Completed','Declined'])
+          ||
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimedByUid','claimedByName','claimedAt','status','updatedAt'])
+            && (!resource.data.keys().hasAny(['claimedByUid']) || resource.data.claimedByUid == null)
+            && request.resource.data.claimedByUid == request.auth.uid
+            && request.resource.data.claimedByName is string
+            && request.resource.data.status == 'Claimed')
+        ));
       allow delete: if isFounder() || staffCan('manageEnquiries');
     }
 
