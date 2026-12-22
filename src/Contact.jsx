@@ -1,141 +1,32 @@
-import React, { useState } from "react";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-import { auth } from "./firebase";
-import { Send } from "lucide-react";
-import { db } from "./firebase";
+import React,{useState} from "react";
+import {createUserWithEmailAndPassword,signInWithEmailAndPassword} from "firebase/auth";
+import {addDoc,collection,serverTimestamp} from "firebase/firestore";
+import {auth,db} from "./firebase";
+import {Send,LockKeyhole,ArrowRight} from "lucide-react";
+import {Link} from "react-router-dom";
 
-const budgetPresets = {
-  INR: [
-    ["under-5000", "Under ₹5,000"],
-    ["5000-15000", "₹5,000 – ₹15,000"],
-    ["15000-30000", "₹15,000 – ₹30,000"],
-    ["30000-50000", "₹30,000 – ₹50,000"],
-    ["50000-plus", "₹50,000+"],
-    ["not-sure", "Not sure yet"]
-  ],
-  USD: [
-    ["under-100", "Under $100"],
-    ["100-250", "$100 – $250"],
-    ["250-500", "$250 – $500"],
-    ["500-1000", "$500 – $1,000"],
-    ["1000-plus", "$1,000+"],
-    ["not-sure", "Not sure yet"]
-  ]
-};
-
-export default function Contact() {
-  const [form, setForm] = useState({
-    name: "", email: "", subject: "", message: "",
-    budgetCurrency: "INR", budgetChoice: "5000-15000",
-    budgetMode: "preset", customBudget: ""
-  });
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState("");
-  const [error, setError] = useState("");
-
-  function update(field, value) {
-    setForm(current => ({ ...current, [field]: value }));
-  }
-
-  async function submit(event) {
-    event.preventDefault();
-    setBusy(true);
-    setNotice("");
-    setError("");
-    try {
-      let client = auth.currentUser;
-      if (!client) client = (await signInWithPopup(auth, new GoogleAuthProvider())).user;
-      const budgetLabel = form.budgetMode === "custom"
-        ? form.customBudget.trim()
-        : budgetPresets[form.budgetCurrency].find(([value]) => value === form.budgetChoice)?.[1] || "Not sure yet";
-      await addDoc(collection(db, "projectSubmissions"), {
-        name: form.name.trim(),
-        email: form.email.trim(),
-        subject: form.subject.trim(),
-        message: form.message.trim(),
-        budgetCurrency: form.budgetCurrency,
-        budgetMode: form.budgetMode,
-        budgetChoice: form.budgetMode === "preset" ? form.budgetChoice : "custom",
-        budgetLabel,
-        customBudget: form.budgetMode === "custom" ? form.customBudget.trim() : "",
-        status: "Open",
-        claimedByUid: null,
-        claimedByName: "",
-        source: "website",
-        clientUid: client.uid,
-        clientName: client.displayName || form.name.trim(),
-        createdAt: serverTimestamp()
-      });
-      setForm({
-        name: "", email: "", subject: "", message: "",
-        budgetCurrency: "INR", budgetChoice: "5000-15000",
-        budgetMode: "preset", customBudget: ""
-      });
-      setNotice("Your project ticket is open. Sign in with the same Google account anytime to view it and chat with the team in My Tickets.");
-    } catch (err) {
-      console.error("Project ticket submission failed:", err);
-      setError("We couldn't open your project ticket. Please check your connection and try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <main>
-      <section className="page-intro container">
-        <span className="eyebrow">LET'S BUILD SOMETHING</span>
-        <h1>Start your <span className="gradient-text">project.</span></h1>
-        <p>Open a private project ticket. Our team will review your brief and manage the request inside the Zelvon Studios workspace.</p>
-      </section>
-      <section className="container contact-section" style={{paddingBottom: "clamp(64px, 9vw, 112px)"}}>
-        <div className="contact-form" style={{maxWidth: 760, margin: "0 auto"}}>
-          <div className="login-security-note"><span>PROJECT TICKET · PRIVATE STUDIO WORKSPACE</span></div>
-          <form onSubmit={submit}>
-            <div className="contact-field">
-              <label htmlFor="project-name">Your name</label>
-              <input id="project-name" name="name" autoComplete="name" required maxLength={100} value={form.name} onChange={e => update("name", e.target.value)} />
-            </div>
-            <div className="contact-field">
-              <label htmlFor="project-email">Email address (for project contact)</label>
-              <input id="project-email" name="email" type="email" autoComplete="email" required maxLength={254} value={form.email} onChange={e => update("email", e.target.value)} />
-              <small>Your address is stored with the private ticket. The team will manage the request inside the website.</small>
-            </div>
-            <div className="contact-field">
-              <label htmlFor="project-subject">What do you need help with?</label>
-              <input id="project-subject" name="subject" required maxLength={160} value={form.subject} onChange={e => update("subject", e.target.value)} placeholder="Website, Discord, Roblox, social media…" />
-            </div>
-            <div className="contact-field">
-              <label>Project budget</label>
-              <div className="budget-currency-switch" role="group" aria-label="Budget currency">
-                <button type="button" className={form.budgetCurrency === "INR" ? "active" : ""} onClick={() => update("budgetCurrency", "INR")}>₹ INR</button>
-                <button type="button" className={form.budgetCurrency === "USD" ? "active" : ""} onClick={() => update("budgetCurrency", "USD")}>$ USD</button>
-              </div>
-              <div className="budget-mode-switch" role="group" aria-label="Budget selection type">
-                <button type="button" className={form.budgetMode === "preset" ? "active" : ""} onClick={() => update("budgetMode", "preset")}>Choose a range</button>
-                <button type="button" className={form.budgetMode === "custom" ? "active" : ""} onClick={() => update("budgetMode", "custom")}>Enter my own budget</button>
-              </div>
-              {form.budgetMode === "preset" ? (
-                <select value={form.budgetChoice} onChange={e => update("budgetChoice", e.target.value)} aria-label="Choose project budget">
-                  {budgetPresets[form.budgetCurrency].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </select>
-              ) : (
-                <input value={form.customBudget} onChange={e => update("customBudget", e.target.value)} required maxLength={80} placeholder={form.budgetCurrency === "INR" ? "e.g. ₹12,000 or ₹8,000–₹15,000" : "e.g. $150 or $100–$250"} />
-              )}
-            </div>
-            <div className="contact-field">
-              <label htmlFor="project-message">Tell us about your project</label>
-              <textarea id="project-message" name="message" required rows={6} maxLength={5000} value={form.message} onChange={e => update("message", e.target.value)} placeholder="Your goals, timeline and any details that will help us understand your idea." />
-            </div>
-            {notice && <p className="muted" role="status">{notice}</p>}
-            {error && <p className="form-error" role="alert">{error}</p>}
-            <button className="primary-btn" type="submit" disabled={busy}>
-              {busy ? "Opening ticket…" : "Open project ticket"} <Send size={16}/>
-            </button>
-          </form>
-        </div>
-        <p className="muted" style={{textAlign:"center", marginTop:24}}>Your ticket is linked to your Google account. <a href="/#/my-tickets">Open My Tickets</a> to follow up and chat with the team.</p>
-      </section>
-    </main>
-  );
+const budgetPresets={INR:[["under-5000","Under ₹5,000"],["5000-15000","₹5,000 – ₹15,000"],["15000-30000","₹15,000 – ₹30,000"],["30000-50000","₹30,000 – ₹50,000"],["50000-plus","₹50,000+"],["not-sure","Not sure yet"]],USD:[["under-100","Under $100"],["100-250","$100 – $250"],["250-500","$250 – $500"],["500-1000","$500 – $1,000"],["1000-plus","$1,000+"],["not-sure","Not sure yet"]]};
+export default function Contact(){
+ const [form,setForm]=useState({name:"",email:"",subject:"",message:"",budgetCurrency:"INR",budgetChoice:"5000-15000",budgetMode:"preset",customBudget:"",password:""});
+ const [accountMode,setAccountMode]=useState("create"),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[error,setError]=useState("");
+ const update=(k,v)=>setForm(s=>({...s,[k]:v}));
+ async function submit(e){e.preventDefault();setBusy(true);setNotice("");setError("");try{
+  let client=auth.currentUser;
+  if(!client){if(accountMode==="create")client=(await createUserWithEmailAndPassword(auth,form.email.trim(),form.password)).user;else client=(await signInWithEmailAndPassword(auth,form.email.trim(),form.password)).user;}
+  if(client.email?.toLowerCase()!==form.email.trim().toLowerCase())throw new Error("Please use the email address of your signed-in account.");
+  const budgetLabel=form.budgetMode==="custom"?form.customBudget.trim():budgetPresets[form.budgetCurrency].find(([v])=>v===form.budgetChoice)?.[1]||"Not sure yet";
+  const ref=await addDoc(collection(db,"projectSubmissions"),{name:form.name.trim(),email:form.email.trim(),subject:form.subject.trim(),message:form.message.trim(),budgetCurrency:form.budgetCurrency,budgetMode:form.budgetMode,budgetChoice:form.budgetMode==="preset"?form.budgetChoice:"custom",budgetLabel,customBudget:form.budgetMode==="custom"?form.customBudget.trim():"",status:"Open",claimedByUid:null,claimedByName:"",source:"website",clientUid:client.uid,clientName:client.displayName||form.name.trim(),createdAt:serverTimestamp()});
+  setForm(s=>({...s,name:"",subject:"",message:"",customBudget:"",password:""}));setNotice("Your project ticket has been created. Open My Tickets to follow the conversation.");setAccountMode("login");
+ }catch(err){const code=err?.code||"";setError(code==="auth/email-already-in-use"?"An account already exists for this email. Choose “Sign in” and use your password.":code==="auth/weak-password"?"Use a password with at least 6 characters.":code==="auth/invalid-credential"?"Email or password is incorrect.":err.message||"Could not open your ticket.");}finally{setBusy(false)}}
+ return <main><section className="page-intro container"><span className="eyebrow">PROJECT ENQUIRIES</span><h1>Let's build something <span className="gradient-text">meaningful.</span></h1><p>Tell us what you have in mind. Your request becomes a private ticket where you can continue the conversation with our team.</p></section>
+ <section className="container contact-section"><div className="contact-info"><span className="eyebrow">A CLEAR START</span><h2>One conversation.<br/>A better next step.</h2><p>Share your goals, scope and budget. The Zelvon team can review your request and reply in your private ticket.</p><div className="contact-link"><LockKeyhole/> Private project conversations</div><div className="contact-link"><Send/> Updates in My Tickets</div><Link className="text-btn" to="/my-tickets">Already have a ticket? Open My Tickets <ArrowRight size={15}/></Link></div>
+ <form className="contact-form v2-ticket-form" onSubmit={submit}><div className="contact-field-full"><span className="eyebrow">YOUR PROJECT BRIEF</span><h2>Start a project</h2><p>All fields marked as required must be completed.</p></div>
+ <div className="contact-field"><label htmlFor="project-name">Your name</label><input id="project-name" required maxLength={100} value={form.name} onChange={e=>update("name",e.target.value)} autoComplete="name"/></div>
+ <div className="contact-field"><label htmlFor="project-email">Email address</label><input id="project-email" type="email" required maxLength={254} value={form.email} onChange={e=>update("email",e.target.value)} autoComplete="email"/></div>
+ {!auth.currentUser&&<div className="contact-field contact-field-full"><label>Ticket account access</label><div className="budget-mode-switch"><button type="button" className={accountMode==="create"?"active":""} onClick={()=>setAccountMode("create")}>Create account</button><button type="button" className={accountMode==="login"?"active":""} onClick={()=>setAccountMode("login")}>Sign in</button></div><label htmlFor="ticket-password">Password</label><input id="ticket-password" type="password" minLength={6} required value={form.password} onChange={e=>update("password",e.target.value)} autoComplete={accountMode==="create"?"new-password":"current-password"}/><small>{accountMode==="create"?"Create an email/password account to access your tickets later.":"Sign in with your existing email/password account."}</small></div>}
+ <div className="contact-field contact-field-full"><label htmlFor="project-subject">What do you need help with?</label><input id="project-subject" required maxLength={160} value={form.subject} onChange={e=>update("subject",e.target.value)} placeholder="Website, Discord, Roblox, social media…"/></div>
+ <div className="contact-field contact-field-full"><label>Project budget</label><div className="budget-currency-switch"><button type="button" className={form.budgetCurrency==="INR"?"active":""} onClick={()=>update("budgetCurrency","INR")}>₹ INR</button><button type="button" className={form.budgetCurrency==="USD"?"active":""} onClick={()=>update("budgetCurrency","USD")}>$ USD</button></div><div className="budget-mode-switch"><button type="button" className={form.budgetMode==="preset"?"active":""} onClick={()=>update("budgetMode","preset")}>Choose a range</button><button type="button" className={form.budgetMode==="custom"?"active":""} onClick={()=>update("budgetMode","custom")}>Custom budget</button></div>{form.budgetMode==="preset"?<select value={form.budgetChoice} onChange={e=>update("budgetChoice",e.target.value)}>{budgetPresets[form.budgetCurrency].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select>:<input required maxLength={80} value={form.customBudget} onChange={e=>update("customBudget",e.target.value)} placeholder="Enter your budget"/>}</div>
+ <div className="contact-field contact-field-full"><label htmlFor="project-message">Project details</label><textarea id="project-message" required rows={6} maxLength={5000} value={form.message} onChange={e=>update("message",e.target.value)} placeholder="Goals, timeline and anything else we should know…"/></div>
+ {notice&&<p className="contact-field-full" role="status">{notice} <Link to="/my-tickets">View tickets</Link></p>}{error&&<p className="form-error contact-field-full" role="alert">{error}</p>}
+ <div className="contact-submit"><button className="primary-btn" type="submit" disabled={busy}>{busy?"Creating ticket…":"Create project ticket"} <Send size={16}/></button><small>Secure access uses email and password. No Google sign-in required.</small></div></form></section></main>;
 }
