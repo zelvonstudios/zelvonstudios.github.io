@@ -851,6 +851,18 @@ function PortalDashboard({ isFounder }) {
   );
 }
 
+function CampaignBanner({ads=[]}) {
+  const [dismissed,setDismissed]=useState([]);
+  const today=new Date().toISOString().slice(0,10);
+  const campaign=ads.find(item=>item.published!==false&&(!item.startsAt||item.startsAt<=today)&&(!item.endsAt||item.endsAt>=today)&&item.message&&!dismissed.includes(item.code||item.title));
+  if(!campaign)return null;
+  return <aside className="campaign-banner" role="region" aria-label="Studio announcement">
+    <div><span className="campaign-banner-tag">ZELVON UPDATE</span><b>{campaign.title||"Announcement"}</b><p>{campaign.message}</p></div>
+    {campaign.link&&<a href={campaign.link} target="_blank" rel="noreferrer">{campaign.buttonLabel||"Learn more"} <ArrowUpRight size={14}/></a>}
+    <button type="button" aria-label="Dismiss announcement" onClick={()=>setDismissed(v=>[...v,(campaign.code||campaign.title)])}><X size={16}/></button>
+  </aside>;
+}
+
 export default function App() {
   const [customizeOpen,setCustomizeOpen] = useState(false);
   const [siteContent,setSiteContent] = useState({});
@@ -896,7 +908,7 @@ export default function App() {
       <SiteVisitTracker/>
       <SiteContentContext.Provider value={siteContent}>
       <div className="app-shell">
-        <Header onCustomize={() => setCustomizeOpen(true)}/>
+        <Header onCustomize={() => setCustomizeOpen(true)}/>\n        <CampaignBanner ads={siteContent.ads||[]}/>
 
         <main>
           <AnimatePresence mode="wait">
