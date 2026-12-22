@@ -716,3 +716,16 @@ body{background:#f5f9ff;color:#172b4d}
 .portal-visual-heading small{color:#7189a8}
 .portal-ticket-notice{border-color:#b9d5ff;background:#eef6ff;color:#2455a0}
 @media(max-width:700px){.site-profile-centre{background:#fff}.site-profile-sidebar{border-bottom-color:#dce9f8}.site-profile-sidebar-foot{border-top-color:#dce9f8}}
+
+
+/* Winter identity details: soft frost, silver light and restrained snow crystals */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-35px -5vw -20px;border-radius:36px;background:radial-gradient(circle at 82% 18%,rgba(205,231,255,.68),transparent 24%),radial-gradient(circle at 16% 82%,rgba(229,240,255,.82),transparent 27%),linear-gradient(135deg,rgba(255,255,255,.7),rgba(237,246,255,.35));}
+.hero-visual{background:radial-gradient(circle at 80% 12%,#e4f2ff 0,transparent 35%),linear-gradient(145deg,#fafdff,#edf6ff);border:1px solid #d8e9fb;border-radius:28px}
+.hero-orb{background:radial-gradient(circle at 35% 30%,#fff,#d7ebff 70%);opacity:.85}
+.orb-two{background:radial-gradient(circle at 35% 30%,#fff,#e6efff 70%)}
+.avatar-stack span{border-color:#fafdff}
+.hero-proof{color:#54749b}
+.hero-proof p{color:#6481a3}
+.founder-sidebar,.founder-workspace,.portal-panel,.portal-project-card{box-shadow:0 12px 32px rgba(48,104,163,.055)}
+.portal-project-card{border:1px solid #dce9f8;background:linear-gradient(145deg,#fff,#f8fbff)}
