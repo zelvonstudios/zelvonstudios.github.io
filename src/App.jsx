@@ -476,7 +476,7 @@ function Hero() {
         </div>
         <div className="hero-reassurance"><ShieldCheck size={15}/><span>No-pressure first conversation · Clear next steps · Built around your goals</span></div>
         <div className="hero-proof">
-          <div className="avatar-stack"><span>T</span><span>Z</span><span>✦</span></div>
+          <div className="avatar-stack"><span>T</span><span>✦</span></div>
           <p>Built around ideas, people<br/>and meaningful experiences.</p>
         </div>
       </div>
