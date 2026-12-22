@@ -648,3 +648,71 @@ body{font-family:"DM Sans",system-ui,sans-serif}
 .contact-field>small{display:block;margin-top:7px;color:#8792a6;font-size:10px;line-height:1.6}
 .portal-ticket-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px;padding:13px 15px;border:1px solid #b9d5ff;border-radius:12px;background:#eef6ff;color:#2455a0;font-size:12px}
 .portal-ticket-notice button{flex-shrink:0;border:0;background:transparent;color:#2455a0;font-weight:800;cursor:pointer}
+
+
+/* Zelvon Studios winter refresh — replace the former gold palette globally */
+:root{--accent:#1478f5;--line:#d9e7f8;--card-radius:18px}
+body{background:#f5f9ff;color:#172b4d}
+.site-header{background:rgba(247,251,255,.94);border-bottom:1px solid #dce9f8;box-shadow:0 5px 22px #3976b50b}
+.brand,.brand-monogram{color:#126fe8}
+.brand-monogram i{background:linear-gradient(135deg,#0d5fc8 0%,#64b5ff 45%,#dcefff 75%,#1677ed 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-wordmark{color:#16477f}
+.brand-wordmark small{color:#6f8eae}
+.main-nav{background:#fafdff;border-color:#d9e7f8;box-shadow:0 18px 45px #24558c16}
+.main-nav a{color:#334d70}
+.main-nav a:hover,.main-nav a.active{background:#eaf4ff;color:#086fe8}
+.menu-btn,.customize-btn,.site-profile-btn,.icon-btn{background:#edf6ff;border-color:#cfe2fa;color:#155cae}
+.nav-cta,.primary-btn{background:linear-gradient(110deg,#0874f5,#2498ff 55%,#1268e8);color:#fff;border:1px solid #1681f8;box-shadow:0 9px 24px #1478f52b}
+.secondary-btn{border-color:#c9def6;color:#155cae;background:#fafdff}
+.eyebrow{color:#1678e9}
+.gradient-text{background:linear-gradient(100deg,#0969df,#45a9ff 55%,#1759c5);-webkit-background-clip:text;background-clip:text}
+.hero h1,.page-intro h1,.portal-header h1,.section-title h2,.founder-workspace-head h2{font-family:Manrope,Inter,Arial,sans-serif;font-weight:800;letter-spacing:-.04em;color:#132b50}
+.hero p,.page-intro p{color:#526d91}
+.hero-image,.hero-visual,.service-card,.feature-card,.project-card,.review-card,.card,.panel,.portal-panel{border-color:#dce9f8}
+.founder-sidebar{background:#fafdff;border-color:#dce9f8;box-shadow:0 12px 35px #24558c10}
+.founder-sidebar-title,.portal-nav-label{color:#7392b8}
+.founder-sidebar button{color:#506987}
+.founder-sidebar button.active{background:#eaf4ff;color:#126fe8}
+.founder-workspace-head,.portal-header{border-bottom-color:#dce9f8}
+.portal-page,.portal-loading{color:#183253}
+.portal-header p,.founder-workspace-head p{color:#6d86a6}
+.cms-metric,.portal-project-card,.portal-staff-card,.cms-record,.cms-editor,.portal-panel{background:#fff;border-color:#dce9f8}
+.portal-staff-card,.cms-editor{box-shadow:0 8px 25px #24558c0c}
+.portal-task-row,.portal-task-list article{border-color:#e4eef9}
+.portal-status{color:#176fc9}
+.site-profile-backdrop{background:rgba(24,48,83,.45)}
+.site-profile-centre{background:#fff;border-color:#dce9f8;color:#173052}
+.site-profile-sidebar{background:#f2f8ff;border-color:#dce9f8}
+.site-profile-symbol,.site-profile-sidebar>button.active{background:#e1f0ff;color:#126fe8;border-color:#c7e0fb}
+.site-profile-brand b,.site-profile-user b,.site-profile-main-head h2,.site-public-profile-card h3{color:#173052}
+.site-profile-brand small,.site-profile-user small,.site-profile-main-head p{color:#7189a8}
+.site-profile-user,.site-profile-portal-link,.site-profile-editor,.site-public-profile-card{background:#fff;border-color:#dce9f8}
+.site-profile-portal-link,.site-public-role{color:#126fe8}
+.site-public-role{background:#eaf4ff}
+.site-profile-facts>div{background:#f5f9ff;border-color:#dce9f8}
+.site-profile-facts b{color:#385477}
+.site-profile-editor input,.site-profile-editor textarea{background:#fbfdff;border-color:#d5e5f7;color:#173052}
+.site-photo-upload{background:#f1f7ff;border-color:#c7e0fb;color:#176fc9!important}
+.site-profile-note{color:#637d9e;background:#f4f9ff;border-color:#dce9f8}
+.profile-preview-avatar{border-color:#8fc3fb}
+.profile-preview-background{color:#173052}
+.profile-upload-actions button{border-color:#d5e5f7;background:#f6faff;color:#176fc9}
+.portal-notification-list .portal-notification{border-color:#dce9f8;background:#fff}
+.portal-notification.unread{border-left-color:#1680f8;background:#f2f8ff}
+.portal-notification b{color:#173052}
+.portal-notification p{color:#627a9b}
+.portal-notification small{color:#8298b4}
+.portal-notification button{border-color:#c9def6;background:#edf6ff;color:#176fc9}
+.portal-policy-grid article{border-color:#dce9f8;background:#f5f9ff}
+.portal-policy-grid b{color:#24558c}
+.portal-policy-grid span{color:#637d9e}
+.site-profile-signout{border-color:#dce9f8;background:#f5f9ff;color:#176fc9}
+.site-profile-signout:hover{background:#eaf4ff}
+.site-member-signin{border-color:#dce9f8;background:linear-gradient(145deg,#fff,#f1f7ff)}
+.site-member-signin b{color:#173052}
+.site-member-signin p{color:#637d9e}
+.portal-visual-editor{border-color:#dce9f8;background:linear-gradient(145deg,#fff,#f3f8ff)}
+.portal-visual-heading b{color:#173052}
+.portal-visual-heading small{color:#7189a8}
+.portal-ticket-notice{border-color:#b9d5ff;background:#eef6ff;color:#2455a0}
+@media(max-width:700px){.site-profile-centre{background:#fff}.site-profile-sidebar{border-bottom-color:#dce9f8}.site-profile-sidebar-foot{border-top-color:#dce9f8}}
