@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-import { addDoc, collection, doc, onSnapshot, orderBy, query, serverTimestamp } from "firebase/firestore";
+import { addDoc, collection, doc, onSnapshot, orderBy, query, serverTimestamp, where } from "firebase/firestore";
 import { ArrowLeft, Send, Ticket } from "lucide-react";
 import { auth, db } from "./firebase";
 
@@ -18,7 +18,7 @@ export default function Tickets() {
  useEffect(()=>{const off=auth.onAuthStateChanged(setUser);return off;},[]);
  useEffect(()=>{
   if(!user){setTickets([]);return;}
-  return onSnapshot(query(collection(db,"projectSubmissions"),orderBy("createdAt","desc")),snap=>setTickets(snap.docs.map(d=>({id:d.id,...d.data()})).filter(t=>t.clientUid===user.uid)),e=>setError("Could not load your tickets: "+e.message));
+  return onSnapshot(query(collection(db,"projectSubmissions"),where("clientUid","==",user.uid),orderBy("createdAt","desc")),snap=>setTickets(snap.docs.map(d=>({id:d.id,...d.data()})).filter(t=>t.clientUid===user.uid)),e=>setError("Could not load your tickets: "+e.message));
  },[user]);
  useEffect(()=>{
   const ticket=tickets.find(t=>t.id===ticketId);
