@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth } from "./firebase";
 import { Send } from "lucide-react";
 import { db } from "./firebase";
 
@@ -42,6 +44,8 @@ export default function Contact() {
     setNotice("");
     setError("");
     try {
+      let client = auth.currentUser;
+      if (!client) client = (await signInWithPopup(auth, new GoogleAuthProvider())).user;
       const budgetLabel = form.budgetMode === "custom"
         ? form.customBudget.trim()
         : budgetPresets[form.budgetCurrency].find(([value]) => value === form.budgetChoice)?.[1] || "Not sure yet";
@@ -59,6 +63,8 @@ export default function Contact() {
         claimedByUid: null,
         claimedByName: "",
         source: "website",
+        clientUid: client.uid,
+        clientName: client.displayName || form.name.trim(),
         createdAt: serverTimestamp()
       });
       setForm({
@@ -66,7 +72,7 @@ export default function Contact() {
         budgetCurrency: "INR", budgetChoice: "5000-15000",
         budgetMode: "preset", customBudget: ""
       });
-      setNotice("Your project ticket is open. The Zelvon team will review it in the studio workspace.");
+      setNotice("Your project ticket is open. Sign in with the same Google account anytime to view it and chat with the team in My Tickets.");
     } catch (err) {
       console.error("Project ticket submission failed:", err);
       setError("We couldn't open your project ticket. Please check your connection and try again.");
@@ -128,7 +134,7 @@ export default function Contact() {
             </button>
           </form>
         </div>
-        <p className="muted" style={{textAlign:"center", marginTop:24}}>Your ticket is handled in the Zelvon Studios website workspace. No email-based ticket handling.</p>
+        <p className="muted" style={{textAlign:"center", marginTop:24}}>Your ticket is linked to your Google account. <a href="/#/my-tickets">Open My Tickets</a> to follow up and chat with the team.</p>
       </section>
     </main>
   );
