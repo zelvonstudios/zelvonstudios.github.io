@@ -259,7 +259,7 @@ function Header({ onCustomize }) {
       <header className="site-header">
         <div className="container nav-wrap">
           <Link to="/" className="brand" aria-label="Zelvon Studios home">
-            <span className="brand-monogram brand-snowflake" aria-hidden="true"><Snowflake size={36} strokeWidth={2.8}/></span>
+            <span className="brand-monogram" aria-hidden="true">Z</span>
             <span className="brand-wordmark">ZELVON STUDIOS<small>Digital experiences, thoughtfully built.</small></span>
           </Link>
           <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Main navigation">
@@ -405,21 +405,18 @@ function CustomizePanel({ open, onClose, accent, setAccent, radius, setRadius, b
 
 function Footer() {
   return (
-    <footer className="winter-footer">
-      <div className="container winter-footer-inner">
-        <div className="winter-footer-social">
-          <b>Follow Us:</b>
-          <a href="https://discord.gg/3qVKq8HyRN" target="_blank" rel="noreferrer" aria-label="Discord"><MessageCircle size={18}/></a>
-          <a href="https://www.instagram.com/zelvonstudios?evlk=MTFrMGM2OG45MXE1YQ==" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18}/></a>
-          <Link to="/contact" aria-label="Contact"><Mail size={18}/></Link>
+    <footer className="v2-footer">
+      <div className="container v2-footer-grid">
+        <div className="v2-footer-brand">
+          <Link to="/" className="brand"><span className="brand-monogram">Z</span><span className="brand-wordmark">ZELVON STUDIOS<small>Digital experiences, thoughtfully built.</small></span></Link>
+          <p>Creative technology, digital experiences and communities built with intention.</p>
+          <div className="v2-socials"><a href="https://discord.gg/3qVKq8HyRN" target="_blank" rel="noreferrer" aria-label="Discord"><MessageCircle size={18}/></a><a href="https://www.instagram.com/zelvonstudios" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18}/></a></div>
         </div>
-        <div className="winter-footer-mantra"><span/> Zelvon Studios <i>•</i> Build <i>•</i> Create <i>•</i> Grow <span/></div>
-        <div className="winter-footer-holiday">🎄 <b>Happy Holidays from Zelvon Studios!</b> <Heart size={18} fill="currentColor"/></div>
+        <div><b>Explore</b><Link to="/about">About</Link><Link to="/services">Services</Link><Link to="/team">Our team</Link><Link to="/news">News</Link></div>
+        <div><b>Resources</b><Link to="/presentations">Presentations</Link><Link to="/reviews">Reviews</Link><Link to="/faq">FAQ</Link><Link to="/my-tickets">My tickets</Link></div>
+        <div><b>Get started</b><p>Have an idea in mind? Tell us what you're building.</p><Link className="primary-btn" to="/contact">Start a project <ArrowUpRight size={15}/></Link><Link to="/founder">Founder access</Link></div>
       </div>
-      <div className="winter-footer-links container">
-        <span>© {new Date().getFullYear()} Zelvon Studios</span>
-        <span><Link to="/founder">Founder Portal</Link> · <Link to="/studio">Studio Portal</Link></span>
-      </div>
+      <div className="container v2-footer-bottom"><span>© {new Date().getFullYear()} Zelvon Studios. All rights reserved.</span><span>Build · Create · Grow</span></div>
     </footer>
   );
 }
@@ -428,21 +425,21 @@ function Hero() {
   const siteContent = useContext(SiteContentContext);
   const home = siteContent.home || {};
   return (
-    <section className="winter-hero">
-      <ManagedImage className="winter-hero-photo" src={home.winterHeroImage || "https://images.pexels.com/photos/31076800/pexels-photo-31076800.jpeg?cs=srgb&dl=pexels-francesco-ungaro-31076800.jpg&fm=jpg"} alt="Snow-covered winter mountain landscape"/>
-      <div className="winter-hero-shade"/>
-      <div className="winter-hero-inner container">
-        <div className="winter-hero-copy">
-          <span className="winter-holiday-pill"><Snowflake size={16}/> Merry Christmas from Zelvon Studios! <span aria-hidden="true">🎄</span></span>
-          <h1>Zelvon <span>Studios</span></h1>
-          <h2>Digital experiences, <span>thoughtfully built.</span></h2>
-          <p>{home.description || "We design, develop and grow — from Discord communities to stunning websites, immersive games and more."}</p>
-          <div className="winter-hero-actions">
-            <Link className="winter-primary-btn" to="/contact"><Rocket size={17}/> Start a Project <ArrowRight size={18}/></Link>
-            <Link className="winter-secondary-btn" to="/services"><PanelsTopLeft size={17}/> Explore Services</Link>
-          </div>
-        </div>
-        <div className="winter-snowman" aria-hidden="true">☃️</div>
+    <section className="v2-hero">
+      <div className="v2-hero-glow" aria-hidden="true"/>
+      <div className="container v2-hero-layout">
+        <motion.div className="v2-hero-copy" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.7,ease}}>
+          <span className="v2-kicker"><i/> INDEPENDENT CREATIVE TECHNOLOGY STUDIO</span>
+          <h1>Make your next idea <span>matter.</span></h1>
+          <p>{home.description || "We design digital experiences, develop online communities and build technology that helps ambitious ideas move forward."}</p>
+          <div className="v2-hero-actions"><Link className="primary-btn" to="/contact">Start a project <ArrowUpRight size={17}/></Link><Link className="v2-link" to="/services">Explore our services <ArrowRight size={16}/></Link></div>
+          <div className="v2-hero-foot"><span><ShieldCheck size={16}/> Thoughtful execution</span><span><Sparkles size={16}/> Built around your goals</span></div>
+        </motion.div>
+        <motion.div className="v2-hero-visual" initial={{opacity:0,scale:.96,y:18}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.8,delay:.12,ease}}>
+          <div className="v2-orbit v2-orbit-one"/><div className="v2-orbit v2-orbit-two"/>
+          <div className="v2-showcase-card"><div className="v2-showcase-top"><span className="v2-window-dots"><i/><i/><i/></span><span>STUDIO / OVERVIEW</span><span><Globe size={15}/></span></div><div className="v2-showcase-content"><div className="v2-showcase-mark">Z<span>.</span></div><span className="eyebrow">DIGITAL, WITH DIRECTION</span><h2>Design. Develop.<br/><em>Move forward.</em></h2><div className="v2-showcase-lines"><i/><i/><i/></div><div className="v2-showcase-bottom"><span><b>01</b> Strategy</span><span><b>02</b> Creative</span><span><b>03</b> Build</span></div></div></div>
+          <div className="v2-floating-note"><span><CheckCircle2 size={17}/></span><div><b>Made with intention</b><small>Every detail has a purpose.</small></div></div>
+        </motion.div>
       </div>
     </section>
   );
@@ -473,32 +470,19 @@ function Impact() {
 }
 function WinterServices() {
   const items = [
-    [MessagesSquare, "Discord Server", "Development"],
-    [Globe, "Website Designing", "& Development"],
-    [Gamepad2, "Roblox Game", "Development"],
-    [Share2, "Social Media", "Management"],
-    [ShieldCheck, "Bug Testing", ""],
-    [Sparkles, "Much More...", ""]
+    [MessagesSquare,"Discord community development","Structured communities, roles and onboarding."],
+    [PanelsTopLeft,"Website design & development","Responsive websites with clear user journeys."],
+    [Gamepad2,"Roblox game development","Interactive experiences and gameplay systems."],
+    [Share2,"Social media management","Consistent planning and digital presence."],
+    [ShieldCheck,"Bug testing & QA","Careful testing and actionable reports."],
+    [Sparkles,"Creative digital solutions","Flexible support for ideas that need a digital home."]
   ];
   return (
-    <section className="winter-services-section">
-      <div className="winter-services container">
-        <div className="winter-services-intro">
-          <span className="eyebrow">OUR SERVICES</span>
-          <h2>Bringing Your Ideas <span>to Life</span></h2>
-          <p>From development to design, we offer a wide range of services to help you achieve more.</p>
-          <Link className="winter-service-link" to="/services">View All Services <ArrowRight size={17}/></Link>
-        </div>
-        <div className="winter-service-grid">
-          {items.map(([Icon,title,line]) => <Link to="/services" className="winter-service-tile" key={title}>
-            <Icon size={27}/><b>{title}{line && <><br/>{line}</>}</b>
-          </Link>)}
-        </div>
-        <aside className="winter-ticket-card">
-          <div className="winter-ticket-decoration" aria-hidden="true">❄</div>
-          <span className="winter-gift" aria-hidden="true">🎁</span>
-          <div><h3>Start a Project</h3><p>Submit a project ticket and our team will get back to you quickly!</p><Link to="/contact">Open a Ticket <ArrowRight size={17}/></Link></div>
-        </aside>
+    <section className="v2-home-services">
+      <div className="container">
+        <div className="v2-section-head"><div><span className="eyebrow">WHAT WE DO</span><h2>Capabilities built around <span>your next move.</span></h2></div><Link className="v2-link" to="/services">All services <ArrowUpRight size={16}/></Link></div>
+        <div className="v2-home-service-grid">{items.map(([Icon,title,desc],i)=><motion.div className="v2-home-service" key={title} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.45,delay:i*.055}}><span className="v2-service-index">0{i+1}</span><span className="v2-home-service-icon"><Icon size={22}/></span><h3>{title}</h3><p>{desc}</p><Link to="/services" aria-label={"Explore "+title}><ArrowUpRight size={17}/></Link></motion.div>)}</div>
+        <div className="v2-project-strip"><div><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let's make it real.</h2><p>Share your goals and we'll take it from there.</p></div><Link className="primary-btn" to="/contact">Open a project ticket <ArrowUpRight size={17}/></Link></div>
       </div>
     </section>
   );
@@ -588,9 +572,7 @@ function Services() {
           const Icon = iconMap[s.icon] || Sparkles;
           return (
             <motion.article className="service-row" key={s.title} initial={{ opacity:0,y:20 }} whileInView={{ opacity:1,y:0 }} viewport={{ once:true }}>
-              <div className="service-row-image">
-                <ManagedImage src={s.image} alt={s.title} loading="lazy"/>
-              </div>
+              <div className="service-row-number"><span>CAPABILITY</span><b>{String(i+1).padStart(2,"0")}</b><i/></div>
               <div className="service-row-content">
                 <span className="eyebrow">0{i+1} / {s.tag}</span>
                 <h2>{s.title}</h2>
