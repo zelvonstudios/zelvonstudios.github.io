@@ -17,6 +17,7 @@ import {
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  sendPasswordResetEmail,
   GoogleAuthProvider,
   signInWithPopup,
   signOut
@@ -696,6 +697,16 @@ function Login({ isFounder }) {
   const [password,setPassword] = useState("");
   const [error,setError] = useState("");
   const [loading,setLoading] = useState(false);
+  const [resetMessage,setResetMessage] = useState("");
+
+  async function handlePasswordReset() {
+    setError("");
+    setResetMessage("");
+    const address=email.trim();
+    if(!address){setError("Enter your founder email address first.");return;}
+    try { await sendPasswordResetEmail(auth,address); setResetMessage("Password reset email sent. Check your inbox and spam folder."); }
+    catch(err) { setError(err.code==="auth/user-not-found" ? "No Firebase account was found for that email." : (err.message||"Could not send the reset email.")); }
+  }
 
   async function handleLogin(e) {
     e.preventDefault();
@@ -764,6 +775,8 @@ function Login({ isFounder }) {
             <button className="primary-btn" disabled={loading}>
               {loading ? "Signing in..." : "Sign in"} <ArrowRight size={17}/>
             </button>
+            {isFounder&&<button type="button" className="login-reset-link" onClick={handlePasswordReset}>Forgot password? Send a reset email</button>}
+            {resetMessage&&<p className="login-reset-message" role="status">{resetMessage}</p>}
           </form>
           <div className="login-security-note"><ShieldCheck size={16}/><span>Private access · Secure Firebase sign-in</span></div>
           <small>{isFounder ? "Founder access is restricted to the registered founder account." : "Studio access is available only to active staff accounts."}</small>
