@@ -12,7 +12,7 @@ export default function Contact(){
  const [promoCodes,setPromoCodes]=useState([]),[promoCode,setPromoCode]=useState("");
  React.useEffect(()=>{getDoc(doc(db,"publicContent","site")).then(s=>{if(s.exists())setPromoCodes(s.data().promoCodes||[])}).catch(()=>{});},[]);
  const matchingPromo=promoCodes.find(p=>(p.code||"").trim().toUpperCase()===promoCode.trim().toUpperCase()&&p.published!==false);
- const promoValid=!!matchingPromo&&(!matchingPromo.expiresAt||matchingPromo.expiresAt>=new Date().toISOString().slice(0,10));
+ const promoValid=!!matchingPromo&&(!matchingPromo.expiresAt||matchingPromo.expiresAt>=new Date().toISOString().slice(0,10))&&(!(Number(matchingPromo.maxUses)>0)||Number(matchingPromo.usedCount||0)<Number(matchingPromo.maxUses));
  const update=(k,v)=>setForm(s=>({...s,[k]:v}));
  async function submit(e){e.preventDefault();setBusy(true);setNotice("");setError("");try{
   let client=auth.currentUser;
