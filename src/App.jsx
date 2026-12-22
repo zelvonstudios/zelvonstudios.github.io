@@ -30,6 +30,7 @@ import { FounderTools, StudioTools } from "./Portal";
 import { services, navItems, impactItems, galleryImages } from "./data";
 import Contact from "./Contact";
 import Tickets from "./Tickets";
+import AskAI from "./AskAI";
 
 const FOUNDER_UID = "Ud7nDLSttxScaejS4bNeLB1v1ea2";
 const SiteContentContext = createContext({});
@@ -935,6 +936,7 @@ export default function App() {
         </main>
 
         <Footer/>
+        <AskAI/>
 
         <AnimatePresence>
           {customizeOpen && (
