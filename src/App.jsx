@@ -593,6 +593,8 @@ function Services() {
 
 function Team() {
   const siteContent = useContext(SiteContentContext);
+  const [publicTeam,setPublicTeam]=useState([]);
+  useEffect(()=>onSnapshot(collection(db,"publicProfiles"),snap=>setPublicTeam(snap.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.studioMember===true&&m.role!=="Founder"))),[]);
   const members = (siteContent.team?.length ? siteContent.team : [{name:"Tanish",role:"Founder",bio:"Leading the studio's vision, creative direction and development.",published:true}]).filter(m => m.published !== false);
   return (
     <PageMotion>
@@ -608,7 +610,11 @@ function Team() {
             <div className="team-info"><span className="eyebrow">{m.role || "TEAM"}</span><h2>{m.name}</h2><p>{m.bio}</p></div>
           </article>)}
         </div>
-        {!members.length && <div className="team-note"><Users size={22}/><div><b>Team profiles coming soon.</b><p>Confirmed team members will appear here.</p></div></div>}
+        {publicTeam.length>0&&<div className="team-managed-grid team-live-directory">{publicTeam.map(member=><article className="team-feature" key={member.id}>
+          {member.photoUrl&&<div className="team-photo"><ManagedImage src={member.photoUrl} alt={member.displayName||member.username||"Team member"}/></div>}
+          <div className="team-info"><span className="eyebrow">{member.role||"TEAM"}</span><h2>{member.displayName||member.username||"Team member"}</h2><p>{member.bio||"A member of the Zelvon Studios team."}</p><small className="team-member-status">{(member.lastSeen?.toMillis?.()||0)>Date.now()-120000?"Online":"Offline"}</small></div>
+        </article>)}</div>}
+        {!members.length && !publicTeam.length && <div className="team-note"><Users size={22}/><div><b>Team profiles coming soon.</b><p>Confirmed team members will appear here.</p></div></div>}
       </section>
     </PageMotion>
   );
