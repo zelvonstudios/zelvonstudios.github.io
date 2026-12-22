@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { ArrowUpRight, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { db } from "./firebase";
 
 const budgetPresets = {
