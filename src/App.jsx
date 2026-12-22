@@ -353,20 +353,20 @@ function CustomizePanel({ open, onClose, accent, setAccent, radius, setRadius, b
           <h4>Personal background colour</h4>
           <p className="muted">Only you see this colour on this device. It does not change the website for other visitors.</p>
           <div className="swatches">
-            {["#faf7f2","#f2eadf","#fffdf9","#eee3d2","#f4eee5","#e8dccb"].map(c => (
+            {["#f3f8ff","#eaf4ff","#ffffff","#e4f1ff","#edf6ff","#dcecff"].map(c => (
               <button key={c} type="button" aria-label={"Set background colour " + c} className={"swatch " + (backgroundColor === c ? "active" : "")} style={{ background: c }} onClick={() => setBackgroundColor(c)} />
             ))}
             <label className="swatch custom-color-swatch" title="Choose a custom background colour">
               <input aria-label="Choose custom background colour" type="color" value={backgroundColor} onChange={e => setBackgroundColor(e.target.value)}/>
             </label>
           </div>
-          <button type="button" className="background-reset" onClick={() => setBackgroundColor("#faf7f2")}>Reset background colour</button>
+          <button type="button" className="background-reset" onClick={() => setBackgroundColor("#f3f8ff")}>Reset background colour</button>
         </div>
 
         <div className="panel-section">
           <h4>Accent color</h4>
           <div className="swatches">
-            {["#b89562","#a77d43","#d0ad73","#806342"].map(c => (
+            {["#0874f5","#1268e8","#38a4ff","#155cae"].map(c => (
               <button
                 key={c}
                 className={`swatch ${accent === c ? "active" : ""}`}
@@ -409,7 +409,7 @@ function Footer() {
           <b>Follow Us:</b>
           <a href="https://discord.gg/3qVKq8HyRN" target="_blank" rel="noreferrer" aria-label="Discord"><MessageCircle size={18}/></a>
           <a href="https://www.instagram.com/zelvonstudios?evlk=MTFrMGM2OG45MXE1YQ==" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18}/></a>
-          <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube"><Globe size={18}/></a>
+          <Link to="/contact" aria-label="Contact"><Mail size={18}/></Link>
         </div>
         <div className="winter-footer-mantra"><span/> Zelvon Studios <i>•</i> Build <i>•</i> Create <i>•</i> Grow <span/></div>
         <div className="winter-footer-holiday">🎄 <b>Happy Holidays from Zelvon Studios!</b> <Heart size={18} fill="currentColor"/></div>
@@ -427,7 +427,7 @@ function Hero() {
   const home = siteContent.home || {};
   return (
     <section className="winter-hero">
-      <ManagedImage className="winter-hero-photo" src={home.heroImage || "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=2200&q=90"} alt="Snow-covered winter mountain landscape"/>
+      <ManagedImage className="winter-hero-photo" src={home.winterHeroImage || "https://images.pexels.com/photos/31076800/pexels-photo-31076800.jpeg?cs=srgb&dl=pexels-francesco-ungaro-31076800.jpg&fm=jpg"} alt="Snow-covered winter mountain landscape"/>
       <div className="winter-hero-shade"/>
       <div className="winter-hero-inner container">
         <div className="winter-hero-copy">
@@ -858,13 +858,13 @@ export default function App() {
   const [customizeOpen,setCustomizeOpen] = useState(false);
   const [siteContent,setSiteContent] = useState({});
   useEffect(() => onSnapshot(doc(db,"publicContent","site"),snap => setSiteContent(snap.exists() ? snap.data() : {})),[]);
-  const [accent,setAccent] = useState("#b89562");
+  const [accent,setAccent] = useState("#0874f5");
   const [radius,setRadius] = useState(1);
   const [backgroundColor,setBackgroundColor] = useState(() => {
     try {
       const saved = localStorage.getItem("zelvon-personal-background-color");
-      return saved && saved !== "#fbfcff" && /^#[0-9a-fA-F]{6}$/.test(saved) ? saved : "#faf7f2";
-    } catch { return "#faf7f2"; }
+      return saved && !["#fbfcff","#faf7f2","#f2eadf","#fffdf9","#eee3d2","#f4eee5","#e8dccb"].includes(saved.toLowerCase()) && /^#[0-9a-fA-F]{6}$/.test(saved) ? saved : "#f3f8ff";
+    } catch { return "#f3f8ff"; }
   });
   useEffect(() => {
     const hex = backgroundColor.replace("#", "");
@@ -873,18 +873,18 @@ export default function App() {
     const dark = luminance < 0.48;
     document.documentElement.dataset.palette = dark ? "dark" : "light";
     document.documentElement.style.setProperty("--page-bg", backgroundColor);
-    document.documentElement.style.setProperty("--ink", dark ? "#f4f0e8" : "#2d2924");
-    document.documentElement.style.setProperty("--muted", dark ? "#c9bdab" : "#82786b");
-    document.documentElement.style.setProperty("--line", dark ? "#514638" : "#e8dfd2");
-    document.documentElement.style.setProperty("--surface", dark ? "#2b261f" : "#fffdf9");
-    document.documentElement.style.setProperty("--soft", dark ? "#393126" : "#f4eee5");
+    document.documentElement.style.setProperty("--ink", dark ? "#f4f8ff" : "#122e55");
+    document.documentElement.style.setProperty("--muted", dark ? "#c3d8f1" : "#627b9d");
+    document.documentElement.style.setProperty("--line", dark ? "#31527c" : "#d8e8fa");
+    document.documentElement.style.setProperty("--surface", dark ? "#12294a" : "#ffffff");
+    document.documentElement.style.setProperty("--soft", dark ? "#19365d" : "#edf5ff");
     document.body.style.background = backgroundColor;
     try { localStorage.setItem("zelvon-personal-background-color",backgroundColor); } catch {}
   },[backgroundColor]);
   useEffect(() => {
     const savedAccent=siteContent.design?.accent;
-    if(savedAccent && ["#b89562","#a77d43","#d0ad73","#806342"].includes(savedAccent.toLowerCase())) setAccent(savedAccent);
-    else setAccent("#b89562");
+    if(savedAccent && ["#0874f5","#1268e8","#38a4ff","#155cae"].includes(savedAccent.toLowerCase())) setAccent(savedAccent);
+    else setAccent("#0874f5");
     const savedRadius=siteContent.design?.radius;
     if(savedRadius) setRadius(Math.max(0,Math.min(2,parseInt(savedRadius,10)/8-1)));
   },[siteContent.design?.accent,siteContent.design?.radius]);
