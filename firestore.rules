@@ -35,6 +35,8 @@ service cloud.firestore {
         && (request.resource.data.permissions.get('manageNews', false) != true || staffProfile().permissions.get('manageNews', false) == true)
         && (request.resource.data.permissions.get('moderateReviews', false) != true || staffProfile().permissions.get('moderateReviews', false) == true)
         && (request.resource.data.permissions.get('manageFeedback', false) != true || staffProfile().permissions.get('manageFeedback', false) == true)
+        && (request.resource.data.permissions.get('viewProjectTickets', false) != true || staffProfile().permissions.get('viewProjectTickets', false) == true)
+        && (request.resource.data.permissions.get('chatInProjectTickets', false) != true || staffProfile().permissions.get('chatInProjectTickets', false) == true)
         && (request.resource.data.permissions.get('manageEnquiries', false) != true || staffProfile().permissions.get('manageEnquiries', false) == true)
         && (request.resource.data.permissions.get('manageFaq', false) != true || staffProfile().permissions.get('manageFaq', false) == true)
         && (request.resource.data.permissions.get('manageTasks', false) != true || staffProfile().permissions.get('manageTasks', false) == true)
@@ -54,8 +56,11 @@ service cloud.firestore {
     }
 
     match /projectSubmissions/{submissionId} {
-      allow create: if request.resource.data.keys().hasAll(['name','email','subject','message','budgetCurrency','budgetMode','budgetChoice','budgetLabel','customBudget','status','claimedByUid','claimedByName','source','createdAt'])
-        && request.resource.data.keys().hasOnly(['name','email','subject','message','budgetCurrency','budgetMode','budgetChoice','budgetLabel','customBudget','status','claimedByUid','claimedByName','source','createdAt'])
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll(['name','email','subject','message','budgetCurrency','budgetMode','budgetChoice','budgetLabel','customBudget','status','claimedByUid','claimedByName','source','clientUid','clientName','createdAt'])
+        && request.resource.data.keys().hasOnly(['name','email','subject','message','budgetCurrency','budgetMode','budgetChoice','budgetLabel','customBudget','status','claimedByUid','claimedByName','source','clientUid','clientName','createdAt'])
+        && request.resource.data.clientUid == request.auth.uid
+        && request.resource.data.clientName is string
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 100
@@ -78,7 +83,7 @@ service cloud.firestore {
         && request.resource.data.claimedByUid == null
         && request.resource.data.claimedByName == ''
         && request.resource.data.source == 'website';
-      allow read: if isFounder() || staffCan('viewProjectTickets') || staffCan('manageEnquiries');
+      allow read: if isFounder() || (signedIn() && resource.data.clientUid == request.auth.uid) || staffCan('viewProjectTickets') || staffCan('chatInProjectTickets') || staffCan('manageEnquiries');
       allow update: if isFounder() || (staffCan('manageEnquiries')
         && (
           (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
@@ -91,6 +96,23 @@ service cloud.firestore {
             && request.resource.data.status == 'Claimed')
         ));
       allow delete: if isFounder() || staffCan('manageEnquiries');
+      match /messages/{messageId} {
+        allow read: if isFounder()
+          || (signedIn() && get(/databases/$(database)/documents/projectSubmissions/$(submissionId)).data.clientUid == request.auth.uid)
+          || staffCan('viewProjectTickets') || staffCan('chatInProjectTickets') || staffCan('manageEnquiries');
+        allow create: if signedIn()
+          && request.resource.data.keys().hasAll(['text','senderUid','senderName','senderRole','createdAt'])
+          && request.resource.data.keys().hasOnly(['text','senderUid','senderName','senderRole','createdAt'])
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 4000
+          && ((get(/databases/$(database)/documents/projectSubmissions/$(submissionId)).data.clientUid == request.auth.uid
+              && request.resource.data.senderRole == 'client')
+            || ((staffCan('chatInProjectTickets') || isFounder())
+              && request.resource.data.senderRole == 'staff'));
+        allow update, delete: if isFounder();
+      }
     }
 
     match /publicQuestions/{submissionId} {
