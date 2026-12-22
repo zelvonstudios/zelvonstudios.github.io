@@ -109,6 +109,7 @@ function RecordEditor({kind,title,items,onChange,fields,onImageUpload}) {
  </Panel>
 }
 export function FounderTools({user}){
+ const can=()=>true;
  const [tab,setTab]=useState("overview"),[site,setSite]=useState(seed),[status,setStatus]=useState(""),[saving,setSaving]=useState(false);
  const [metrics,setMetrics]=useState([]),[staff,setStaff]=useState([]),[tasks,setTasks]=useState([]),[submissions,setSubmissions]=useState([]),[visitorQuestions,setVisitorQuestions]=useState([]),[visitorReviews,setVisitorReviews]=useState([]),[visitorFeedback,setVisitorFeedback]=useState([]),[taskTitle,setTaskTitle]=useState(""),[taskAssignee,setTaskAssignee]=useState("");
  const [siteVisits,setSiteVisits]=useState([]),[financeRecords,setFinanceRecords]=useState([]),[financeType,setFinanceType]=useState("income"),[financeAmount,setFinanceAmount]=useState(""),[financeLabel,setFinanceLabel]=useState(""),[financeNote,setFinanceNote]=useState("");
