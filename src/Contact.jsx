@@ -1,5 +1,5 @@
 import React,{useState} from "react";
-import {createUserWithEmailAndPassword,signInWithEmailAndPassword} from "firebase/auth";
+import {createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "firebase/auth";
 import {addDoc,collection,serverTimestamp} from "firebase/firestore";
 import {auth,db} from "./firebase";
 import {Send,LockKeyhole,ArrowRight} from "lucide-react";
@@ -12,6 +12,7 @@ export default function Contact(){
  const update=(k,v)=>setForm(s=>({...s,[k]:v}));
  async function submit(e){e.preventDefault();setBusy(true);setNotice("");setError("");try{
   let client=auth.currentUser;
+  if(client&&!client.providerData.some(p=>p.providerId==="password")){await signOut(auth);client=null;}
   if(!client){if(accountMode==="create")client=(await createUserWithEmailAndPassword(auth,form.email.trim(),form.password)).user;else client=(await signInWithEmailAndPassword(auth,form.email.trim(),form.password)).user;}
   if(client.email?.toLowerCase()!==form.email.trim().toLowerCase())throw new Error("Please use the email address of your signed-in account.");
   const budgetLabel=form.budgetMode==="custom"?form.customBudget.trim():budgetPresets[form.budgetCurrency].find(([v])=>v===form.budgetChoice)?.[1]||"Not sure yet";
