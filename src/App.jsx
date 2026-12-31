@@ -429,17 +429,32 @@ function Hero() {
     <section className="v2-hero">
       <div className="v2-hero-glow" aria-hidden="true"/>
       <div className="container v2-hero-layout">
-        <motion.div className="v2-hero-copy" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.7,ease}}>
-          <span className="v2-kicker"><i/> INDEPENDENT CREATIVE TECHNOLOGY STUDIO</span>
-          <h1>Make your next idea <span>matter.</span></h1>
-          <p>{home.description || "We design digital experiences, develop online communities and build technology that helps ambitious ideas move forward."}</p>
-          <div className="v2-hero-actions"><Link className="primary-btn" to="/contact">Start a project <ArrowUpRight size={17}/></Link><Link className="v2-link" to="/services">Explore our services <ArrowRight size={16}/></Link></div>
-          <div className="v2-hero-foot"><span><ShieldCheck size={16}/> Thoughtful execution</span><span><Sparkles size={16}/> Built around your goals</span></div>
+        <motion.div className="v2-hero-copy" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.55,ease}}>
+          <span className="v2-kicker"><i/> INDEPENDENT DIGITAL STUDIO</span>
+          <h1>Digital ideas,<br/><span>made to work.</span></h1>
+          <p>{home.description || "We design and build websites, online communities and digital experiences that are clear, useful and made around your goals."}</p>
+          <div className="v2-hero-actions">
+            <Link className="primary-btn" to="/contact">Start a project <ArrowUpRight size={17}/></Link>
+            <Link className="v2-link" to="/services">Explore services <ArrowRight size={16}/></Link>
+          </div>
+          <div className="v2-hero-foot"><span><CheckCircle2 size={16}/> Clear communication</span><span><ShieldCheck size={16}/> Thoughtful delivery</span></div>
         </motion.div>
-        <motion.div className="v2-hero-visual" initial={{opacity:0,scale:.96,y:18}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.8,delay:.12,ease}}>
-          <div className="v2-orbit v2-orbit-one"/><div className="v2-orbit v2-orbit-two"/>
-          <div className="v2-showcase-card"><div className="v2-showcase-top"><span className="v2-window-dots"><i/><i/><i/></span><span>STUDIO / OVERVIEW</span><span><Globe size={15}/></span></div><div className="v2-showcase-content"><div className="v2-showcase-mark">Z<span>.</span></div><span className="eyebrow">DIGITAL, WITH DIRECTION</span><h2>Design. Develop.<br/><em>Move forward.</em></h2><div className="v2-showcase-lines"><i/><i/><i/></div><div className="v2-showcase-bottom"><span><b>01</b> Strategy</span><span><b>02</b> Creative</span><span><b>03</b> Build</span></div></div></div>
-          <div className="v2-floating-note"><span><CheckCircle2 size={17}/></span><div><b>Made with intention</b><small>Every detail has a purpose.</small></div></div>
+        <motion.div className="v2-hero-visual" initial={{opacity:0,scale:.98,y:14}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.6,delay:.08,ease}}>
+          <div className="studio-overview-card">
+            <div className="studio-overview-top"><span><i/><i/><i/></span><b>ZELVON STUDIOS</b><small>OVERVIEW</small></div>
+            <div className="studio-overview-main">
+              <span className="eyebrow">A PRACTICAL CREATIVE PARTNER</span>
+              <h2>Good thinking.<br/><span>Careful execution.</span></h2>
+              <p>One studio for the digital work that moves your idea forward.</p>
+            </div>
+            <div className="studio-overview-list">
+              <div><b>01</b><span>Plan with purpose</span><ArrowUpRight size={15}/></div>
+              <div><b>02</b><span>Design with clarity</span><ArrowUpRight size={15}/></div>
+              <div><b>03</b><span>Build and improve</span><ArrowUpRight size={15}/></div>
+            </div>
+            <div className="studio-overview-bottom"><span>DESIGN</span><span>DEVELOPMENT</span><span>COMMUNITY</span></div>
+          </div>
+          <div className="studio-side-note"><span><CheckCircle2 size={17}/></span><div><b>Built around your brief</b><small>Clear scope. Useful outcomes.</small></div></div>
         </motion.div>
       </div>
     </section>
@@ -471,25 +486,38 @@ function Impact() {
 }
 function WinterServices() {
   const items = [
-    [MessagesSquare,"Discord community development","Structured communities, roles and onboarding."],
-    [PanelsTopLeft,"Website design & development","Responsive websites with clear user journeys."],
-    [Gamepad2,"Roblox game development","Interactive experiences and gameplay systems."],
-    [Share2,"Social media management","Consistent planning and digital presence."],
-    [ShieldCheck,"Bug testing & QA","Careful testing and actionable reports."],
-    [Sparkles,"Creative digital solutions","Flexible support for ideas that need a digital home."]
+    [MessagesSquare,"Discord community development","Organised servers, roles, onboarding and moderation systems."],
+    [PanelsTopLeft,"Website design & development","Responsive websites with clear structure and simple navigation."],
+    [Gamepad2,"Roblox game development","Gameplay systems and interactive experiences."],
+    [Share2,"Social media management","Content planning and consistent digital communication."],
+    [ShieldCheck,"Bug testing & quality assurance","Structured testing to identify issues before launch."],
+    [Sparkles,"Creative digital solutions","Practical support for projects with specific needs."]
   ];
   return (
-    <section className="v2-home-services">
-      <div className="container">
-        <div className="v2-section-head"><div><span className="eyebrow">WHAT WE DO</span><h2>Capabilities built around <span>your next move.</span></h2></div><Link className="v2-link" to="/services">All services <ArrowUpRight size={16}/></Link></div>
-        <div className="v2-home-service-grid">{items.map(([Icon,title,desc],i)=><motion.div className="v2-home-service" key={title} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.45,delay:i*.055}}><span className="v2-service-index">0{i+1}</span><span className="v2-home-service-icon"><Icon size={22}/></span><h3>{title}</h3><p>{desc}</p><Link to="/services" aria-label={"Explore "+title}><ArrowUpRight size={17}/></Link></motion.div>)}</div>
-        <div className="v2-project-strip"><div><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let's make it real.</h2><p>Share your goals and we'll take it from there.</p></div><Link className="primary-btn" to="/contact">Open a project ticket <ArrowUpRight size={17}/></Link></div>
-      </div>
-    </section>
+    <>
+      <section className="v2-home-services">
+        <div className="container">
+          <div className="v2-section-head">
+            <div><span className="eyebrow">SERVICES</span><h2>What we can help <span>you build.</span></h2><p className="v2-section-description">Focused digital services, explained simply and shaped around the project.</p></div>
+            <Link className="v2-link" to="/services">View all services <ArrowUpRight size={16}/></Link>
+          </div>
+          <div className="v2-home-service-grid">{items.map(([Icon,title,desc],i)=><motion.article className="v2-home-service" key={title} initial={{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.35,delay:i*.04}}><span className="v2-service-index">{String(i+1).padStart(2,"0")}</span><span className="v2-home-service-icon"><Icon size={21}/></span><h3>{title}</h3><p>{desc}</p><Link to="/services" aria-label={"Explore "+title}><ArrowUpRight size={17}/></Link></motion.article>)}</div>
+          <div className="v2-project-strip"><div><span className="eyebrow">HAVE A PROJECT IN MIND?</span><h2>Start with a clear brief.</h2><p>Tell us what you need. We’ll review it and get back to you.</p></div><Link className="primary-btn" to="/contact">Send a project request <ArrowUpRight size={17}/></Link></div>
+        </div>
+      </section>
+      <section className="studio-process container">
+        <div className="studio-process-heading"><span className="eyebrow">HOW IT WORKS</span><h2>A straightforward process.</h2><p>From the first message to the final handover, you know what happens next.</p></div>
+        <div className="studio-process-grid">
+          <article><b>01</b><h3>Tell us about it</h3><p>Share your idea, requirements and budget through a project request.</p></article>
+          <article><b>02</b><h3>Plan the work</h3><p>We review the brief, clarify the scope and discuss the next steps.</p></article>
+          <article><b>03</b><h3>Build together</h3><p>Follow progress and keep the conversation in your project ticket.</p></article>
+        </div>
+      </section>
+    </>
   );
 }
 function Home() {
-  return <PageMotion><Hero/><Impact/><WinterServices/></PageMotion>;
+  return <PageMotion><Hero/><WinterServices/></PageMotion>;
 }
 
 function PageIntro({ eyebrow, title, description }) {
@@ -509,7 +537,7 @@ function About() {
     <PageMotion>
       <PageIntro
         eyebrow="ABOUT ZELVON STUDIOS"
-        title={<>A studio built on <span className="gradient-text">possibility.</span></>}
+        title={<>A studio focused on <span className="gradient-text">useful work.</span></>}
         description="We bring creativity, technology and community together to turn ideas into meaningful digital experiences."
       />
       <section className="container split-section">
@@ -565,8 +593,8 @@ function Services() {
     <PageMotion>
       <PageIntro
         eyebrow="OUR SERVICES"
-        title={<>Ideas into <span className="gradient-text">digital experiences.</span></>}
-        description="Flexible creative and technology services to help your next idea take shape."
+        title={<>Digital services, built around <span className="gradient-text">your goals.</span></>}
+        description="Explore what we do, understand how each service works and choose the right starting point for your project."
       />
       <section className="container service-list">
         {visibleServices.map((s,i) => {
@@ -600,8 +628,8 @@ function Team() {
     <PageMotion>
       <PageIntro
         eyebrow="THE PEOPLE BEHIND THE IDEAS"
-        title={<>A team with <span className="gradient-text">big energy.</span></>}
-        description="Meet the people helping shape the Zelvon Studios journey."
+        title={<>Meet the people behind <span className="gradient-text">the studio.</span></>}
+        description="A growing team bringing creative thinking and practical skills to each project."
       />
       <section className="container team-section">
         <div className="team-managed-grid">
@@ -627,7 +655,7 @@ function News() {
     <PageMotion>
       <PageIntro
         eyebrow="LATEST UPDATES"
-        title={<>What's happening at <span className="gradient-text">Zelvon.</span></>}
+        title={<>Studio news and <span className="gradient-text">updates.</span></>}
         description="Studio announcements, project updates and news from our journey."
       />
       <section className="container news-section">
@@ -644,7 +672,7 @@ function Presentations() {
     <PageMotion>
       <PageIntro
         eyebrow="OUR WORK"
-        title={<>Ideas worth <span className="gradient-text">showing.</span></>}
+        title={<>Selected work and <span className="gradient-text">presentations.</span></>}
         description="Explore selected presentations, project showcases and creative work from Zelvon Studios."
       />
       <section className="container presentation-section">
