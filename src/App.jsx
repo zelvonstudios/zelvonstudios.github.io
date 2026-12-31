@@ -260,7 +260,7 @@ function Header({ onCustomize }) {
       <header className="site-header">
         <div className="container nav-wrap">
           <Link to="/" className="brand" aria-label="Zelvon Studios home">
-            <span className="brand-monogram" aria-hidden="true">Z</span>
+            <span className="brand-monogram" aria-hidden="true">ZS</span>
             <span className="brand-wordmark">ZELVON STUDIOS<small>Digital experiences, thoughtfully built.</small></span>
           </Link>
           <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Main navigation">
@@ -409,7 +409,7 @@ function Footer() {
     <footer className="v2-footer">
       <div className="container v2-footer-grid">
         <div className="v2-footer-brand">
-          <Link to="/" className="brand"><span className="brand-monogram">Z</span><span className="brand-wordmark">ZELVON STUDIOS<small>Digital experiences, thoughtfully built.</small></span></Link>
+          <Link to="/" className="brand"><span className="brand-monogram">ZS</span><span className="brand-wordmark">ZELVON STUDIOS<small>Digital experiences, thoughtfully built.</small></span></Link>
           <p>Creative technology, digital experiences and communities built with intention.</p>
           <div className="v2-socials"><a href="https://discord.gg/3qVKq8HyRN" target="_blank" rel="noreferrer" aria-label="Discord"><MessageCircle size={18}/></a><a href="https://www.instagram.com/zelvonstudios" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18}/></a></div>
         </div>
