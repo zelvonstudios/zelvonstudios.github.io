@@ -1294,79 +1294,106 @@ input,textarea,select{accent-color:#1769d2}
 }
 
 
-/* ZELVON IG-INSPIRED DARK THEME — global, no white surfaces */
+
+/* ZELVON STUDIO — premium midnight / electric-blue identity */
 :root{
- --accent:#d946ef;--ink:#f8eefa;--muted:#c1abc9;--line:#49304f;
- --surface:#21152b;--soft:#2c1a38;--page-bg:#100b18;
  color-scheme:dark;
+ --accent:#7c8cff;--ink:#f1f4ff;--muted:#a8b0c8;--line:#30384f;
+ --surface:#171c2b;--soft:#20283b;--page-bg:#0b0f19;
 }
-html,body,#root,.app-shell{background:#100b18!important;color:#f8eefa!important}
-body{background:radial-gradient(ellipse at 78% 0%,#482044 0%,#1b1026 38%,#100b18 75%) fixed!important}
-.site-header{background:rgba(18,11,27,.94)!important;border-bottom:1px solid #56304f!important;backdrop-filter:blur(18px)}
-.brand-wordmark,.site-header .main-nav a{color:#f8eefa!important}
-.brand-wordmark small{color:#c8a9c9!important}
-.brand-monogram{background:linear-gradient(135deg,#833ab4,#e1306c 58%,#f77737)!important;box-shadow:0 5px 18px #e1306c35!important}
-.main-nav a.active:after{background:linear-gradient(90deg,#833ab4,#e1306c,#f77737)!important}
-.customize-btn,.site-profile-btn,.icon-btn{background:#24162e!important;border-color:#54304f!important;color:#f8eefa!important}
-.site-profile-trigger-avatar{background:#3b2045!important;color:#ffd4e8!important}
-.hero,.page-intro,.content-section,.closing-cta,.section-heading,.v2-home-services,.studio-process{color:#f8eefa!important}
-.hero h1,.page-intro h1,.section-heading h2,.content-section h2,.closing-cta h2,.hero h2{color:#fff1fb!important}
-.hero p,.page-intro p,.content-section p,.hero-proof,.section-heading p{color:#d0bbd3!important}
-.eyebrow,.hero .eyebrow,.page-intro .eyebrow{color:#ff80b5!important}
-.gradient-text{background:linear-gradient(100deg,#b56bff,#ff5a9d 55%,#ffad62)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
-.primary-btn,.hero-actions .primary-btn,.ask-ai-launcher{background:linear-gradient(110deg,#833ab4,#e1306c 60%,#f77737)!important;color:#fff!important;border:0!important;box-shadow:0 8px 24px #e1306c35!important}
-.secondary-btn,.text-btn,.card-link,.main-nav a{color:#f2d9ee!important}
+html,body,#root,.app-shell{background:#0b0f19!important;color:#f1f4ff!important}
+body{background:radial-gradient(ellipse at 78% -8%,#28345b 0%,#151b2c 32%,#0b0f19 72%) fixed!important}
+.app-shell{min-height:100vh}
+.site-header{background:rgba(11,15,25,.88)!important;border-bottom:1px solid #28324a!important;backdrop-filter:blur(22px)}
+.brand-wordmark,.site-header .main-nav a{color:#f1f4ff!important}
+.brand-wordmark small{color:#9da9c5!important}
+.brand-monogram{background:linear-gradient(145deg,#647bff,#a16bff)!important;box-shadow:0 7px 24px #637bff45!important}
+.main-nav a.active:after{background:linear-gradient(90deg,#637bff,#a16bff)!important}
+.customize-btn,.site-profile-btn,.icon-btn{background:#171e30!important;border-color:#35415d!important;color:#eef2ff!important}
+.site-profile-trigger-avatar{background:#28365a!important;color:#dce4ff!important}
+.v2-hero{position:relative;overflow:hidden;background:transparent!important}
+.v2-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 38%,#4e62c51b,transparent 48%),linear-gradient(180deg,#11182a55,transparent 70%)}
+.v2-hero-glow{background:radial-gradient(circle,#7185ff35 0%,transparent 68%)!important;filter:blur(12px)}
+.v2-kicker,.eyebrow{color:#9eacff!important;letter-spacing:.16em!important}
+.v2-hero-copy h1,.page-intro h1{color:#f5f6ff!important;letter-spacing:-.055em}
+.v2-hero-copy h1 span,.gradient-text,.v2-section-head h2 span{background:linear-gradient(100deg,#8ba0ff,#c39aff 55%,#70d5ff)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.v2-hero-copy>p,.page-intro>p,.v2-section-description,.studio-process-heading>p{color:#b4bdd4!important}
+.v2-hero-foot,.v2-hero-foot span{color:#aeb9d4!important}
+.primary-btn,.hero-actions .primary-btn,.ask-ai-launcher{background:linear-gradient(115deg,#526ef0,#8b69ed)!important;color:#fff!important;border:1px solid #a7b3ff35!important;box-shadow:0 10px 30px #526ef035!important}
+.secondary-btn,.text-btn,.v2-link,.card-link{color:#b8c5ff!important}
+.v2-link:hover,.text-btn:hover{color:#fff!important}
+.studio-overview-card,.v2-home-service,.studio-process-grid article,.service-row,.value-card,
 .team-feature,.team-card,.managed-card,.review-card,.news-card,.presentation-card,
 .service-card,.impact-card,.float-card,.hero-image-wrap,.image-band,
 .contact-card,.contact-form,.v2-ticket-form,.ticket-list-card,.ticket-conversation,.ticket-empty,
 .login-card,.portal-header,.founder-sidebar,.portal-panel,.founder-workspace-head,
 .site-profile-centre,.site-profile-sidebar,.site-profile-panel,.profile-modal,
-.custom-panel,.ask-ai-panel,.faq-item,.review-empty,.empty-state{
- background:#21152b!important;color:#f7eaf6!important;border-color:#50304f!important;
- box-shadow:0 12px 35px #05020855!important
+.custom-panel,.ask-ai-panel,.faq-item,.review-empty,.empty-state,.winter-impact-item,
+.founder-note,.split-image,.campaign-banner{
+ background:linear-gradient(150deg,#1a2133,#131a29)!important;color:#eef2ff!important;
+ border:1px solid #303c59!important;box-shadow:0 16px 42px #02061155!important;
 }
+.studio-overview-card{background:linear-gradient(145deg,#202b48,#141b2c 72%)!important;border-color:#40517b!important}
+.studio-overview-top,.studio-overview-list>div,.studio-overview-bottom{border-color:#35415e!important}
+.studio-overview-main h2,.v2-section-head h2,.studio-process-heading h2,.v2-project-strip h2,
+.page-intro h1,.content-section h2,.section-heading h2,.split-copy h2,
 .team-card h2,.team-card h3,.managed-card h2,.managed-card h3,.service-card h3,
 .ticket-page-head h1,.ticket-list-card h2,.ticket-conversation-head h2,
 .login-card h1,.portal-header h1,.portal-panel-heading h2,.founder-workspace-head h2,
-.faq-question,.contact-form h2{color:#fff0fa!important}
-.team-card p,.managed-card p,.service-card p,.ticket-list-card p,.login-card p,
-.portal-header p,.contact-form p,.faq-answer p{color:#cfb8d1!important}
+.faq-question,.contact-form h2{color:#f3f5ff!important}
+.studio-overview-main h2 span{color:#a9b7ff!important}
+.studio-overview-main p,.v2-home-service p,.studio-process-grid p,.team-card p,
+.managed-card p,.service-card p,.ticket-list-card p,.login-card p,.portal-header p,
+.contact-form p,.faq-answer p,.content-section p,.split-copy p{color:#aeb8d0!important}
+.studio-overview-list>div{color:#d9e0f5!important}
+.v2-home-service-icon,.service-row-icon,.contact-card>svg,.ticket-card-icon,
+.ask-ai-avatar{background:#29365a!important;color:#aebcff!important;border:1px solid #465783!important}
+.v2-service-index,.service-row-number b,.studio-process-grid article>b{color:#9caeff!important}
+.v2-home-service>a{background:#28365a!important;color:#c7d1ff!important}
+.v2-project-strip{background:linear-gradient(110deg,#202d4c,#292344)!important;border:1px solid #46547c!important;color:#f3f5ff!important}
+.winter-impact-item strong{color:#f2f5ff!important}
+.winter-impact-item small{color:#aab6d1!important}
 .contact-field input,.contact-field textarea,.contact-field select,.login-card form input,
 .login-form input,.ai-box input,.portal-json-editor,.ticket-reply textarea,
 input,textarea,select{
- background:#160e20!important;color:#fff0fa!important;border:1px solid #654061!important;
+ background:#0e1422!important;color:#f1f4ff!important;border:1px solid #35415d!important;
 }
-input::placeholder,textarea::placeholder{color:#aa8eae!important}
-.contact-field label,.login-card label{color:#f1d9ef!important}
-.faq-item.active{border-color:#d34b91!important;box-shadow:0 8px 26px #e1306c18!important}
-.faq-item button{color:#fff0fa!important}
-.site-profile-sidebar button,.site-profile-sidebar a{color:#ead4e9!important}
+input::placeholder,textarea::placeholder{color:#7784a3!important}
+.contact-field label,.login-card label{color:#d5ddf3!important}
+.faq-item.active{border-color:#7185ff!important;box-shadow:0 8px 28px #526ef01c!important}
+.faq-item button{color:#eef2ff!important}
+.site-profile-sidebar button,.site-profile-sidebar a{color:#c9d2e9!important}
 .site-profile-sidebar button.active,.founder-sidebar button.active,.portal-nav-group>button.active{
- background:#45213f!important;color:#ff9bc4!important;box-shadow:inset 3px 0 #f77737!important
+ background:#28365a!important;color:#c6d0ff!important;box-shadow:inset 3px 0 #8295ff!important
 }
-.site-profile-online-dot{background:#42d392!important}
-.campaign-banner{background:#321b38!important;border-color:#71345d!important;color:#ffeafa!important}
-.ticket-messages{background:#170f21!important}
-.ticket-status{background:#48203f!important;color:#ffadd0!important}
-.v2-footer{background:#0d0813!important;border-top:1px solid #49233f!important;color:#f5e6f3!important}
-.v2-footer-grid>div>b,.v2-footer .brand-wordmark{color:#fff!important}
+.site-profile-online-dot{background:#4bd6a1!important}
+.campaign-banner{background:linear-gradient(100deg,#202c4b,#292344)!important;color:#edf1ff!important}
+.ticket-messages{background:#101727!important}
+.ticket-status{background:#26365b!important;color:#c8d2ff!important}
+.v2-footer{background:#080c15!important;border-top:1px solid #28324a!important;color:#e9edfb!important}
+.v2-footer-grid>div>b,.v2-footer .brand-wordmark{color:#f5f6ff!important}
 .v2-footer-grid>div>a:not(.brand),.v2-footer-brand p,.v2-footer-grid>div>p,
-.v2-footer-bottom,.v2-footer .brand-wordmark small{color:#c4a9c5!important}
-.v2-footer .brand-monogram{background:linear-gradient(135deg,#833ab4,#e1306c,#f77737)!important;color:#fff!important}
-.v2-socials a{background:#24152d!important;border-color:#57304f!important;color:#ffd8eb!important}
-.v2-footer-bottom{border-top-color:#50304b!important}
-.ask-ai-head{background:#2b1734!important}
-.ask-ai-avatar,.contact-card>svg,.ticket-card-icon{background:#48203f!important;color:#ff9bc4!important}
-.ask-ai-suggestions button{background:#29182f!important;border-color:#5b3656!important;color:#f5e4f3!important}
-.ask-ai-links a{color:#ff8dbb!important}
-.modal-backdrop{background:#08040bd9!important}
-.custom-panel{background:#1a1022!important}
-.panel-head{border-color:#50304f!important}
-.theme-choice{background:#26172f!important;color:#f7eaf6!important;border-color:#593657!important}
-.panel-note{background:#2a1932!important;border-color:#5b3656!important;color:#e9d3e7!important}
-.form-error{background:#3a1825!important;border-color:#8a3d5c!important;color:#ffc1d4!important}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
- outline:3px solid #ff80b5!important;outline-offset:3px!important
-}
-.site-header .main-nav a:hover,.site-header .main-nav a.active{color:#ff9bc4!important}
-@media(max-width:850px){.site-header .main-nav.open{background:#170e20!important;border:1px solid #50304f!important;border-radius:14px!important;padding:14px!important;box-shadow:0 18px 40px #0008!important}}
+.v2-footer-bottom,.v2-footer .brand-wordmark small{color:#9ba8c4!important}
+.v2-footer .brand-monogram{background:linear-gradient(145deg,#647bff,#a16bff)!important;color:#fff!important}
+.v2-socials a{background:#171f31!important;border-color:#35415d!important;color:#cbd5ff!important}
+.v2-footer-bottom{border-top-color:#303a53!important}
+.ask-ai-head{background:#202b47!important}
+.ask-ai-suggestions button{background:#1c263b!important;border-color:#3a496b!important;color:#dce4ff!important}
+.ask-ai-links a{color:#aebcff!important}
+.modal-backdrop{background:#050812e8!important}
+.custom-panel{background:#111827!important}
+.panel-head{border-color:#303c59!important}
+.theme-choice{background:#1b2437!important;color:#e9edff!important;border-color:#3a496b!important}
+.panel-note{background:#1b263b!important;border-color:#3a496b!important;color:#c8d3ed!important}
+.form-error{background:#351d2b!important;border-color:#81405a!important;color:#ffd2df!important}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #9aabff!important;outline-offset:3px!important}
+.site-header .main-nav a:hover,.site-header .main-nav a.active{color:#b7c3ff!important}
+.eyebrow,.v2-kicker,.studio-overview-top small,.studio-overview-bottom,.v2-service-index{font-weight:750!important}
+.v2-kicker i{background:#8c9dff!important;box-shadow:0 0 14px #8c9dff!important}
+.v2-home-service,.studio-process-grid article,.service-row,.value-card,.team-card,.review-card,.news-card,.presentation-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease!important}
+.v2-home-service:hover,.studio-process-grid article:hover,.service-row:hover,.value-card:hover,.team-card:hover,.review-card:hover,.news-card:hover,.presentation-card:hover{transform:translateY(-4px);border-color:#6379c8!important;box-shadow:0 20px 48px #02061180!important}
+.v2-hero-copy h1,.page-intro h1,.v2-section-head h2,.studio-process-heading h2{animation:zelvonCaptionIn .7s cubic-bezier(.2,.8,.2,1) both}
+.eyebrow,.v2-kicker{animation:zelvonCaptionIn .55s .08s both}
+@keyframes zelvonCaptionIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(max-width:850px){.site-header .main-nav.open{background:#101727!important;border:1px solid #35415d!important;border-radius:16px!important;padding:14px!important;box-shadow:0 18px 40px #0009!important}}
