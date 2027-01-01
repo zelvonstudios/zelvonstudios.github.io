@@ -76,6 +76,7 @@ function ManagedProfileBackground({src}) {
 }
 
 const PAGE_SEO = {
+  "/studio": { title: "Studio Portal | Zelvon Studios", description: "Private workspace for authorised Zelvon Studios team members." },
   "/": { title: "Zelvon Studios | Website Design, Discord & Digital Development", description: "Zelvon Studios creates thoughtful digital experiences through website design and development, Discord community development, social media management and Roblox game development." },
   "/about": { title: "About Zelvon Studios | Our Studio & Approach", description: "Learn about Zelvon Studios, our creative approach and how we build thoughtful digital experiences." },
   "/services": { title: "Services | Zelvon Studios", description: "Explore Zelvon Studios services, including website design and development, Discord server development, social media management and Roblox game development." },
@@ -901,13 +902,13 @@ export default function App() {
   const [customizeOpen,setCustomizeOpen] = useState(false);
   const [siteContent,setSiteContent] = useState({});
   useEffect(() => onSnapshot(doc(db,"publicContent","site"),snap => setSiteContent(snap.exists() ? snap.data() : {})),[]);
-  const [accent,setAccent] = useState("#0874f5");
+  const [accent,setAccent] = useState("#7c8cff");
   const [radius,setRadius] = useState(1);
   const [backgroundColor,setBackgroundColor] = useState(() => {
     try {
       const saved = localStorage.getItem("zelvon-personal-background-color");
-      return saved && !["#fbfcff","#faf7f2","#f2eadf","#fffdf9","#eee3d2","#f4eee5","#e8dccb"].includes(saved.toLowerCase()) && /^#[0-9a-fA-F]{6}$/.test(saved) ? saved : "#f3f8ff";
-    } catch { return "#f3f8ff"; }
+      return saved && !["#fbfcff","#faf7f2","#f2eadf","#fffdf9","#eee3d2","#f4eee5","#e8dccb"].includes(saved.toLowerCase()) && /^#[0-9a-fA-F]{6}$/.test(saved) ? saved : "#0b0f19";
+    } catch { return "#0b0f19"; }
   });
   useEffect(() => {
     const hex = backgroundColor.replace("#", "");
@@ -927,7 +928,7 @@ export default function App() {
   useEffect(() => {
     const savedAccent=siteContent.design?.accent;
     if(savedAccent && ["#0874f5","#1268e8","#38a4ff","#155cae"].includes(savedAccent.toLowerCase())) setAccent(savedAccent);
-    else setAccent("#0874f5");
+    else setAccent("#7c8cff");
     const savedRadius=siteContent.design?.radius;
     if(savedRadius) setRadius(Math.max(0,Math.min(2,parseInt(savedRadius,10)/8-1)));
   },[siteContent.design?.accent,siteContent.design?.radius]);
