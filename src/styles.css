@@ -1533,3 +1533,87 @@ body:has(.reference-hero-shell) .reference-hero-layout{padding-top:128px}
 .zelvon-business-cta h3{font:750 21px Manrope;color:#fff;margin:8px 0}
 .zelvon-business-cta p{font-size:12px;color:#c0b2c9;margin:0;line-height:1.65}
 @media(max-width:760px){.zelvon-business-section{padding:20px;margin:12px auto 38px}.zelvon-business-grid{grid-template-columns:1fr}.zelvon-business-grid article{min-height:0}.zelvon-business-grid p{min-height:0}.zelvon-business-cta{align-items:flex-start;flex-direction:column}}
+
+
+
+/* 2027 studio refresh — midnight navy, electric blue and restrained violet. */
+:root{--page-bg:#070d1b;--surface:#101a2d;--soft:#17243b;--accent:#398bff;--ink:#f5f8ff;--muted:#a8b8d0;--line:#263b5b;color-scheme:dark}
+html,body,#root,.app-shell{background:#070d1b!important;color:#f5f8ff!important}
+body{background:radial-gradient(ellipse at 50% -12%,#173b70 0%,#0a1830 38%,#070d1b 76%) fixed!important}
+.site-header{background:#0b1425!important;border-color:#263c5d!important;box-shadow:0 14px 40px #0006!important}
+.brand-monogram{background:linear-gradient(145deg,#1677ff,#6c68ff)!important;box-shadow:0 0 25px #237dff55!important}
+.site-header .main-nav a.active:after{background:#4a9aff!important}
+.reference-hero-frame{background:radial-gradient(ellipse at 80% 95%,#142b57 0%,transparent 40%),linear-gradient(145deg,#071326,#080d1a 70%)!important;border-color:#284a79!important;box-shadow:0 30px 80px #00112d99,0 0 40px #147cff12!important}
+.reference-hero-copy h1 span,.gradient-text,.v2-section-head h2 span{color:#62aaff!important}
+.reference-kicker,.eyebrow,.v2-service-index,.service-row-number b{color:#79baff!important}
+.reference-primary,.primary-btn,.v2-hero-actions .primary-btn,.ask-ai-launcher{background:linear-gradient(110deg,#087bff,#4d55ff)!important;border-color:#63a8ff66!important;box-shadow:0 8px 26px #126fff3d!important}
+.reference-secondary{background:#101d32!important;border-color:#345273!important}
+.reference-proof-mark{background:linear-gradient(140deg,#49b8ff,#3e4eff)!important;box-shadow:0 0 24px #348bff55!important}
+.reference-orbit{border-color:#3e91ff24!important;box-shadow:0 0 70px #2786ff1b inset!important}
+.reference-stat.reference-chart{background:linear-gradient(145deg,#142746,#0c1628)!important;border-color:#315b8b!important;box-shadow:0 10px 32px #0009,0 0 20px #2f8dff20!important}
+.reference-chart-grid{background-image:linear-gradient(#6db4ff20 1px,transparent 1px),linear-gradient(90deg,#6db4ff20 1px,transparent 1px)!important}
+.reference-chart-grid:after{background:#7cbcff55!important}
+.v2-home-service,.service-row,.value-card,.team-feature,.team-card,.managed-card,.review-card,.news-card,.presentation-card,.impact-card,.contact-card,.contact-form,.faq-item,.ticket-list-card,.ticket-conversation,.login-card,.portal-panel,.founder-workspace-head,.site-profile-centre,.site-profile-sidebar,.site-profile-panel,.custom-panel,.ask-ai-panel,.founder-note,.split-image,.campaign-banner,.studio-process-grid article,.v2-project-strip{background:linear-gradient(145deg,#142139,#0d1728)!important;border-color:#294363!important}
+.zelvon-business-section{background:linear-gradient(145deg,#13213a,#0b1424)!important;border-color:#31527b!important}
+.zelvon-business-grid article{background:linear-gradient(145deg,#172a47,#101c30)!important;border-color:#345477!important}
+.zelvon-business-heading h2 span{color:#69b2ff!important}
+.zelvon-business-cta{background:linear-gradient(110deg,#142d52,#111b32)!important;border-color:#345a8b!important}
+.zelvon-business-grid b{color:#91c9ff!important}
+.v2-home-service:hover,.studio-process-grid article:hover,.service-row:hover,.value-card:hover,.team-card:hover,.review-card:hover,.news-card:hover,.presentation-card:hover{border-color:#4b91d2!important;box-shadow:0 20px 48px #00112d99!important}
+.v2-footer{background:#060c17!important;border-color:#203654!important}
+.v2-socials a{background:#12213a!important;border-color:#31527b!important;color:#83bdff!important}
+.site-profile-sidebar button.active,.founder-sidebar button.active,.portal-nav-group>button.active{background:#17345a!important;color:#b9dcff!important;box-shadow:inset 3px 0 #4b9dff!important}
+.ask-ai-head{background:#164d89!important}
+.ask-ai-suggestions button{background:#142640!important;border-color:#345477!important;color:#dcecff!important}
+input,textarea,select,.contact-field input,.contact-field textarea,.contact-field select,.login-card form input,.login-form input,.ai-box input,.portal-json-editor,.ticket-reply textarea{background:#091426!important;border-color:#2b4a70!important}
+@keyframes zelvonBlueFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(-2deg)}}
+@keyframes zelvonBlueOrbit{to{transform:rotate(360deg)}}
+.reference-link-art{animation:zelvonBlueFloat 7s ease-in-out infinite;filter:drop-shadow(0 0 18px #368dff55)!important}
+.reference-orbit-one{animation:zelvonBlueOrbit 34s linear infinite;border-style:dashed!important}
+.reference-orbit-two{animation:zelvonBlueOrbit 48s linear infinite reverse}
+.reference-hero-frame:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#6db5ff08 48%,transparent 72%);transform:translateX(-100%);animation:zelvonShine 9s ease-in-out infinite}
+@keyframes zelvonShine{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+.zelvon-work-section{padding:58px 0 18px}
+.zelvon-work-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.zelvon-work-heading h2{font:750 clamp(30px,4vw,48px)/1.08 Manrope,sans-serif;letter-spacing:-.05em;color:#f5f8ff;margin:12px 0}
+.zelvon-work-heading h2 span{color:#6ab1ff}
+.zelvon-work-heading p{max-width:560px;color:#a9bad1;font-size:14px;line-height:1.7;margin:0}
+.zelvon-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.zelvon-work-card{overflow:hidden;border:1px solid #2b4669;border-radius:20px;background:linear-gradient(145deg,#13213a,#0b1424);box-shadow:0 16px 38px #0005;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.zelvon-work-card:hover{transform:translateY(-7px);border-color:#5a9ee7;box-shadow:0 24px 55px #0008,0 0 24px #2d87ff18}
+.zelvon-work-visual{height:230px;position:relative;overflow:hidden}
+.zelvon-game-visual{background:linear-gradient(180deg,#5bb9f4 0%,#c8efff 48%,#2e78ba 49%,#071d3c 100%)}
+.zelvon-game-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#fff9,transparent 38%)}
+.zelvon-game-platform{position:absolute;left:9%;right:9%;bottom:20px;height:95px;background:linear-gradient(160deg,#f7fcff,#9dc9e9);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);box-shadow:0 12px 30px #003c7b55}
+.zelvon-game-ring{position:absolute;width:150px;height:58px;border:9px solid #1aa7ed;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%);box-shadow:0 0 22px #19b7ff99}
+.zelvon-game-tag{position:absolute;top:16px;left:18px;padding:6px 9px;border-radius:6px;background:#0877db;color:#fff;font-size:9px;font-weight:850;letter-spacing:.12em}
+.zelvon-game-title{position:absolute;left:22px;bottom:38px;color:#09213e;font-size:23px;line-height:.95;font-weight:950;letter-spacing:-.04em}
+.zelvon-game-sub{position:absolute;right:18px;bottom:19px;color:#12416a;font-size:8px;font-weight:850;letter-spacing:.12em}
+.zelvon-discord-visual{background:radial-gradient(circle at 90% 5%,#263b8b,#101329 54%,#080d1c);padding:16px;color:#d9e4ff}
+.zelvon-discord-top{display:flex;align-items:center;gap:9px;border-bottom:1px solid #ffffff20;padding-bottom:10px;font-size:10px}
+.zelvon-discord-top span{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#4357cf;color:#fff;font-weight:900}
+.zelvon-discord-top i{font-style:normal;color:#8498ca;font-size:8px;margin-left:auto}
+.zelvon-discord-body{display:flex;gap:12px;padding-top:13px}
+.zelvon-discord-rail{display:flex;flex-direction:column;gap:12px;color:#93aaff;font-size:16px}
+.zelvon-discord-channels{display:flex;flex-direction:column;gap:7px;font-size:9px;color:#b9c7e6}
+.zelvon-discord-channels span{font-size:7px;letter-spacing:.16em;color:#7e91c1;margin-top:3px}
+.zelvon-discord-channels b{font-weight:550}
+.zelvon-discord-foot{position:absolute;right:15px;bottom:14px;color:#a6b9ff;font-size:7px;letter-spacing:.13em}
+.zelvon-brand-visual{background:radial-gradient(circle at 52% 45%,#204d83,#0b1528 68%);display:flex;align-items:center;justify-content:center}
+.zelvon-brand-orbit{position:absolute;width:175px;height:175px;border:1px solid #70b8ff66;border-radius:50%;box-shadow:0 0 45px #287cff24 inset}
+.zelvon-brand-mark{font-size:56px;letter-spacing:-.09em;font-weight:950;color:#fff;text-shadow:0 0 28px #57aaff77;z-index:1}
+.zelvon-brand-mark span{color:#70baff}
+.zelvon-brand-caption{position:absolute;top:20px;left:20px;color:#91c7ff;font-size:8px;letter-spacing:.16em}
+.zelvon-brand-swatches{position:absolute;bottom:18px;left:20px;display:flex;gap:6px}
+.zelvon-brand-swatches i{width:19px;height:19px;border-radius:50%;border:1px solid #ffffff50;background:#08152a}
+.zelvon-brand-swatches i:nth-child(2){background:#1f5a99}.zelvon-brand-swatches i:nth-child(3){background:#4e91d0}.zelvon-brand-swatches i:nth-child(4){background:#d4eaff}
+.zelvon-brand-type{position:absolute;right:18px;bottom:15px;text-align:right;color:#c9e5ff;font-size:10px;line-height:1.15;font-weight:850;letter-spacing:.08em}
+.zelvon-work-copy{padding:19px}
+.zelvon-work-copy>span{font-size:8px;letter-spacing:.13em;color:#7dbaff;font-weight:850}
+.zelvon-work-copy h3{font:750 19px Manrope,sans-serif;color:#fff;margin:12px 0 8px}
+.zelvon-work-copy p{font-size:12px;line-height:1.7;color:#afbed3;min-height:61px;margin:0 0 15px}
+.zelvon-work-copy a{display:inline-flex;align-items:center;gap:6px;color:#8dc6ff;text-decoration:none;font-size:11px;font-weight:750}
+.zelvon-work-disclaimer{font-size:10px;color:#879ab5;margin:13px 0 0}
+@media(max-width:900px){.zelvon-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.zelvon-work-card:last-child{grid-column:1/-1}.zelvon-work-card:last-child .zelvon-work-visual{height:210px}.zelvon-work-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.zelvon-work-section{padding:38px 0 8px}.zelvon-work-grid{grid-template-columns:1fr}.zelvon-work-card:last-child{grid-column:auto}.zelvon-work-visual{height:205px}.zelvon-work-card:last-child .zelvon-work-visual{height:205px}.zelvon-work-copy p{min-height:0}.reference-art{overflow:visible}.reference-hero-frame{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.reference-link-art,.reference-orbit-one,.reference-orbit-two,.reference-hero-frame:before{animation:none!important}.zelvon-work-card{transition:none!important}}
