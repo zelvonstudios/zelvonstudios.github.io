@@ -1464,3 +1464,8 @@ input::placeholder,textarea::placeholder{color:#8e8192!important}
 @media(max-width:900px){.site-header{max-width:calc(100% - 24px);margin-top:12px!important}.reference-hero-shell{padding:18px 12px 40px}.reference-hero-layout{grid-template-columns:1fr;gap:0;padding:54px 7% 55px;min-height:0}.reference-hero-copy{max-width:650px}.reference-art{min-height:400px;margin-top:10px}.reference-link-art{width:min(65%,300px)}.reference-orbit{width:300px;height:300px}.reference-orbit-two{width:360px;height:360px}.reference-stat-top{right:0;top:2%}.reference-stat-mid{right:0;top:44%}.reference-stat-low{left:0;bottom:0}.reference-scroll{right:4%;bottom:3%}}
 @media(max-width:560px){.reference-hero-copy h1{font-size:clamp(39px,11vw,54px)}.reference-hero-copy>p{font-size:13px}.reference-art{min-height:340px}.reference-stat{width:112px;min-height:85px;padding:12px;border-radius:14px}.reference-stat strong{font-size:20px}.reference-stat span{font-size:10px}.reference-link-art{width:68%}.reference-orbit{width:240px;height:240px}.reference-orbit-two{width:290px;height:290px}.reference-proof{margin-top:25px}}
 @media(prefers-reduced-motion:reduce){.reference-hero-copy h1,.reference-kicker{animation:none!important}}
+
+/* Home-page navigation sits inside the hero canvas, like the supplied reference. */
+body:has(.reference-hero-shell) .site-header{position:absolute;z-index:20;top:34px;left:4vw;right:4vw;max-width:1440px;margin:0 auto!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body:has(.reference-hero-shell) .reference-hero-layout{padding-top:128px}
+@media(max-width:900px){body:has(.reference-hero-shell) .site-header{top:18px;left:12px;right:12px}body:has(.reference-hero-shell) .reference-hero-layout{padding-top:105px}}
