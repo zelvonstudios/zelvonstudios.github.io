@@ -455,9 +455,9 @@ function Hero() {
                 <rect x="142" y="16" width="76" height="142" rx="38" fill="#09080d" stroke="url(#linkGlow)" strokeWidth="10"/>
               </g>
             </svg>
-            <div className="reference-stat reference-stat-top"><strong>Built</strong><span>with intention</span></div>
-            <div className="reference-stat reference-stat-mid"><strong>Ideas</strong><span>into experiences</span></div>
-            <div className="reference-stat reference-stat-low"><strong>People</strong><span>at the centre</span></div>
+            <div className="reference-stat reference-chart reference-stat-top" aria-label="Graph area one"><span className="reference-chart-grid"/></div>
+            <div className="reference-stat reference-chart reference-stat-mid" aria-label="Graph area two"><span className="reference-chart-grid"/></div>
+            <div className="reference-stat reference-chart reference-stat-low" aria-label="Graph area three"><span className="reference-chart-grid"/></div>
           </motion.div>
           <Link className="reference-scroll" to="/about" aria-label="Explore Zelvon Studios"><ArrowRight size={17}/></Link>
         </div>
