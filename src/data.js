@@ -4,7 +4,10 @@ export const services = [
   { title:"Roblox Game Development",tag:"Interactive worlds",icon:"Gamepad2",description:"Creative Roblox experiences, gameplay systems and community-ready launches." },
   { title:"Social Media Management",tag:"Digital presence",icon:"Share2",description:"Consistent content planning and a clearer, more engaging social presence." },
   { title:"Bug Testing & Quality Assurance",tag:"Quality assurance",icon:"ShieldCheck",description:"Structured testing to find issues and improve reliability before launch." },
-  { title:"Creative & Digital Solutions",tag:"Made to fit",icon:"Sparkles",description:"Flexible creative and technology support for ideas that need a digital home." }
+  { title:"Creative & Digital Solutions",tag:"Made to fit",icon:"Sparkles",description:"Flexible creative and technology support for ideas that need a digital home." },
+  { title:"Business Branding & Identity",tag:"Brand presence",icon:"Palette",description:"Brand identity concepts, colour direction, typography, promotional graphics and business-ready visual materials." },
+  { title:"Business Presentations & Profiles",tag:"Business communication",icon:"Presentation",description:"Professional pitch decks, company profiles, proposals and product catalogues that communicate clearly." },
+  { title:"Digital Business Support",tag:"Content & planning",icon:"TrendingUp",description:"Content calendars, campaign creatives and practical digital planning for small businesses." }
 ];
 export const navItems=[["Home","/"],["About","/about"],["Services","/services"],["Team","/team"],["News","/news"],["Presentations","/presentations"],["Reviews","/reviews"],["FAQ","/faq"],["Contact","/contact"],["Studio Portal","/studio"]];
 export const impactItems=[
