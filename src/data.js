@@ -6,7 +6,7 @@ export const services = [
   { title:"Bug Testing & Quality Assurance",tag:"Quality assurance",icon:"ShieldCheck",description:"Structured testing to find issues and improve reliability before launch." },
   { title:"Creative & Digital Solutions",tag:"Made to fit",icon:"Sparkles",description:"Flexible creative and technology support for ideas that need a digital home." }
 ];
-export const navItems=[["Home","/"],["About","/about"],["Services","/services"],["Team","/team"],["News","/news"],["Presentations","/presentations"],["Reviews","/reviews"],["FAQ","/faq"],["Contact","/contact"]];
+export const navItems=[["Home","/"],["About","/about"],["Services","/services"],["Team","/team"],["News","/news"],["Presentations","/presentations"],["Reviews","/reviews"],["FAQ","/faq"],["Contact","/contact"],["Studio Portal","/studio"]];
 export const impactItems=[
  {label:"Community reach",value:"—",note:"Growing together",color:"blue"},
  {label:"Client satisfaction",value:"—",note:"Building trust",color:"blue"},
