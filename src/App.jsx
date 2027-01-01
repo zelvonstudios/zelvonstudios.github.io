@@ -77,7 +77,7 @@ function ManagedProfileBackground({src}) {
 
 const PAGE_SEO = {
   "/studio": { title: "Studio Portal | Zelvon Studios", description: "Private workspace for authorised Zelvon Studios team members." },
-  "/": { title: "Zelvon Studios | Website Design, Discord & Digital Development", description: "Zelvon Studios creates thoughtful digital experiences through website design and development, Discord community development, social media management and Roblox game development." },
+  "/": { title: "Zelvon Studios | Website Design, Discord & Digital Development", description: "Zelvon Studios provides business branding, social media creatives, business presentations, digital support, website development, Discord community development and Roblox game development." },
   "/about": { title: "About Zelvon Studios | Our Studio & Approach", description: "Learn about Zelvon Studios, our creative approach and how we build thoughtful digital experiences." },
   "/services": { title: "Services | Zelvon Studios", description: "Explore Zelvon Studios services, including website design and development, Discord server development, social media management and Roblox game development." },
   "/team": { title: "Our Team | Zelvon Studios", description: "Meet the people and roles behind Zelvon Studios and our creative digital projects." },
@@ -496,7 +496,10 @@ function WinterServices() {
     [Gamepad2,"Roblox game development","Gameplay systems and interactive experiences."],
     [Share2,"Social media management","Content planning and consistent digital communication."],
     [ShieldCheck,"Bug testing & quality assurance","Structured testing to identify issues before launch."],
-    [Sparkles,"Creative digital solutions","Practical support for projects with specific needs."]
+    [Sparkles,"Creative digital solutions","Practical support for projects with specific needs."],
+    [Palette,"Business branding & identity","Brand direction, visual identity concepts and promotional materials."],
+    [Presentation,"Business presentations","Company profiles, pitch decks and polished business documents."],
+    [TrendingUp,"Digital business support","Content calendars, campaign creatives and practical digital planning."]
   ];
   return (
     <>
@@ -507,6 +510,16 @@ function WinterServices() {
             <Link className="v2-link" to="/services">View all services <ArrowUpRight size={16}/></Link>
           </div>
           <div className="v2-home-service-grid">{items.map(([Icon,title,desc],i)=><motion.article className="v2-home-service" key={title} initial={{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.35,delay:i*.04}}><span className="v2-service-index">{String(i+1).padStart(2,"0")}</span><span className="v2-home-service-icon"><Icon size={21}/></span><h3>{title}</h3><p>{desc}</p><Link to="/services" aria-label={"Explore "+title}><ArrowUpRight size={17}/></Link></motion.article>)}</div>
+          <section className="zelvon-business-section" aria-label="Business and digital services">
+            <div className="zelvon-business-heading"><span className="eyebrow">BUSINESS & DIGITAL SERVICES</span><h2>Give your business a <span>clearer presence.</span></h2><p>Practical creative support for businesses that want to present themselves professionally online.</p></div>
+            <div className="zelvon-business-grid">
+              <article><span>01 / SOCIAL</span><h3>Social media creatives</h3><p>Branded posts, promotional graphics, stories and content calendars.</p><b>From ₹799</b></article>
+              <article><span>02 / BRAND</span><h3>Brand identity</h3><p>Logo concepts, colour direction, typography and brand starter kits.</p><b>From ₹1,499</b></article>
+              <article><span>03 / BUSINESS</span><h3>Presentations & profiles</h3><p>Company introductions, pitch decks, proposals and product catalogues.</p><b>From ₹999</b></article>
+            </div>
+            <p className="zelvon-business-note">Starting prices are indicative. Final quotes depend on scope, content and delivery requirements.</p>
+            <div className="zelvon-business-cta"><div><span className="eyebrow">A SIMPLE START</span><h3>Tell us what your business needs.</h3><p>We’ll review your brief and discuss a suitable scope before work begins.</p></div><Link className="primary-btn" to="/contact">Request a quote <ArrowUpRight size={17}/></Link></div>
+          </section>
           <div className="v2-project-strip"><div><span className="eyebrow">HAVE A PROJECT IN MIND?</span><h2>Start with a clear brief.</h2><p>Tell us what you need. We’ll review it and get back to you.</p></div><Link className="primary-btn" to="/contact">Send a project request <ArrowUpRight size={17}/></Link></div>
         </div>
       </section>
