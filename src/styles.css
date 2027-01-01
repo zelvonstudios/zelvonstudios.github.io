@@ -1504,3 +1504,13 @@ body:has(.reference-hero-shell) .reference-hero-layout{padding-top:128px}
  .reference-hero-shell+.v2-home-services .v2-project-strip{align-items:flex-start!important;flex-direction:column!important}
  .reference-hero-shell+.v2-home-services+.studio-process .studio-process-grid{grid-template-columns:1fr!important}
 }
+
+
+/* Three floating graph slots — keep the reference's staggered card arrangement. */
+.reference-stat.reference-chart{min-height:112px;padding:12px;overflow:hidden;background:linear-gradient(145deg,#211728,#110d16)!important;border:1px solid #684477!important;box-shadow:0 10px 32px #0009,0 0 20px #9b38d522!important}
+.reference-chart-grid{display:block;width:100%;height:100%;min-height:86px;border-radius:9px;background-image:linear-gradient(#c98aff20 1px,transparent 1px),linear-gradient(90deg,#c98aff20 1px,transparent 1px);background-size:20px 20px;background-position:center center;position:relative}
+.reference-chart-grid:after{content:"";position:absolute;left:10%;right:10%;top:50%;height:1px;background:#d6a4ff38}
+.reference-stat-top.reference-chart{width:142px;min-height:112px}
+.reference-stat-mid.reference-chart{width:154px;min-height:126px}
+.reference-stat-low.reference-chart{width:142px;min-height:112px}
+@media(max-width:560px){.reference-stat.reference-chart{min-height:85px;padding:9px}.reference-chart-grid{min-height:65px;background-size:15px 15px}.reference-stat-top.reference-chart,.reference-stat-low.reference-chart{width:112px;min-height:85px}.reference-stat-mid.reference-chart{width:122px;min-height:95px}}
