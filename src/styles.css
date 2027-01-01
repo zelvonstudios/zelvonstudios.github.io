@@ -1469,3 +1469,38 @@ input::placeholder,textarea::placeholder{color:#8e8192!important}
 body:has(.reference-hero-shell) .site-header{position:absolute;z-index:20;top:34px;left:4vw;right:4vw;max-width:1440px;margin:0 auto!important;background:transparent!important;border:0!important;box-shadow:none!important}
 body:has(.reference-hero-shell) .reference-hero-layout{padding-top:128px}
 @media(max-width:900px){body:has(.reference-hero-shell) .site-header{top:18px;left:12px;right:12px}body:has(.reference-hero-shell) .reference-hero-layout{padding-top:105px}}
+
+
+/* HOME PAGE FIX: keep the complete homepage flowing below the hero on mobile and desktop. */
+.app-shell{overflow:visible!important}
+.app-shell>main{min-height:0!important;height:auto!important;overflow:visible!important}
+.app-shell>main>main{display:block!important;min-height:0!important;height:auto!important;overflow:visible!important}
+.reference-hero-shell{display:block!important;min-height:0!important;height:auto!important;padding-bottom:46px!important}
+.reference-hero-frame{display:block!important}
+.reference-hero-layout{min-height:640px!important}
+.reference-hero-shell+.v2-home-services{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;clear:both!important;padding:62px 0 52px!important;margin:0!important;min-height:0!important;height:auto!important}
+.reference-hero-shell+.v2-home-services .container{display:block!important}
+.reference-hero-shell+.v2-home-services .v2-section-head,
+.reference-hero-shell+.v2-home-services .v2-home-service-grid,
+.reference-hero-shell+.v2-home-services .v2-project-strip{display:grid!important;visibility:visible!important;opacity:1!important}
+.reference-hero-shell+.v2-home-services .v2-section-head{grid-template-columns:1fr auto!important}
+.reference-hero-shell+.v2-home-services .v2-home-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.reference-hero-shell+.v2-home-services .v2-home-service{display:block!important;visibility:visible!important;opacity:1!important;min-height:205px!important}
+.reference-hero-shell+.v2-home-services .v2-project-strip{display:flex!important}
+.reference-hero-shell+.v2-home-services+.studio-process{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:0!important;height:auto!important;padding-top:42px!important;padding-bottom:65px!important}
+.reference-hero-shell+.v2-home-services+.studio-process .studio-process-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:900px){
+ .reference-hero-layout{grid-template-columns:1fr!important;min-height:0!important}
+ .reference-hero-shell+.v2-home-services .v2-section-head{grid-template-columns:1fr!important}
+ .reference-hero-shell+.v2-home-services .v2-home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .reference-hero-shell+.v2-home-services+.studio-process{grid-template-columns:1fr!important;gap:20px!important}
+}
+@media(max-width:560px){
+ .reference-hero-shell{padding:18px 12px 28px!important}
+ .reference-hero-layout{padding:105px 7% 48px!important}
+ .reference-hero-shell+.v2-home-services{padding:42px 0 35px!important}
+ .reference-hero-shell+.v2-home-services .v2-home-service-grid{grid-template-columns:1fr!important}
+ .reference-hero-shell+.v2-home-services .v2-home-service{min-height:165px!important}
+ .reference-hero-shell+.v2-home-services .v2-project-strip{align-items:flex-start!important;flex-direction:column!important}
+ .reference-hero-shell+.v2-home-services+.studio-process .studio-process-grid{grid-template-columns:1fr!important}
+}
