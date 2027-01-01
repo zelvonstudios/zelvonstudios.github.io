@@ -427,36 +427,40 @@ function Hero() {
   const siteContent = useContext(SiteContentContext);
   const home = siteContent.home || {};
   return (
-    <section className="v2-hero">
-      <div className="v2-hero-glow" aria-hidden="true"/>
-      <div className="container v2-hero-layout">
-        <motion.div className="v2-hero-copy" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.55,ease}}>
-          <span className="v2-kicker"><i/> INDEPENDENT DIGITAL STUDIO</span>
-          <h1>Digital ideas,<br/><span>made to work.</span></h1>
-          <p>{home.description || "We design and build websites, online communities and digital experiences that are clear, useful and made around your goals."}</p>
-          <div className="v2-hero-actions">
-            <Link className="primary-btn" to="/contact">Start a project <ArrowUpRight size={17}/></Link>
-            <Link className="v2-link" to="/services">Explore services <ArrowRight size={16}/></Link>
-          </div>
-          <div className="v2-hero-foot"><span><CheckCircle2 size={16}/> Clear communication</span><span><ShieldCheck size={16}/> Thoughtful delivery</span></div>
-        </motion.div>
-        <motion.div className="v2-hero-visual" initial={{opacity:0,scale:.98,y:14}} animate={{opacity:1,scale:1,y:0}} transition={{duration:.6,delay:.08,ease}}>
-          <div className="studio-overview-card">
-            <div className="studio-overview-top"><span><i/><i/><i/></span><b>ZELVON STUDIOS</b><small>OVERVIEW</small></div>
-            <div className="studio-overview-main">
-              <span className="eyebrow">A PRACTICAL CREATIVE PARTNER</span>
-              <h2>Good thinking.<br/><span>Careful execution.</span></h2>
-              <p>One studio for the digital work that moves your idea forward.</p>
+    <section className="reference-hero-shell">
+      <div className="reference-hero-frame">
+        <div className="reference-hero-layout">
+          <motion.div className="reference-hero-copy" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.6,ease}}>
+            <span className="reference-kicker">CRAFTING DIGITAL EXPERIENCES WITH PURPOSE</span>
+            <h1>Transforming<br/>visions into digital<br/><span>reality.</span></h1>
+            <p>{home.description || "We build thoughtful websites, online communities and digital experiences that help ideas move forward."}</p>
+            <div className="reference-hero-actions">
+              <Link className="reference-primary" to="/contact">Start your project <ArrowRight size={16}/></Link>
+              <Link className="reference-secondary" to="/presentations">View our work</Link>
             </div>
-            <div className="studio-overview-list">
-              <div><b>01</b><span>Plan with purpose</span><ArrowUpRight size={15}/></div>
-              <div><b>02</b><span>Design with clarity</span><ArrowUpRight size={15}/></div>
-              <div><b>03</b><span>Build and improve</span><ArrowUpRight size={15}/></div>
-            </div>
-            <div className="studio-overview-bottom"><span>DESIGN</span><span>DEVELOPMENT</span><span>COMMUNITY</span></div>
-          </div>
-          <div className="studio-side-note"><span><CheckCircle2 size={17}/></span><div><b>Built around your brief</b><small>Clear scope. Useful outcomes.</small></div></div>
-        </motion.div>
+            <div className="reference-proof"><span className="reference-proof-mark">ZS</span><span>Creative thinking.<br/>Careful execution.</span></div>
+          </motion.div>
+          <motion.div className="reference-art" initial={{opacity:0,scale:.94}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.1,ease}}>
+            <div className="reference-orbit reference-orbit-one"/><div className="reference-orbit reference-orbit-two"/>
+            <svg className="reference-link-art" viewBox="0 0 360 520" role="img" aria-label="Glowing violet linked-loop sculpture">
+              <defs>
+                <linearGradient id="linkGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f0c4ff"/><stop offset=".35" stopColor="#a33cff"/><stop offset=".7" stopColor="#eee1ff"/><stop offset="1" stopColor="#6d19c9"/></linearGradient>
+                <filter id="linkBlur"><feGaussianBlur stdDeviation="8"/></filter>
+              </defs>
+              <g transform="rotate(24 180 260)" fill="none" strokeLinecap="round">
+                <rect x="65" y="58" width="230" height="410" rx="112" stroke="#a52dff" strokeWidth="22" opacity=".42" filter="url(#linkBlur)"/>
+                <rect x="65" y="58" width="230" height="410" rx="112" stroke="url(#linkGlow)" strokeWidth="12"/>
+                <rect x="87" y="80" width="186" height="366" rx="92" stroke="#f4d9ff" strokeWidth="3" opacity=".9"/>
+                <path d="M95 145 Q180 100 265 145 M95 385 Q180 430 265 385" stroke="#6e2ba8" strokeWidth="5" opacity=".8"/>
+                <rect x="142" y="16" width="76" height="142" rx="38" fill="#09080d" stroke="url(#linkGlow)" strokeWidth="10"/>
+              </g>
+            </svg>
+            <div className="reference-stat reference-stat-top"><strong>Built</strong><span>with intention</span></div>
+            <div className="reference-stat reference-stat-mid"><strong>Ideas</strong><span>into experiences</span></div>
+            <div className="reference-stat reference-stat-low"><strong>People</strong><span>at the centre</span></div>
+          </motion.div>
+          <Link className="reference-scroll" to="/about" aria-label="Explore Zelvon Studios"><ArrowRight size={17}/></Link>
+        </div>
       </div>
     </section>
   );
