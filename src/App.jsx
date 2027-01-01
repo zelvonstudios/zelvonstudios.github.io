@@ -503,6 +503,27 @@ function WinterServices() {
   ];
   return (
     <>
+      <section className="zelvon-work-section container" aria-label="Selected studio work">
+        <div className="zelvon-work-heading">
+          <div><span className="eyebrow">SELECTED WORK</span><h2>Built with ideas.<br/><span>Made to be experienced.</span></h2><p>A look at real community and game-development work, alongside clearly labelled creative concepts.</p></div>
+          <Link className="v2-link" to="/presentations">Explore our work <ArrowUpRight size={16}/></Link>
+        </div>
+        <div className="zelvon-work-grid">
+          <motion.article className="zelvon-work-card zelvon-work-game" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55}}>
+            <div className="zelvon-work-visual zelvon-game-visual"><div className="zelvon-game-sky"/><div className="zelvon-game-platform"/><div className="zelvon-game-ring"/><span className="zelvon-game-tag">DCC / ROBLOX</span><span className="zelvon-game-title">DO CRAZY<br/>CHALLENGES</span><span className="zelvon-game-sub">TEAM UP · BUILD · COMPETE</span></div>
+            <div className="zelvon-work-copy"><span>01 / GAME DEVELOPMENT · REAL PROJECT</span><h3>DCC — Do Crazy Challenges</h3><p>A team-based Roblox challenge lobby concept with team selection, host controls and a timed build experience.</p><Link to="/contact">Discuss a game project <ArrowUpRight size={15}/></Link></div>
+          </motion.article>
+          <motion.article className="zelvon-work-card zelvon-work-discord" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55,delay:.08}}>
+            <div className="zelvon-work-visual zelvon-discord-visual"><div className="zelvon-discord-top"><span>ZS</span><b>ZELVON STUDIO</b><i>COMMUNITY</i></div><div className="zelvon-discord-body"><div className="zelvon-discord-rail"><b>●</b><b>◈</b><b>✦</b></div><div className="zelvon-discord-channels"><span>GENERAL</span><b>◉  question-and-answer</b><b>▦  services</b><b>◉  help-desk</b><span>VOICE CHANNELS</span><b>◖  lounge</b><b>◖  duo · trio · squad</b><span>MANAGEMENT</span><b>⚙  devs-chat</b><b>✦  updates</b></div></div><div className="zelvon-discord-foot">COMMUNITY · SUPPORT · COLLABORATION</div></div>
+            <div className="zelvon-work-copy"><span>02 / DISCORD DEVELOPMENT · REAL PROJECT</span><h3>Zelvon Studios Community</h3><p>A structured community with service, support, discussion, voice and management spaces.</p><a href="https://discord.gg/3qVKq8HyRN" target="_blank" rel="noreferrer">View Discord community <ArrowUpRight size={15}/></a></div>
+          </motion.article>
+          <motion.article className="zelvon-work-card zelvon-work-brand" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55,delay:.16}}>
+            <div className="zelvon-work-visual zelvon-brand-visual"><div className="zelvon-brand-orbit"/><div className="zelvon-brand-mark">N<span>OVA</span></div><div className="zelvon-brand-caption">IDENTITY STUDY / 2027</div><div className="zelvon-brand-swatches"><i/><i/><i/><i/></div><div className="zelvon-brand-type">BRAND<br/>DIRECTION</div></div>
+            <div className="zelvon-work-copy"><span>03 / BRANDING · CONCEPT SHOWCASE</span><h3>Nova — Brand Identity Study</h3><p>A fictional business-branding concept exploring a clean visual system, colour palette and typography direction.</p><Link to="/contact">Request branding support <ArrowUpRight size={15}/></Link></div>
+          </motion.article>
+        </div>
+        <p className="zelvon-work-disclaimer">Project descriptions reflect current showcase work. The Nova identity is a fictional concept, not a commissioned client project.</p>
+      </section>
       <section className="v2-home-services">
         <div className="container">
           <div className="v2-section-head">
