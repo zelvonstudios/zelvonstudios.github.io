@@ -1292,3 +1292,81 @@ input,textarea,select{accent-color:#1769d2}
  .v2-footer-grid{grid-template-columns:1fr 1fr}
  .v2-footer-brand{grid-column:1/-1}
 }
+
+
+/* ZELVON IG-INSPIRED DARK THEME — global, no white surfaces */
+:root{
+ --accent:#d946ef;--ink:#f8eefa;--muted:#c1abc9;--line:#49304f;
+ --surface:#21152b;--soft:#2c1a38;--page-bg:#100b18;
+ color-scheme:dark;
+}
+html,body,#root,.app-shell{background:#100b18!important;color:#f8eefa!important}
+body{background:radial-gradient(ellipse at 78% 0%,#482044 0%,#1b1026 38%,#100b18 75%) fixed!important}
+.site-header{background:rgba(18,11,27,.94)!important;border-bottom:1px solid #56304f!important;backdrop-filter:blur(18px)}
+.brand-wordmark,.site-header .main-nav a{color:#f8eefa!important}
+.brand-wordmark small{color:#c8a9c9!important}
+.brand-monogram{background:linear-gradient(135deg,#833ab4,#e1306c 58%,#f77737)!important;box-shadow:0 5px 18px #e1306c35!important}
+.main-nav a.active:after{background:linear-gradient(90deg,#833ab4,#e1306c,#f77737)!important}
+.customize-btn,.site-profile-btn,.icon-btn{background:#24162e!important;border-color:#54304f!important;color:#f8eefa!important}
+.site-profile-trigger-avatar{background:#3b2045!important;color:#ffd4e8!important}
+.hero,.page-intro,.content-section,.closing-cta,.section-heading,.v2-home-services,.studio-process{color:#f8eefa!important}
+.hero h1,.page-intro h1,.section-heading h2,.content-section h2,.closing-cta h2,.hero h2{color:#fff1fb!important}
+.hero p,.page-intro p,.content-section p,.hero-proof,.section-heading p{color:#d0bbd3!important}
+.eyebrow,.hero .eyebrow,.page-intro .eyebrow{color:#ff80b5!important}
+.gradient-text{background:linear-gradient(100deg,#b56bff,#ff5a9d 55%,#ffad62)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.primary-btn,.hero-actions .primary-btn,.ask-ai-launcher{background:linear-gradient(110deg,#833ab4,#e1306c 60%,#f77737)!important;color:#fff!important;border:0!important;box-shadow:0 8px 24px #e1306c35!important}
+.secondary-btn,.text-btn,.card-link,.main-nav a{color:#f2d9ee!important}
+.team-feature,.team-card,.managed-card,.review-card,.news-card,.presentation-card,
+.service-card,.impact-card,.float-card,.hero-image-wrap,.image-band,
+.contact-card,.contact-form,.v2-ticket-form,.ticket-list-card,.ticket-conversation,.ticket-empty,
+.login-card,.portal-header,.founder-sidebar,.portal-panel,.founder-workspace-head,
+.site-profile-centre,.site-profile-sidebar,.site-profile-panel,.profile-modal,
+.custom-panel,.ask-ai-panel,.faq-item,.review-empty,.empty-state{
+ background:#21152b!important;color:#f7eaf6!important;border-color:#50304f!important;
+ box-shadow:0 12px 35px #05020855!important
+}
+.team-card h2,.team-card h3,.managed-card h2,.managed-card h3,.service-card h3,
+.ticket-page-head h1,.ticket-list-card h2,.ticket-conversation-head h2,
+.login-card h1,.portal-header h1,.portal-panel-heading h2,.founder-workspace-head h2,
+.faq-question,.contact-form h2{color:#fff0fa!important}
+.team-card p,.managed-card p,.service-card p,.ticket-list-card p,.login-card p,
+.portal-header p,.contact-form p,.faq-answer p{color:#cfb8d1!important}
+.contact-field input,.contact-field textarea,.contact-field select,.login-card form input,
+.login-form input,.ai-box input,.portal-json-editor,.ticket-reply textarea,
+input,textarea,select{
+ background:#160e20!important;color:#fff0fa!important;border:1px solid #654061!important;
+}
+input::placeholder,textarea::placeholder{color:#aa8eae!important}
+.contact-field label,.login-card label{color:#f1d9ef!important}
+.faq-item.active{border-color:#d34b91!important;box-shadow:0 8px 26px #e1306c18!important}
+.faq-item button{color:#fff0fa!important}
+.site-profile-sidebar button,.site-profile-sidebar a{color:#ead4e9!important}
+.site-profile-sidebar button.active,.founder-sidebar button.active,.portal-nav-group>button.active{
+ background:#45213f!important;color:#ff9bc4!important;box-shadow:inset 3px 0 #f77737!important
+}
+.site-profile-online-dot{background:#42d392!important}
+.campaign-banner{background:#321b38!important;border-color:#71345d!important;color:#ffeafa!important}
+.ticket-messages{background:#170f21!important}
+.ticket-status{background:#48203f!important;color:#ffadd0!important}
+.v2-footer{background:#0d0813!important;border-top:1px solid #49233f!important;color:#f5e6f3!important}
+.v2-footer-grid>div>b,.v2-footer .brand-wordmark{color:#fff!important}
+.v2-footer-grid>div>a:not(.brand),.v2-footer-brand p,.v2-footer-grid>div>p,
+.v2-footer-bottom,.v2-footer .brand-wordmark small{color:#c4a9c5!important}
+.v2-footer .brand-monogram{background:linear-gradient(135deg,#833ab4,#e1306c,#f77737)!important;color:#fff!important}
+.v2-socials a{background:#24152d!important;border-color:#57304f!important;color:#ffd8eb!important}
+.v2-footer-bottom{border-top-color:#50304b!important}
+.ask-ai-head{background:#2b1734!important}
+.ask-ai-avatar,.contact-card>svg,.ticket-card-icon{background:#48203f!important;color:#ff9bc4!important}
+.ask-ai-suggestions button{background:#29182f!important;border-color:#5b3656!important;color:#f5e4f3!important}
+.ask-ai-links a{color:#ff8dbb!important}
+.modal-backdrop{background:#08040bd9!important}
+.custom-panel{background:#1a1022!important}
+.panel-head{border-color:#50304f!important}
+.theme-choice{background:#26172f!important;color:#f7eaf6!important;border-color:#593657!important}
+.panel-note{background:#2a1932!important;border-color:#5b3656!important;color:#e9d3e7!important}
+.form-error{background:#3a1825!important;border-color:#8a3d5c!important;color:#ffc1d4!important}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:3px solid #ff80b5!important;outline-offset:3px!important
+}
+.site-header .main-nav a:hover,.site-header .main-nav a.active{color:#ff9bc4!important}
+@media(max-width:850px){.site-header .main-nav.open{background:#170e20!important;border:1px solid #50304f!important;border-radius:14px!important;padding:14px!important;box-shadow:0 18px 40px #0008!important}}
